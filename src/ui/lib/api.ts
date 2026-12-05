@@ -8,7 +8,7 @@ import { parseSettings } from '../../core/messages';
 /** Typed request/response to the background worker. Throws with the worker's error message. */
 export async function send<T = unknown>(cmd: Command): Promise<T> {
   const res = (await chrome.runtime.sendMessage(cmd)) as { ok: boolean; data?: T; error?: string } | undefined;
-  if (!res) throw new Error('Privora’s background service is not responding. Try again in a moment.');
+  if (!res) throw new Error('QuietWeb’s background service is not responding. Try again in a moment.');
   if (!res.ok) throw new Error(res.error ?? 'Request failed');
   return res.data as T;
 }

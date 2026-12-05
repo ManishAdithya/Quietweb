@@ -87,7 +87,7 @@ export function recommend(session: TabSession, score: ScoreResult, fp: Fingerpri
     out.push({
       id: 'good',
       title: 'Low observed exposure',
-      detail: 'Privora saw little tracking activity here. Keep in mind server-side tracking and data shared after you sign in are invisible to the browser.',
+      detail: 'QuietWeb saw little tracking activity here. Keep in mind server-side tracking and data shared after you sign in are invisible to the browser.',
       impact: 'low',
     });
   }

@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 /**
  * End-to-end tests load the unpacked extension built with `npm run build:e2e` (dist-e2e/, host
- * permissions pre-granted) into Chromium and drive the offline Privora Lab on *.localhost:7300.
+ * permissions pre-granted) into Chromium and drive the offline QuietWeb Lab on *.localhost:7300.
  */
 export default defineConfig({
   testDir: 'tests/e2e',

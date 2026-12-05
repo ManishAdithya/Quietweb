@@ -1,4 +1,4 @@
-# Privora Score — methodology v1.0
+# QuietWeb Score — methodology v1.0
 
 The score estimates **how much of you a page exposes to third parties in this browser**. 100 means nothing concerning was observed. It is deterministic and explainable: the UI and reports list every deduction with its reasons. It is **not** a verdict on a site's privacy policy or server-side behaviour.
 

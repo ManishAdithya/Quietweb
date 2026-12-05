@@ -77,7 +77,7 @@ async function doApply(settings: Settings): Promise<void> {
     enabledRulesets: plan.rulesets,
     dynamicRules: dynamic.length,
     sessionRules: plan.session.length,
-    staticRules: plan.rulesets.reduce((s, id) => s + (sizes[id.replace('privora_', '')] ?? 0), 0),
+    staticRules: plan.rulesets.reduce((s, id) => s + (sizes[id.replace('quietweb_', '')] ?? 0), 0),
     dynamicLimit: limit,
     conflicts: plan.conflicts,
     truncated,

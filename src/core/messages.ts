@@ -7,7 +7,7 @@ import type { Settings } from './types';
 /**
  * Every message crossing a trust boundary is validated here.
  *  - Content-script messages carry page-derived (untrusted) data: strict shapes, bounded sizes.
- *  - Privileged commands are only accepted from Privora's own extension pages (checked in background).
+ *  - Privileged commands are only accepted from QuietWeb's own extension pages (checked in background).
  */
 
 const host = z.string().max(253).refine((h) => normalizeHost(h) !== null, 'invalid host');
@@ -138,7 +138,7 @@ export const PortMessageSchema = z.discriminatedUnion('t', [
 ]);
 export type PortMessage = z.infer<typeof PortMessageSchema>;
 
-export const UI_PORT = 'privora-ui';
+export const UI_PORT = 'quietweb-ui';
 
 /** Narrow patch allowed through updateSettings (lists are managed through dedicated commands). */
 export const SettingsPatchSchema = SettingsSchema.pick({ onboardingDone: true, protection: true, monitoring: true, retention: true, dataset: true }).partial();

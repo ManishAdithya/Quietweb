@@ -254,7 +254,7 @@ export default function Cookies() {
                 ['SameSite', detail.sameSite],
                 ['Partitioned', detail.partitioned ? `Yes — under ${detail.partitionTopLevelSite}` : 'No'],
                 ['Tracking', detail.tracking.known ? detail.tracking.reason : 'No tracking evidence'],
-                ['Value', 'Never read by Privora'],
+                ['Value', 'Never read by QuietWeb'],
               ] as const
             ).map(([k, val]) => (
               <div key={k} className="contents">
@@ -268,7 +268,7 @@ export default function Cookies() {
               </div>
             )}
             <div className="col-span-2 mt-1 flex items-center gap-1 text-mist-400">
-              <InfoTip text="Cookies listed under third-party domains are held in your browser for those domains; Privora cannot always tell which page originally set them." />
+              <InfoTip text="Cookies listed under third-party domains are held in your browser for those domains; QuietWeb cannot always tell which page originally set them." />
               Relationship caveat
             </div>
           </dl>

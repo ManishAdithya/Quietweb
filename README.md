@@ -1,8 +1,8 @@
-# Privora — Browser Privacy Intelligence
+# QuietWeb — Browser Privacy Intelligence
 
 > **See what the web sees.**
 
-Privora is a local-first Chrome extension (Manifest V3) that shows, in plain language, who a web page talks to and what it learns about you: trackers, fingerprinting, cookies, permissions and the network of third parties behind every page. It can also block trackers using Chrome's Declarative Net Request engine.
+QuietWeb is a local-first Chrome extension (Manifest V3) that shows, in plain language, who a web page talks to and what it learns about you: trackers, fingerprinting, cookies, permissions and the network of third parties behind every page. It can also block trackers using Chrome's Declarative Net Request engine.
 
 Everything happens on your device. There is no telemetry, no analytics and no remote logging.
 
@@ -27,7 +27,7 @@ npm run build          # -> dist/  (unpacked extension)
 ```
 
 1. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `dist/` (Chrome 121+).
-2. The welcome page opens. Click **Allow Privora to observe websites** to enable fingerprinting and cookie analysis. Network monitoring and blocking work without it.
+2. The welcome page opens. Click **Allow QuietWeb to observe websites** to enable fingerprinting and cookie analysis. Network monitoring and blocking work without it.
 3. Start the offline test lab and browse its scenarios:
 
 ```bash
@@ -51,9 +51,9 @@ Other commands:
 1. `npm run lab`, then open **http://news.localhost:7300/tracked**. The toolbar badge counts trackers. Open the popup: score, top trackers, protection toggle.
 2. Open the **side panel** (popup → *Live side panel*) and reload the page. Requests stream into the live feed. Switch to *Graph*.
 3. Open **/fingerprint** and click *Run everything*. The dashboard's **Fingerprinting** view shows each technique graded with its reasoning and the script that ran it.
-4. Open **/cookies**, then **Dashboard → Cookies**. Filter the tracking cookies (`_ga`, `lab_ad_id`, `_privora_lab_uid`), then remove one. A confirmation appears, with a warning if it looks like a sign-in cookie.
+4. Open **/cookies**, then **Dashboard → Cookies**. Filter the tracking cookies (`_ga`, `lab_ad_id`, `_quietweb_lab_uid`), then remove one. A confirmation appears, with a warning if it looks like a sign-in cookie.
 5. Open **/blocking**. The page itself reports that the ad, analytics and fingerprinting scripts were blocked, while the CDN and payment scripts loaded. Pause protection for the site in the popup and reload: they load.
-6. **Dashboard → Compare → Before / after protection → Run comparison**. Privora pauses protection, reloads and snapshots the page, then re-enables protection and repeats. The score difference is shown side by side.
+6. **Dashboard → Compare → Before / after protection → Run comparison**. QuietWeb pauses protection, reloads and snapshots the page, then re-enables protection and repeats. The score difference is shown side by side.
 7. **Dashboard → Reports**: export JSON or HTML, or print to PDF.
 8. No lab? Pick **Demonstration (synthetic)** in the dashboard's source picker (top right). It shows a clearly labelled synthetic session.
 
@@ -73,7 +73,7 @@ flowchart LR
   end
   B -- "runtime.sendMessage (untrusted)" --> C
   UI["Popup · Side panel · Dashboard<br/>React + Tailwind"] -- "commands (extension origin only)" --> C
-  S -- "port 'privora-ui' (throttled)" --> UI
+  S -- "port 'quietweb-ui' (throttled)" --> UI
   BL -- "chrome.declarativeNetRequest" --> Chrome[(Chrome network stack)]
   N -. "ERR_BLOCKED_BY_CLIENT + local rule match = confirmed block" .-> S
 ```
@@ -97,4 +97,4 @@ tests/unit|e2e/  Vitest and Playwright
 
 ## Licensing
 
-Privora's source code is MIT. The tracker classifications derive from the [Disconnect tracking protection list](https://github.com/disconnectme/disconnect-tracking-protection) (© Disconnect, Inc., **CC BY-NC-SA 4.0**). The derived data (`src/generated/`, `public/rules/`) carries the same licence, which **does not allow commercial use**. See [docs/dataset.md](docs/dataset.md).
+QuietWeb's source code is MIT. The tracker classifications derive from the [Disconnect tracking protection list](https://github.com/disconnectme/disconnect-tracking-protection) (© Disconnect, Inc., **CC BY-NC-SA 4.0**). The derived data (`src/generated/`, `public/rules/`) carries the same licence, which **does not allow commercial use**. See [docs/dataset.md](docs/dataset.md).

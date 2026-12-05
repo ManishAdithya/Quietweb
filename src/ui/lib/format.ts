@@ -25,5 +25,5 @@ export function bytes(n: number): string {
 }
 
 export function safeFileName(s: string): string {
-  return s.replace(/[^a-z0-9.-]+/gi, '_').slice(0, 80) || 'privora';
+  return s.replace(/[^a-z0-9.-]+/gi, '_').slice(0, 80) || 'quietweb';
 }

@@ -7,7 +7,7 @@ import { clamp } from './util';
 export const METHODOLOGY_VERSION = '1.0';
 
 /**
- * Privora Privacy Score — deterministic, explainable, 0–100 (higher = less exposure).
+ * QuietWeb Privacy Score — deterministic, explainable, 0–100 (higher = less exposure).
  *
  * Start at 100 and subtract capped factor deductions. Each factor has a hard cap so no
  * single kind of signal can dominate, and correlated signals are assigned to exactly one factor:
@@ -15,7 +15,7 @@ export const METHODOLOGY_VERSION = '1.0';
  *   - Dataset "fingerprinting" organisations count under Fingerprinting, not Known trackers.
  *   - Same-organisation domains (e.g. fbcdn.net on facebook.com) are treated as first party.
  *   - CDN, payment and authentication services are never penalised.
- *   - Requests confirmed blocked by Privora do not count (they never reached the tracker),
+ *   - Requests confirmed blocked by QuietWeb do not count (they never reached the tracker),
  *     but are shown separately as blocking effectiveness.
  */
 export const FACTORS: Record<FactorId, { label: string; max: number; rule: string }> = {
@@ -102,7 +102,7 @@ export function computeScore({ session, classifier, now = Date.now() }: ScoreInp
         session.status === 'restricted'
           ? 'This page cannot be analysed by browser extensions.'
           : session.status === 'no_permission'
-            ? 'Privora does not have access to this site.'
+            ? 'QuietWeb does not have access to this site.'
             : 'No page activity has been observed yet.',
       methodologyVersion: METHODOLOGY_VERSION,
     };
@@ -238,7 +238,7 @@ export function computeScore({ session, classifier, now = Date.now() }: ScoreInp
   // --- Coverage & confidence ---
   let percent = 40;
   if (session.instrumentation.active) percent += 25;
-  else notes.push('Fingerprinting instrumentation did not report from this page (disabled, blocked by page CSP timing, or the page loaded before Privora).');
+  else notes.push('Fingerprinting instrumentation did not report from this page (disabled, blocked by page CSP timing, or the page loaded before QuietWeb).');
   if (session.cookies) percent += 15;
   if (duration > 10_000) percent += 10;
   else notes.push('Observed for less than 10 seconds; trackers that load later may be missing.');

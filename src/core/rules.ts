@@ -41,7 +41,7 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 export function rulesetId(cat: TrackerCategory): string {
-  return `privora_${cat}`;
+  return `quietweb_${cat}`;
 }
 
 export function isGloballyPaused(s: Settings, now = Date.now()): boolean {
@@ -140,7 +140,7 @@ function domainMatches(host: string, list: Iterable<string>): string | null {
 }
 
 /**
- * Local mirror of the rule semantics, used to label requests as "matches a Privora rule".
+ * Local mirror of the rule semantics, used to label requests as "matches a QuietWeb rule".
  * It is an approximation (DNR is authoritative); a request only counts as BLOCKED when the
  * browser also reports ERR_BLOCKED_BY_CLIENT.
  */

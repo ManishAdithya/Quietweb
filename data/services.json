@@ -1,5 +1,5 @@
 {
-  "$comment": "Curated, hand-maintained catalogue of common non-tracking third-party services (MIT, part of Privora). Used so ordinary CDN, payment, authentication and API requests are recognised and never penalised merely for being third-party. Longest-suffix match wins over the tracker dataset.",
+  "$comment": "Curated, hand-maintained catalogue of common non-tracking third-party services (MIT, part of QuietWeb). Used so ordinary CDN, payment, authentication and API requests are recognised and never penalised merely for being third-party. Longest-suffix match wins over the tracker dataset.",
   "version": "2026.12.1",
   "services": [
     { "name": "Cloudflare CDN", "category": "cdn", "domains": ["cdnjs.cloudflare.com", "cdn.cloudflare.net"] },

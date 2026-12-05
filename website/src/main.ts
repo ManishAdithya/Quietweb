@@ -173,7 +173,7 @@ function collect(): Row[] {
     x.fillStyle = '#f60';
     x.fillRect(100, 2, 60, 18);
     x.fillStyle = '#069';
-    x.fillText('Privora ⌁ canvas 😃', 4, 22);
+    x.fillText('QuietWeb ⌁ canvas 😃', 4, 22);
     canvasId = fnv(c.toDataURL());
   } catch { /* blocked */ }
   rows.push(['Canvas hash', canvasId, canvasId === 'blocked' ? 'low' : 'high', canvasId === 'blocked' ? 0 : 8]);

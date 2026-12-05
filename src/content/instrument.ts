@@ -1,5 +1,5 @@
 /**
- * Privora main-world instrumentation (runs at document_start in every frame Privora can access).
+ * QuietWeb main-world instrumentation (runs at document_start in every frame QuietWeb can access).
  *
  * Design rules:
  *  - Preserve behaviour: wrappers are Proxies around the original functions/getters, so
@@ -8,11 +8,11 @@
  *    samples, GPU strings, device labels or any returned data.
  *  - Bounded cost: counters are plain integer increments; call-stack attribution is sampled
  *    (first few calls per API per flush) and disabled under heavy load.
- *  - Data leaves only via window.postMessage to Privora's isolated-world bridge, which treats
+ *  - Data leaves only via window.postMessage to QuietWeb's isolated-world bridge, which treats
  *    it as untrusted and validates it.
  */
 (() => {
-  const FLAG = Symbol.for('privora.instrumented');
+  const FLAG = Symbol.for('quietweb.instrumented');
   const g = globalThis as unknown as Record<symbol, boolean> & Window & typeof globalThis;
   if (g[FLAG]) return;
   try {
@@ -21,7 +21,7 @@
     return;
   }
 
-  const MSG = '__privora_instr_v1';
+  const MSG = '__quietweb_instr_v1';
   const counts: Record<string, number> = Object.create(null);
   const scripts: Record<string, string[]> = Object.create(null);
   const samples: Record<string, number> = Object.create(null);

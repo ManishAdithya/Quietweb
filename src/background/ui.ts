@@ -95,7 +95,7 @@ export function broadcast(payload: unknown): void {
 export function registerUiPorts(): void {
   chrome.runtime.onConnect.addListener((port) => {
     if (port.name !== UI_PORT) return;
-    // Only Privora's own pages may subscribe.
+    // Only QuietWeb's own pages may subscribe.
     const origin = port.sender?.origin ?? (port.sender?.url ? new URL(port.sender.url).origin : '');
     if (port.sender?.id !== chrome.runtime.id || origin !== new URL(chrome.runtime.getURL('')).origin) {
       store.stats.rejectedMessages++;

@@ -12,7 +12,7 @@ import { escapeHtml, formatDuration } from './util';
  */
 
 export interface PrivacyReport {
-  format: 'privora-report';
+  format: 'quietweb-report';
   formatVersion: 1;
   generatedAt: string;
   generator: string;
@@ -32,7 +32,7 @@ export interface PrivacyReport {
   blocking: {
     protectionEnabled: boolean;
     categories: Settings['protection']['categories'];
-    blockedByPrivora: number;
+    blockedByQuietWeb: number;
     blockedByOther: number;
     matchedButLoaded: number;
   };
@@ -44,9 +44,9 @@ export interface PrivacyReport {
 export const REPORT_LIMITATIONS = [
   'The score is an estimate based only on activity observable inside this browser during the analysis window. It is not a definitive assessment of the website’s privacy practices.',
   'Server-to-server data sharing, tracking after sign-in, and data collected by first-party code are not visible to browser extensions.',
-  'Requests made by service workers or before Privora started observing the tab may be missing.',
+  'Requests made by service workers or before QuietWeb started observing the tab may be missing.',
   'API instrumentation runs in page frames only: Web Workers, Worklets and pages that load before the extension is ready are not instrumented.',
-  'Tracker classification relies on the Disconnect list and Privora’s service catalogue; unknown domains are reported as unclassified, not as harmless or harmful.',
+  'Tracker classification relies on the Disconnect list and QuietWeb’s service catalogue; unknown domains are reported as unclassified, not as harmless or harmful.',
   'Permission states come from the Permissions API in the page context and may be "unknown" or "unsupported" where the browser does not expose them.',
 ];
 
@@ -71,10 +71,10 @@ export function buildReport(input: {
   }
   const lastActivity = Math.max(session.updatedAt, session.startedAt);
   return {
-    format: 'privora-report',
+    format: 'quietweb-report',
     formatVersion: 1,
     generatedAt: new Date(now).toISOString(),
-    generator: 'Privora',
+    generator: 'QuietWeb',
     synthetic: !!session.synthetic,
     website: { host: session.host, site: session.site, url: session.url },
     analysis: {
@@ -103,7 +103,7 @@ export function buildReport(input: {
     blocking: {
       protectionEnabled: settings.protection.enabled,
       categories: settings.protection.categories,
-      blockedByPrivora: session.counters.blocked,
+      blockedByQuietWeb: session.counters.blocked,
       blockedByOther: session.counters.blockedOther,
       matchedButLoaded: doms.reduce((s, d) => s + d.matchedNotBlocked, 0),
     },
@@ -138,17 +138,17 @@ export function reportToHtml(r: PrivacyReport): string {
     ['Third-party sites', r.connections.filter((c) => c.thirdParty).length],
     ['Cookies', r.cookies.summary?.total ?? '—'],
     ['Fingerprinting patterns', r.fingerprinting.signals.filter((s) => s.level === 'pattern').length],
-    ['Blocked by Privora', r.blocking.blockedByPrivora],
+    ['Blocked by QuietWeb', r.blocking.blockedByQuietWeb],
     ['Tracking cookies', r.cookies.summary?.tracking ?? '—'],
     ['Duration', formatDuration(r.analysis.durationMs)],
   ];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Privora report — ${e(r.website.host)}</title><style>${css}</style></head><body><div class="wrap">
-<div class="brand">◆ Privora · Privacy report</div>
+<title>QuietWeb report — ${e(r.website.host)}</title><style>${css}</style></head><body><div class="wrap">
+<div class="brand">◆ QuietWeb · Privacy report</div>
 <h1>${e(r.website.host)}</h1>
 <div class="muted">Generated ${e(new Date(r.generatedAt).toLocaleString())} · Analysis started ${e(new Date(r.analysis.startedAt).toLocaleString())} · Observed for ${e(formatDuration(r.analysis.durationMs))}</div>
-${r.synthetic ? '<p class="warn"><b>Synthetic demonstration data.</b> This report was generated from Privora’s demo mode, not from real browsing.</p>' : ''}
+${r.synthetic ? '<p class="warn"><b>Synthetic demonstration data.</b> This report was generated from QuietWeb’s demo mode, not from real browsing.</p>' : ''}
 <div class="hero"><div><div class="score">${sc.score ?? '—'}</div><div class="muted">/ 100</div></div>
 <div><div class="pill">${e(sc.exposure ? EXPOSURE_LABEL[sc.exposure] : 'Insufficient data')}</div>
 <p style="margin:8px 0 0">${sc.status === 'ok' ? `Coverage: ${e(sc.coverage.level)} (${sc.coverage.percent}%). Methodology v${e(METHODOLOGY_VERSION)}.` : e(sc.insufficientReason ?? '')}</p>
@@ -211,9 +211,9 @@ ${
           .join('')}</table>`
       : '<p class="muted">Permission states unavailable for this page.</p>'
   }
-<h2>Blocking</h2><p>Protection ${r.blocking.protectionEnabled ? 'enabled' : 'disabled'} · ${r.blocking.blockedByPrivora} requests confirmed blocked by Privora · ${r.blocking.blockedByOther} blocked by another client/extension · ${r.blocking.matchedButLoaded} matched a rule but loaded (exception applied).</p>
+<h2>Blocking</h2><p>Protection ${r.blocking.protectionEnabled ? 'enabled' : 'disabled'} · ${r.blocking.blockedByQuietWeb} requests confirmed blocked by QuietWeb · ${r.blocking.blockedByOther} blocked by another client/extension · ${r.blocking.matchedButLoaded} matched a rule but loaded (exception applied).</p>
 <h2>Recommendations</h2>${r.recommendations.length ? `<ul>${r.recommendations.map((x) => `<li><b>${e(x.title)}</b> — ${e(x.detail)}</li>`).join('')}</ul>` : '<p class="muted">None.</p>'}
 <h2>Limitations</h2><ul>${r.limitations.map((x) => `<li>${e(x)}</li>`).join('')}</ul>
-<p class="muted" style="margin-top:28px;font-size:12px">Tracker data: ${e(r.dataset.source)} (${e(r.dataset.license)}), version ${e(r.dataset.version)}. Generated locally by Privora — no data left your device.</p>
+<p class="muted" style="margin-top:28px;font-size:12px">Tracker data: ${e(r.dataset.source)} (${e(r.dataset.license)}), version ${e(r.dataset.version)}. Generated locally by QuietWeb — no data left your device.</p>
 </div></body></html>`;
 }

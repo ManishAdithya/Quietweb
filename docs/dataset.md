@@ -24,5 +24,5 @@ flowchart LR
 - **Offline:** the compiled table and rulesets are bundled, so nothing is fetched at runtime by default.
 - **Safe updates (opt-in):** *Settings → Dataset → Check for update* downloads the list from the pinned GitHub path. The update must pass a size cap, schema validation, compilation by the same compiler and a plausibility check (entry count within 0.5×–3× of the bundled data) before it replaces the lookup table. Static DNR rulesets stay bundled, because extensions cannot replace them at runtime. One click restores the bundled data.
 - **Refresh at build time:** `npm run dataset -- --fetch` updates the vendored copy and records the new commit.
-- **Mapping:** Disconnect categories map to Privora categories (Advertising, Analytics, Social, FingerprintingInvasive/General, Cryptomining). Email-tracking lists are skipped because they do not apply to web pages. Invalid domains are dropped and counted.
+- **Mapping:** Disconnect categories map to QuietWeb categories (Advertising, Analytics, Social, FingerprintingInvasive/General, Cryptomining). Email-tracking lists are skipped because they do not apply to web pages. Invalid domains are dropped and counted.
 - **Synthetic data:** `data/lab-trackers.json` only matches `*.localhost`, which cannot exist on the public web, and is labelled *synthetic* everywhere it appears.

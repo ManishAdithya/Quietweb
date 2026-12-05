@@ -46,7 +46,7 @@ const KNOWN_TRACKING_COOKIES: [RegExp, string][] = [
   [/^(uuid2|anj)$/, 'Xandr / AppNexus'],
   [/^(_kuid_)$/, 'Salesforce DMP (Krux)'],
   [/^(criteo_.*|cto_bundle|cto_bidid)$/, 'Criteo'],
-  [/^(_privora_lab_uid|lab_ad_id)$/, 'Privora Lab synthetic tracker'],
+  [/^(_quietweb_lab_uid|lab_ad_id)$/, 'QuietWeb Lab synthetic tracker'],
 ];
 
 const AUTH_HINT = /(^|[_.-])(sess(ion)?|sid|auth|token|login|logged|jwt|remember|user_?id|account|identity|connect\.sid|phpsessid|jsessionid|asp\.net_sessionid|laravel_session|xsrf|csrf)([_.-]|$)/i;

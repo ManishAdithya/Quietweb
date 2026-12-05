@@ -10,8 +10,8 @@ const STATE_META: Record<RequestState, { label: string; color: string; icon: Rea
   pending: { label: 'pending', color: '#8a9bbd', icon: <Clock className="size-3" />, title: 'No completion observed (still loading, or the page navigated away).' },
   ok: { label: 'loaded', color: '#34d399', icon: <CircleCheck className="size-3" />, title: 'Completed.' },
   error: { label: 'failed', color: '#ffb020', icon: <CircleAlert className="size-3" />, title: 'Network error.' },
-  blocked: { label: 'blocked', color: '#ff4d6d', icon: <Ban className="size-3" />, title: 'Confirmed blocked: the browser reported ERR_BLOCKED_BY_CLIENT and a Privora rule matches.' },
-  blocked_other: { label: 'blocked*', color: '#f472b6', icon: <Ban className="size-3" />, title: 'Blocked by the browser or another extension (no Privora rule matches).' },
+  blocked: { label: 'blocked', color: '#ff4d6d', icon: <Ban className="size-3" />, title: 'Confirmed blocked: the browser reported ERR_BLOCKED_BY_CLIENT and a QuietWeb rule matches.' },
+  blocked_other: { label: 'blocked*', color: '#f472b6', icon: <Ban className="size-3" />, title: 'Blocked by the browser or another extension (no QuietWeb rule matches).' },
   redirected: { label: 'redirect', color: '#a78bfa', icon: <ArrowRightLeft className="size-3" />, title: 'Redirected to another URL.' },
 };
 
@@ -64,8 +64,8 @@ export function RequestTable({ session, height = 520, compact = false, onPick }:
             onChange={setState}
             options={[
               { value: 'all', label: 'Any state' },
-              { value: 'blocked', label: 'Blocked by Privora' },
-              { value: 'rulematch', label: 'Matches a Privora rule' },
+              { value: 'blocked', label: 'Blocked by QuietWeb' },
+              { value: 'rulematch', label: 'Matches a QuietWeb rule' },
               { value: 'blocked_other', label: 'Blocked by other' },
               { value: 'ok', label: 'Loaded' },
               { value: 'error', label: 'Failed' },
@@ -174,7 +174,7 @@ export function RequestDetail({ r }: { r: RequestRecord }) {
     ['Initiator', r.initiatorHost ?? '—'],
     ['Frame', r.frameId === 0 ? 'Top-level document' : `Sub-frame #${r.frameId}`],
     ['Status', <span key="s" style={{ color: st.color }}>{st.label}{r.statusCode ? ` · HTTP ${r.statusCode}` : ''}{r.fromCache ? ' · from cache' : ''}</span>],
-    ['Privora rule', r.ruleMatch ? r.ruleMatch.label : 'No rule matches'],
+    ['QuietWeb rule', r.ruleMatch ? r.ruleMatch.label : 'No rule matches'],
     ['Redirected to', r.redirectedTo ?? '—'],
     ['Error', r.error ?? '—'],
     ['Duration', r.durationMs !== undefined ? `${r.durationMs} ms` : '—'],

@@ -19,7 +19,7 @@ export default function Welcome() {
             See what the web <span className="text-gradient">sees</span>.
           </h2>
           <p className="mt-3 max-w-2xl text-mist-300">
-            Privora shows which companies receive your requests, which browser APIs pages use to fingerprint you, what cookies follow you, and lets you block trackers — all analysed locally on this device.
+            QuietWeb shows which companies receive your requests, which browser APIs pages use to fingerprint you, what cookies follow you, and lets you block trackers — all analysed locally on this device.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             {has ? (
@@ -36,7 +36,7 @@ export default function Welcome() {
                   if (ok) await send({ t: 'updateSettings', patch: { onboardingDone: true } }).catch(() => undefined);
                 }}
               >
-                <Eye className="size-4" /> Allow Privora to observe websites
+                <Eye className="size-4" /> Allow QuietWeb to observe websites
               </Button>
             )}
             <Button
@@ -69,7 +69,7 @@ export default function Welcome() {
           </Card>
         ))}
       </div>
-      <p className="text-center text-xs text-mist-400">Privora estimates exposure from what a browser can observe. It does not make you anonymous and cannot see server-side data sharing.</p>
+      <p className="text-center text-xs text-mist-400">QuietWeb estimates exposure from what a browser can observe. It does not make you anonymous and cannot see server-side data sharing.</p>
     </div>
   );
 }

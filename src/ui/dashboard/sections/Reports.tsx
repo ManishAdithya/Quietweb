@@ -24,7 +24,7 @@ export default function Reports() {
       </Card>
     );
   }
-  const base = `privora-${safeFileName(report.website.host)}-${new Date().toISOString().slice(0, 10)}`;
+  const base = `quietweb-${safeFileName(report.website.host)}-${new Date().toISOString().slice(0, 10)}`;
   const html = () => reportToHtml(report);
 
   const openPrintable = () => {
@@ -54,7 +54,7 @@ export default function Reports() {
                   ['External sites', report.connections.filter((c) => c.thirdParty).length],
                   ['FP signals', report.fingerprinting.signals.length],
                   ['Cookies', report.cookies.summary?.total ?? '—'],
-                  ['Blocked', report.blocking.blockedByPrivora],
+                  ['Blocked', report.blocking.blockedByQuietWeb],
                   ['Recommendations', report.recommendations.length],
                 ] as const
               ).map(([k, v]) => (

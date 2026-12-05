@@ -41,7 +41,7 @@ export default function Permissions() {
   return (
     <div className="space-y-5">
       <Banner tone="cyan">
-        Four different things are shown separately: whether the API <b>exists</b> here, whether the page’s Permissions Policy <b>allows</b> it, the browser’s <b>permission state</b> for this site, and calls Privora actually <b>observed</b> — plus confirmed device use where the browser makes it observable.
+        Four different things are shown separately: whether the API <b>exists</b> here, whether the page’s Permissions Policy <b>allows</b> it, the browser’s <b>permission state</b> for this site, and calls QuietWeb actually <b>observed</b> — plus confirmed device use where the browser makes it observable.
       </Banner>
       {!p && <Banner>Permission states have not been reported for this page (instrumentation inactive, saved session from before reporting, or restricted context). States are shown as Unknown rather than guessed.</Banner>}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

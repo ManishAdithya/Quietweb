@@ -26,7 +26,7 @@ export function Logo({ size = 28, withText = true, className }: { size?: number;
       </svg>
       {withText && (
         <span className="font-display text-[17px] font-semibold tracking-tight">
-          Priv<span className="text-gradient">ora</span>
+          Quiet<span className="text-gradient">Web</span>
         </span>
       )}
     </div>

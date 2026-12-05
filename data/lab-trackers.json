@@ -1,5 +1,5 @@
 {
-  "$comment": "SYNTHETIC test classifications for the Privora Lab (test-site/). They only match *.localhost hosts, which cannot exist on the public web, and are labelled as synthetic wherever shown.",
+  "$comment": "SYNTHETIC test classifications for the QuietWeb Lab (test-site/). They only match *.localhost hosts, which cannot exist on the public web, and are labelled as synthetic wherever shown.",
   "entities": [
     { "name": "AdNet Sim (synthetic)", "url": "http://adnet-sim.localhost:7300/", "category": "advertising", "domains": ["adnet-sim.localhost"] },
     { "name": "Metrics Sim (synthetic)", "url": "http://metrics-sim.localhost:7300/", "category": "analytics", "domains": ["metrics-sim.localhost"] },

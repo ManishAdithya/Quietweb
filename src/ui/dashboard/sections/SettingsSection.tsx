@@ -7,9 +7,9 @@ import { useDash } from '../context';
 
 const PERMISSIONS: [string, string][] = [
   ['Site access (optional)', 'Read network request metadata, cookies and API usage on the sites you visit. Requested only after you agree; can be limited to specific sites in Chrome’s extension menu.'],
-  ['webRequest', 'Observe request destinations, types and outcomes. Privora never reads bodies or headers.'],
+  ['webRequest', 'Observe request destinations, types and outcomes. QuietWeb never reads bodies or headers.'],
   ['webNavigation', 'Detect reloads, redirects and single-page navigation so each page is analysed separately.'],
-  ['declarativeNetRequest', 'Block trackers using Chrome’s built-in rule engine — Privora never sees or modifies request contents.'],
+  ['declarativeNetRequest', 'Block trackers using Chrome’s built-in rule engine — QuietWeb never sees or modifies request contents.'],
   ['cookies', 'List cookie metadata (never values) and delete cookies you choose.'],
   ['scripting', 'Register the content scripts that observe fingerprinting-related API calls.'],
   ['storage', 'Keep settings and your saved analyses on this device.'],
@@ -37,7 +37,7 @@ export default function SettingsSection() {
   return (
     <div className="space-y-5">
       <div className="grid gap-5 xl:grid-cols-2">
-        <Card title="Site access" subtitle="Privora can only observe sites you allow.">
+        <Card title="Site access" subtitle="QuietWeb can only observe sites you allow.">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm">
               <KeyRound className="size-4 text-cyan-300" />
@@ -60,7 +60,7 @@ export default function SettingsSection() {
               </Button>
             )}
           </div>
-          <p className="mt-2 text-xs text-mist-400">You can also restrict Privora to specific sites via the puzzle-piece menu → Privora → “This can read and change site data”. Unavailable sites show a clear “needs access” state.</p>
+          <p className="mt-2 text-xs text-mist-400">You can also restrict QuietWeb to specific sites via the puzzle-piece menu → QuietWeb → “This can read and change site data”. Unavailable sites show a clear “needs access” state.</p>
           <div className="mt-3 text-xs text-mist-400">
             File URLs: {app.fileAccess ? 'allowed' : 'not allowed (enable “Allow access to file URLs” in chrome://extensions to analyse local files)'}
           </div>
@@ -144,12 +144,12 @@ export default function SettingsSection() {
                 <RotateCcw className="size-3.5" /> Use bundled
               </Button>
             </div>
-            <p className="text-[11px] text-mist-400">Updates refine classification. Blocking rulesets are compiled into the extension (a Manifest V3 requirement) and update with new Privora versions.</p>
+            <p className="text-[11px] text-mist-400">Updates refine classification. Blocking rulesets are compiled into the extension (a Manifest V3 requirement) and update with new QuietWeb versions.</p>
           </div>
         </Card>
       </div>
 
-      <Card title="Permissions & why Privora needs them">
+      <Card title="Permissions & why QuietWeb needs them">
         <ul className="grid gap-2 md:grid-cols-2">
           {PERMISSIONS.map(([k, v]) => (
             <li key={k} className="rounded-xl border border-white/6 bg-white/[0.02] p-3 text-xs">
@@ -161,14 +161,14 @@ export default function SettingsSection() {
       </Card>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Card title="Privora’s own privacy" action={<Lock className="size-4 text-ok" />}>
+        <Card title="QuietWeb’s own privacy" action={<Lock className="size-4 text-ok" />}>
           <ul className="space-y-1.5 text-xs leading-relaxed text-mist-300">
-            <li>· All processing is local. Privora has no servers, accounts, analytics or telemetry.</li>
+            <li>· All processing is local. QuietWeb has no servers, accounts, analytics or telemetry.</li>
             <li>· Never collected: cookie values, request bodies, headers, credentials, form inputs, page text, query strings.</li>
             <li>· Fingerprinting instrumentation counts API calls; it never captures what those APIs return.</li>
-            <li>· Incognito is off by default. If enabled, Privora runs a separate instance whose stored data lives only for that incognito session.</li>
-            <li>· No remotely hosted code; a strict Content Security Policy applies to every Privora page.</li>
-            <li>· Privora reduces exposure but does not make you anonymous and cannot stop every tracking technique.</li>
+            <li>· Incognito is off by default. If enabled, QuietWeb runs a separate instance whose stored data lives only for that incognito session.</li>
+            <li>· No remotely hosted code; a strict Content Security Policy applies to every QuietWeb page.</li>
+            <li>· QuietWeb reduces exposure but does not make you anonymous and cannot stop every tracking technique.</li>
           </ul>
         </Card>
         <Card title="Diagnostics" action={<Database className="size-4 text-mist-400" />}>
@@ -201,7 +201,7 @@ export default function SettingsSection() {
       <Modal
         open={confirmClear}
         onClose={() => setConfirmClear(false)}
-        title="Clear all Privora data?"
+        title="Clear all QuietWeb data?"
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmClear(false)}>

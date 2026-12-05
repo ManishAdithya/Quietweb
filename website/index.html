@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privora — See what the web sees</title>
-    <meta name="description" content="Privora is a local-first browser privacy intelligence extension. It reveals trackers, fingerprinting, cookies and data flows on every page — and blocks them." />
+    <title>QuietWeb — See what the web sees</title>
+    <meta name="description" content="QuietWeb is a local-first browser privacy intelligence extension. It reveals trackers, fingerprinting, cookies and data flows on every page — and blocks them." />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="theme-color" content="#04060c" />
@@ -23,7 +23,7 @@
           <circle class="iris" cx="100" cy="60" r="26" />
           <circle class="pupil" cx="100" cy="60" r="10" />
         </svg>
-        <div class="intro-word" data-text="PRIVORA">PRIVORA</div>
+        <div class="intro-word" data-text="QUIETWEB">QUIETWEB</div>
         <div class="intro-meta"><span id="intro-status">initialising privacy core</span><span id="intro-pct">000</span></div>
         <div class="intro-bar"><i id="intro-bar"></i></div>
       </div>
@@ -36,9 +36,9 @@
     <div class="noise" aria-hidden="true"></div>
 
     <header class="nav">
-      <a class="brand" href="#top" aria-label="Privora home">
+      <a class="brand" href="#top" aria-label="QuietWeb home">
         <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z" fill="none" stroke="url(#ng)" stroke-width="5" /><circle cx="32" cy="32" r="9" fill="url(#ng)" /><defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient></defs></svg>
-        <span>Privora</span>
+        <span>QuietWeb</span>
       </a>
       <nav>
         <a href="#sees">Exposure</a>
@@ -48,7 +48,7 @@
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn small" href="#install">Get Privora</a>
+      <a class="btn small" href="#install">Get QuietWeb</a>
     </header>
 
     <main id="top">
@@ -60,7 +60,7 @@
             <span class="line"><span class="word">See what</span></span>
             <span class="line"><span class="word grad">the web sees.</span></span>
           </h1>
-          <p class="lead">Every page you open quietly talks to dozens of companies. Privora watches the conversation — trackers, fingerprinting, cookies, permissions — explains it in plain language, and lets you shut it down.</p>
+          <p class="lead">Every page you open quietly talks to dozens of companies. QuietWeb watches the conversation — trackers, fingerprinting, cookies, permissions — explains it in plain language, and lets you shut it down.</p>
           <div class="cta">
             <a class="btn" href="#install"><span>Install the extension</span></a>
             <a class="btn ghost" href="#sees"><span>Scan this browser</span></a>
@@ -96,7 +96,7 @@
           <p class="sub">Computed in your browser, on this page. Nothing below leaves your device — this site has no analytics, no cookies and no server calls.</p>
         </div>
         <div class="terminal reveal" id="terminal">
-          <div class="term-bar"><i></i><i></i><i></i><span>privora://local-scan</span><button id="rescan" class="term-btn" type="button">re-scan</button></div>
+          <div class="term-bar"><i></i><i></i><i></i><span>quietweb://local-scan</span><button id="rescan" class="term-btn" type="button">re-scan</button></div>
           <div class="term-body" id="term-body"></div>
           <div class="term-foot">
             <div>
@@ -164,7 +164,7 @@
             <div class="graph-steps">
               <div class="gstep" data-step="0"><b>Load</b> a news article</div>
               <div class="gstep" data-step="1"><b>Watch</b> third parties chain-load trackers</div>
-              <div class="gstep" data-step="2"><b>Enable</b> Privora protection</div>
+              <div class="gstep" data-step="2"><b>Enable</b> QuietWeb protection</div>
             </div>
             <div class="graph-legend"><span><i style="background:#22d3ee"></i>site</span><span><i style="background:#ff4d6d"></i>tracker</span><span><i style="background:#a78bfa"></i>fingerprinting</span><span><i style="background:#34d399"></i>essential</span><span><i style="background:#64748b"></i>unknown</span></div>
           </div>
@@ -175,7 +175,7 @@
       <!-- ============ SCORE ============ -->
       <section id="score" class="section score">
         <div class="section-head reveal">
-          <p class="eyebrow">04 · The Privora Score</p>
+          <p class="eyebrow">04 · The QuietWeb Score</p>
           <h2>A number you can <span class="grad">argue with.</span></h2>
           <p class="sub">Every deduction is shown, capped and explained. Scroll to analyse a typical tracked news page.</p>
         </div>
@@ -232,10 +232,10 @@ npm run build</code></pre><p>Produces an unpacked extension in <code>dist/</code
           <h2>Straight answers.</h2>
         </div>
         <div class="faq-list">
-          <details class="reveal"><summary>Does Privora send my browsing data anywhere?</summary><p>No. There is no telemetry, analytics or remote logging. The only optional network request is a manual dataset update from the public tracker list on GitHub, which you trigger yourself — and it is validated before use.</p></details>
+          <details class="reveal"><summary>Does QuietWeb send my browsing data anywhere?</summary><p>No. There is no telemetry, analytics or remote logging. The only optional network request is a manual dataset update from the public tracker list on GitHub, which you trigger yourself — and it is validated before use.</p></details>
           <details class="reveal"><summary>Why does it ask for access to all sites?</summary><p>Fingerprinting detection needs a small script in each page, and cookie analysis needs host access. Access is optional: without it, network monitoring and blocking still work, and the extension tells you exactly what is unavailable.</p></details>
-          <details class="reveal"><summary>Is “blocked” really blocked?</summary><p>Privora only reports a request as blocked when Chrome failed it with a client block <em>and</em> one of Privora’s own rules matches it. A rule match on a request that still loaded is shown separately.</p></details>
-          <details class="reveal"><summary>Can it detect every fingerprinting technique?</summary><p>No tool can. Privora observes common APIs and grades evidence in four levels. Server-side and network-level fingerprinting (TLS, IP) are invisible to an extension, and the limitations page says so.</p></details>
+          <details class="reveal"><summary>Is “blocked” really blocked?</summary><p>QuietWeb only reports a request as blocked when Chrome failed it with a client block <em>and</em> one of QuietWeb’s own rules matches it. A rule match on a request that still loaded is shown separately.</p></details>
+          <details class="reveal"><summary>Can it detect every fingerprinting technique?</summary><p>No tool can. QuietWeb observes common APIs and grades evidence in four levels. Server-side and network-level fingerprinting (TLS, IP) are invisible to an extension, and the limitations page says so.</p></details>
           <details class="reveal"><summary>Will blocking break websites?</summary><p>Essential services (CDNs, payments, sign-in) are never blocked by category rules, and the social category is off by default. If a site misbehaves, turn protection off for that site with one click or pause everything temporarily.</p></details>
           <details class="reveal"><summary>What about incognito?</summary><p>Disabled by default. If you allow it in Chrome, incognito data stays in a separate, ephemeral store that disappears with the session.</p></details>
         </div>
@@ -243,12 +243,12 @@ npm run build</code></pre><p>Produces an unpacked extension in <code>dist/</code
 
       <section class="section final reveal">
         <h2>The web is watching.<br /><span class="grad">Now you are too.</span></h2>
-        <a class="btn" href="#install"><span>Get Privora</span></a>
+        <a class="btn" href="#install"><span>Get QuietWeb</span></a>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Privora · local-first privacy intelligence</span>
+      <span>QuietWeb · local-first privacy intelligence</span>
       <span>Tracker data © Disconnect, Inc. (CC BY-NC-SA 4.0)</span>
       <span>This page uses no cookies, analytics or external requests.</span>
     </footer>

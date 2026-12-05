@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Privora marketing / landing website (static, local-first, no analytics).
+// QuietWeb marketing / landing website (static, local-first, no analytics).
 export default defineConfig({
   root: import.meta.dirname,
   base: './',

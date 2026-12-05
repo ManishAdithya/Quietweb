@@ -34,23 +34,23 @@ const DEFAULT_ON = { advertising: true, analytics: true, social: false, fingerpr
 function manifest() {
   const m = {
     manifest_version: 3,
-    name: 'Privora — Privacy Intelligence',
-    short_name: 'Privora',
+    name: 'QuietWeb — Privacy Intelligence',
+    short_name: 'QuietWeb',
     version: pkg.version,
     description: 'See what the web sees. Local-first tracker, fingerprinting and cookie intelligence with explainable privacy scores and tracker blocking.',
     minimum_chrome_version: '121',
     icons: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' },
-    action: { default_popup: 'popup.html', default_title: 'Privora', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' } },
+    action: { default_popup: 'popup.html', default_title: 'QuietWeb', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' } },
     background: { service_worker: 'background.js', type: 'module' },
     side_panel: { default_path: 'sidepanel.html' },
     options_page: 'dashboard.html',
     permissions: ['storage', 'webRequest', 'webNavigation', 'declarativeNetRequest', 'cookies', 'scripting', 'alarms', 'sidePanel'],
     optional_host_permissions: ['<all_urls>'],
-    // Split mode: if the user allows Privora in Incognito, that instance runs in the off-the-record
+    // Split mode: if the user allows QuietWeb in Incognito, that instance runs in the off-the-record
     // profile, so its IndexedDB observations are memory-only and discarded with the session.
     incognito: 'split',
     declarative_net_request: {
-      rule_resources: CATEGORIES.map((c) => ({ id: `privora_${c}`, enabled: DEFAULT_ON[c], path: `rules/${c}.json` })),
+      rule_resources: CATEGORIES.map((c) => ({ id: `quietweb_${c}`, enabled: DEFAULT_ON[c], path: `rules/${c}.json` })),
     },
     content_security_policy: {
       extension_pages:
@@ -96,5 +96,5 @@ if (watch) {
   await viteBuild(viteConfig);
   await Promise.all(esbuildTargets.map((t) => esbuild.build(t)));
   writeFileSync(resolve(outDir, 'manifest.json'), JSON.stringify(manifest(), null, 2));
-  console.log(`Built Privora ${pkg.version} -> ${outDir}`);
+  console.log(`Built QuietWeb ${pkg.version} -> ${outDir}`);
 }

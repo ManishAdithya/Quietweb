@@ -18,8 +18,8 @@ export default function Live() {
         <Stat label="First-party" value={k.firstParty.toLocaleString()} />
         <Stat label="Third-party" value={k.thirdParty.toLocaleString()} tone="#22d3ee" />
         <Stat label="Tracker req." value={k.trackerRequests.toLocaleString()} tone={k.trackerRequests ? '#ff4d6d' : undefined} />
-        <Stat label="Blocked" value={k.blocked.toLocaleString()} tone={k.blocked ? '#34d399' : undefined} hint="Confirmed blocked by Privora" />
-        <Stat label="Blocked (other)" value={k.blockedOther.toLocaleString()} hint="ERR_BLOCKED_BY_CLIENT without a matching Privora rule — another extension or browser feature" />
+        <Stat label="Blocked" value={k.blocked.toLocaleString()} tone={k.blocked ? '#34d399' : undefined} hint="Confirmed blocked by QuietWeb" />
+        <Stat label="Blocked (other)" value={k.blockedOther.toLocaleString()} hint="ERR_BLOCKED_BY_CLIENT without a matching QuietWeb rule — another extension or browser feature" />
         <Stat label="From cache" value={k.cached.toLocaleString()} />
         <Stat label="Insecure" value={k.insecure.toLocaleString()} tone={k.insecure ? '#ffb020' : undefined} hint="http:// or ws:// requests from an HTTPS page" />
       </div>

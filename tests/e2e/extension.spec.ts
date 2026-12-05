@@ -104,8 +104,8 @@ test('dashboard and popup render without errors', async ({ context, extensionId 
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`chrome-extension://${extensionId}/dashboard.html#/overview?demo=1`);
-  await expect(page.locator('body')).toContainText(/Privora/i);
+  await expect(page.locator('body')).toContainText(/QuietWeb/i);
   await page.goto(`chrome-extension://${extensionId}/popup.html`);
-  await expect(page.locator('body')).toContainText(/Privora/i);
+  await expect(page.locator('body')).toContainText(/QuietWeb/i);
   expect(errors).toEqual([]);
 });

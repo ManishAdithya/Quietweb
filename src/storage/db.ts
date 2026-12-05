@@ -8,20 +8,20 @@ import { reviveSession } from '../core/session';
  * analyses (snapshots) and aggregated tracker frequency (no site names).
  */
 
-interface PrivoraDB extends DBSchema {
+interface QuietWebDB extends DBSchema {
   sessions: { key: number; value: TabSession };
   snapshots: { key: string; value: Snapshot; indexes: { savedAt: number } };
   trackerStats: { key: string; value: TrackerStat; indexes: { lastSeen: number } };
   kv: { key: string; value: unknown };
 }
 
-const DB_NAME = 'privora';
+const DB_NAME = 'quietweb';
 const DB_VERSION = 1;
-let dbPromise: Promise<IDBPDatabase<PrivoraDB>> | null = null;
+let dbPromise: Promise<IDBPDatabase<QuietWebDB>> | null = null;
 
-export function db(): Promise<IDBPDatabase<PrivoraDB>> {
+export function db(): Promise<IDBPDatabase<QuietWebDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<PrivoraDB>(DB_NAME, DB_VERSION, {
+    dbPromise = openDB<QuietWebDB>(DB_NAME, DB_VERSION, {
       upgrade(d) {
         if (!d.objectStoreNames.contains('sessions')) d.createObjectStore('sessions');
         if (!d.objectStoreNames.contains('snapshots')) d.createObjectStore('snapshots', { keyPath: 'id' }).createIndex('savedAt', 'savedAt');

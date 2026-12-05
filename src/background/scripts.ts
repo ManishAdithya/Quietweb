@@ -2,11 +2,11 @@ import type { Settings } from '../core/types';
 
 /**
  * Content scripts are registered dynamically so that host access can stay optional:
- * Chrome only injects them where the user has granted Privora site access.
+ * Chrome only injects them where the user has granted QuietWeb site access.
  */
 
-const BRIDGE_ID = 'privora-bridge';
-const INSTRUMENT_ID = 'privora-instrument';
+const BRIDGE_ID = 'quietweb-bridge';
+const INSTRUMENT_ID = 'quietweb-instrument';
 
 export interface ScriptStatus {
   bridge: boolean;

@@ -53,7 +53,7 @@ class Store {
       try {
         fn();
       } catch (e) {
-        console.error('[privora] event handler failed', e);
+        console.error('[quietweb] event handler failed', e);
       }
     } else if (this.queue.length < MAX_BUFFERED_EVENTS) this.queue.push(fn);
     else this.stats.droppedBeforeReady++;
@@ -68,7 +68,7 @@ class Store {
       for (const s of sessions) if (open.has(s.tabId) && !this.sessions.has(s.tabId)) this.sessions.set(s.tabId, s);
       await pruneSessions(open);
     } catch (e) {
-      console.warn('[privora] could not restore sessions', e);
+      console.warn('[quietweb] could not restore sessions', e);
       this.stats.storageErrors++;
       this.stats.lastStorageError = String(e);
     }

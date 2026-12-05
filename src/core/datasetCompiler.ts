@@ -27,7 +27,7 @@ export interface SourceMeta {
 
 export const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 
-/** Disconnect category -> Privora category, in priority order for the primary category. */
+/** Disconnect category -> QuietWeb category, in priority order for the primary category. */
 export const CATEGORY_PRIORITY: [string, string][] = [
   ['Cryptomining', 'cryptomining'],
   ['FingerprintingInvasive', 'fingerprinting'],

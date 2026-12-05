@@ -1,8 +1,8 @@
 {
-  "name": "privora",
+  "name": "quietweb",
   "version": "1.0.0",
   "private": true,
-  "description": "Privora — browser privacy intelligence. See what the web sees.",
+  "description": "QuietWeb — browser privacy intelligence. See what the web sees.",
   "type": "module",
   "license": "MIT",
   "scripts": {

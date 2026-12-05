@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generates Privora's PNG icons procedurally (no binary assets in the repo, no image deps).
+ * Generates QuietWeb's PNG icons procedurally (no binary assets in the repo, no image deps).
  * Motif: an eye ("see what the web sees") inside a shield-like rounded tile.
  */
 import { deflateSync } from 'node:zlib';

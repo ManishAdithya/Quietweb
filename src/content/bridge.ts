@@ -1,5 +1,5 @@
 /**
- * Privora isolated-world bridge. Receives counters from the main-world instrumentation,
+ * QuietWeb isolated-world bridge. Receives counters from the main-world instrumentation,
  * aggregates and rate-limits them, and forwards them to the background. Also reports
  * permission states for the top-level document.
  *
@@ -10,10 +10,10 @@
  */
 (() => {
   const G = globalThis as unknown as Record<string, boolean>;
-  if (G.__privoraBridge) return;
-  G.__privoraBridge = true;
+  if (G.__quietwebBridge) return;
+  G.__quietwebBridge = true;
 
-  const MSG = '__privora_instr_v1';
+  const MSG = '__quietweb_instr_v1';
   const KEY_RE = /^[a-zA-Z0-9.]{1,64}$/;
   const HOST_RE = /^[a-z0-9.-]{1,253}$/;
   const isTop = window === window.top;

@@ -13,7 +13,7 @@ const input = (host: string, topSite = 'example.com') => ({
 
 describe('rule plan', () => {
   it('enables category rulesets except social by default', () => {
-    expect(enabledRulesets(settings(), T0)).toEqual(['privora_advertising', 'privora_analytics', 'privora_fingerprinting', 'privora_cryptomining']);
+    expect(enabledRulesets(settings(), T0)).toEqual(['quietweb_advertising', 'quietweb_analytics', 'quietweb_fingerprinting', 'quietweb_cryptomining']);
   });
   it('disables everything while globally paused or turned off', () => {
     const st = settings();

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Compiles the vendored Disconnect tracker list + Privora's curated service catalogue +
+ * Compiles the vendored Disconnect tracker list + QuietWeb's curated service catalogue +
  * synthetic lab classifications into:
  *   - src/generated/trackers.json   compact lookup table bundled with the extension
  *   - public/rules/<category>.json  Declarative Net Request static rulesets
@@ -34,7 +34,7 @@ async function fetchVendor() {
   writeFileSync(p('data/vendor/disconnect-services.json'), text);
   const meta = readJson('data/vendor/disconnect-meta.json');
   try {
-    const c = await (await fetch(COMMITS_URL, { headers: { 'User-Agent': 'privora-dataset-builder' } })).json();
+    const c = await (await fetch(COMMITS_URL, { headers: { 'User-Agent': 'quietweb-dataset-builder' } })).json();
     meta.commit = c[0].sha;
     meta.commitDate = c[0].commit.committer.date;
   } catch (e) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Privora Lab — a controlled, offline test environment.
+ * QuietWeb Lab — a controlled, offline test environment.
  *
  * One HTTP server; virtual hosts are selected by the Host header. Chrome resolves every
  * *.localhost name to 127.0.0.1, so each host below is a distinct "site" with no DNS setup:
@@ -39,8 +39,8 @@ button{font:inherit;background:#18243c;color:#e8edf7;border:1px solid #ffffff22;
 .warn{background:#ffb02014;border:1px solid #ffb02044;border-radius:12px;padding:10px 14px;color:#ffd27a;font-size:13px}`;
 
 const page = (title, body, extraHead = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · Privora Lab</title><style>${css}</style>${extraHead}</head><body><main>
-<nav><a href="${NEWS}/">◆ Privora Lab</a><a href="${NEWS}/tracked">Tracked</a><a href="${O('clean')}/">Clean</a><a href="${NEWS}/fingerprint">Fingerprint</a><a href="${NEWS}/cookies">Cookies</a><a href="${NEWS}/permissions">Permissions</a><a href="${NEWS}/spa">SPA</a></nav>
+<title>${title} · QuietWeb Lab</title><style>${css}</style>${extraHead}</head><body><main>
+<nav><a href="${NEWS}/">◆ QuietWeb Lab</a><a href="${NEWS}/tracked">Tracked</a><a href="${O('clean')}/">Clean</a><a href="${NEWS}/fingerprint">Fingerprint</a><a href="${NEWS}/cookies">Cookies</a><a href="${NEWS}/permissions">Permissions</a><a href="${NEWS}/spa">SPA</a></nav>
 ${body}
 <p style="margin-top:40px;color:#64748b;font-size:12px">Synthetic test environment. All third parties are simulated on *.localhost and classified with clearly-labelled synthetic test data.</p>
 </main></body></html>`;
@@ -62,8 +62,8 @@ const scenarios = [
 function home() {
   return page(
     'Home',
-    `<span class="tag">Synthetic · offline</span><h1>Privora Lab</h1>
-<p style="color:#a9b6d1;max-width:680px">Reproducible scenarios for demonstrating and testing Privora. Open a scenario, then open the Privora popup, side panel or dashboard. Reload a scenario to start a fresh analysis.</p>
+    `<span class="tag">Synthetic · offline</span><h1>QuietWeb Lab</h1>
+<p style="color:#a9b6d1;max-width:680px">Reproducible scenarios for demonstrating and testing QuietWeb. Open a scenario, then open the QuietWeb popup, side panel or dashboard. Reload a scenario to start a fresh analysis.</p>
 <div class="grid">${scenarios.map(([href, t, d]) => `<a class="card" href="${href.startsWith('http') ? href : NEWS + href}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`,
   );
 }
@@ -80,7 +80,7 @@ function tracked() {
   return page(
     'Tracked news page',
     `<span class="tag">Scenario</span><h1>Breaking: Lab mice discover privacy</h1>
-<p style="color:#a9b6d1">This article loads a typical mix of third parties. Watch the Privora side panel as requests arrive.</p>
+<p style="color:#a9b6d1">This article loads a typical mix of third parties. Watch the QuietWeb side panel as requests arrive.</p>
 <img src="${O('cdn-sim')}/img/hero.svg" width="640" height="200" alt="hero" style="max-width:100%;border-radius:14px">
 <div id="ad-slot" class="card" style="margin:16px 0"><b>Advertisement slot</b><span id="ad-status">waiting for ad network…</span></div>
 <h2>Comments (social widget)</h2>
@@ -145,8 +145,8 @@ const COOKIE_HEADERS = [
 function permissionsPage() {
   return page(
     'Permissions',
-    `<span class="tag">Scenario</span><h1>Permission requests</h1><p>Each button triggers a real browser permission flow. Decline or allow — Privora reports the state and what was observed.</p>
-<button onclick="geo()">Request location</button><button onclick="notif()">Request notifications</button><button onclick="cam()">Request camera + mic</button><button onclick="clip()">Read clipboard</button><button onclick="navigator.clipboard.writeText('privora lab')">Write clipboard</button>
+    `<span class="tag">Scenario</span><h1>Permission requests</h1><p>Each button triggers a real browser permission flow. Decline or allow — QuietWeb reports the state and what was observed.</p>
+<button onclick="geo()">Request location</button><button onclick="notif()">Request notifications</button><button onclick="cam()">Request camera + mic</button><button onclick="clip()">Read clipboard</button><button onclick="navigator.clipboard.writeText('quietweb lab')">Write clipboard</button>
 <div id="log" class="log"></div><script>
 const log=(m)=>{document.getElementById('log').textContent+=m+'\\n'};
 function geo(){navigator.geolocation.getCurrentPosition(p=>log('position delivered (accuracy '+Math.round(p.coords.accuracy)+'m)'),e=>log('location: '+e.message))}
@@ -197,7 +197,7 @@ for(let i=0;i<N;i++){const h=hosts[i%4];const sub='s'+(i%Math.ceil(N/10));const 
 function blocking() {
   return page(
     'Blocking check',
-    `<span class="tag">Scenario</span><h1>Tracker blocking check</h1><p>Each synthetic script sets a flag when it runs. With Privora protection on (advertising, analytics and fingerprinting categories), those three should be <span class="bad">blocked</span>; social is not blocked by default; essential services always load.</p>
+    `<span class="tag">Scenario</span><h1>Tracker blocking check</h1><p>Each synthetic script sets a flag when it runs. With QuietWeb protection on (advertising, analytics and fingerprinting categories), those three should be <span class="bad">blocked</span>; social is not blocked by default; essential services always load.</p>
 <div id="log" class="log">checking…</div>
 <script src="${O('adnet-sim')}/ad.js"></script><script src="${O('metrics-sim')}/m.js"></script><script src="${O('fp-sim')}/fp.js?passive=1"></script><script src="${O('social-sim')}/sdk.js"></script><script src="${O('cdn-sim')}/lib.js"></script><script src="${O('pay-sim')}/checkout.js"></script>
 <script>setTimeout(()=>{const f=window.__lab||{};document.getElementById('log').innerHTML=[['adnet-sim (advertising)','ad'],['metrics-sim (analytics)','metrics'],['fp-sim (fingerprinting)','fp'],['social-sim (social)','social'],['cdn-sim (CDN)','cdn'],['pay-sim (payment)','pay']].map(([l,k])=>l+': '+(f[k]?'<span class=ok>loaded</span>':'<span class=bad>blocked / not loaded</span>')).join('<br>')},800)</script>`,
@@ -207,7 +207,7 @@ function blocking() {
 function normal() {
   return page(
     'Normal behaviour',
-    `<span class="tag">Scenario</span><h1>Shop checkout (no tracking)</h1><p>Uses a CDN library and a payment provider script. They are third-party but essential: Privora classifies them and does not penalise them.</p>
+    `<span class="tag">Scenario</span><h1>Shop checkout (no tracking)</h1><p>Uses a CDN library and a payment provider script. They are third-party but essential: QuietWeb classifies them and does not penalise them.</p>
 <script src="${O('cdn-sim')}/lib.js"></script><script src="${O('pay-sim')}/checkout.js"></script><img src="${O('cdn-sim')}/img/product.svg" width="200" height="120" alt="product"><div id="log" class="log"></div>
 <script>setTimeout(()=>document.getElementById('log').textContent='cdn loaded: '+!!(window.__lab&&window.__lab.cdn)+'\\npayment loaded: '+!!(window.__lab&&window.__lab.pay),500)</script>`,
   );
@@ -263,7 +263,7 @@ const routes = {
   'metrics-sim': (path, _url, res) => {
     if (path === '/m.js') return js(res, `(function(){window.__lab=window.__lab||{};window.__lab.metrics=true;new Image().src='${O('metrics-sim')}/collect.gif?pv=1&t='+Date.now()})();`);
     if (path === '/collect' && _url) return empty(res, 204);
-    return gif(res, { 'Set-Cookie': '_privora_lab_uid=synthetic; Path=/; Max-Age=63072000; SameSite=None; Secure' });
+    return gif(res, { 'Set-Cookie': '_quietweb_lab_uid=synthetic; Path=/; Max-Age=63072000; SameSite=None; Secure' });
   },
   'social-sim': (path, _url, res) => {
     if (path === '/widget') return html(res, `<body style="margin:0;background:#0d1424;color:#e8edf7;font:13px system-ui;padding:12px">👍 <b>Like</b> · 42 people like this <span style="color:#8a9bbd">(social-sim widget — synthetic)</span><img src="/px.gif" alt=""></body>`, { 'Set-Cookie': 'social_sim_session=synthetic; Path=/; Max-Age=31536000; SameSite=None; Secure' });
@@ -330,6 +330,6 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Privora Lab running → ${NEWS}/`);
+  console.log(`QuietWeb Lab running → ${NEWS}/`);
   console.log(`Clean site            → ${O('clean')}/`);
 });

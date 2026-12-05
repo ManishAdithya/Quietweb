@@ -1,5 +1,5 @@
 /**
- * Shared domain model for Privora. Pure types only — no browser APIs.
+ * Shared domain model for QuietWeb. Pure types only — no browser APIs.
  * Everything here must be JSON-serialisable (persisted to IndexedDB and sent over extension messaging).
  */
 
@@ -39,7 +39,7 @@ export interface Classification {
   source: ClassificationSource;
   /** Secondary categories the dataset also lists this domain under. */
   tags: Category[];
-  /** True for synthetic Privora Lab classifications (*.localhost only). */
+  /** True for synthetic QuietWeb Lab classifications (*.localhost only). */
   synthetic: boolean;
 }
 
@@ -64,9 +64,9 @@ export type RequestState =
   | 'pending'
   | 'ok'
   | 'error'
-  /** Failed with ERR_BLOCKED_BY_CLIENT and a Privora rule matches: blocked by Privora. */
+  /** Failed with ERR_BLOCKED_BY_CLIENT and a QuietWeb rule matches: blocked by QuietWeb. */
   | 'blocked'
-  /** Failed with ERR_BLOCKED_BY_CLIENT but no Privora rule matches: another extension/browser feature. */
+  /** Failed with ERR_BLOCKED_BY_CLIENT but no QuietWeb rule matches: another extension/browser feature. */
   | 'blocked_other'
   | 'redirected';
 
@@ -101,7 +101,7 @@ export interface RequestRecord {
   error?: string;
   redirectedTo?: string;
   durationMs?: number;
-  /** A Privora blocking rule matches this request (computed locally). */
+  /** A QuietWeb blocking rule matches this request (computed locally). */
   ruleMatch?: RuleMatch | null;
 }
 

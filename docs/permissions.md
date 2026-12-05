@@ -16,12 +16,12 @@ Not requested: `tabs` (URLs come from webRequest/webNavigation), `history`, `dec
 
 ## Incognito
 
-`"incognito": "split"`. Privora is disabled in incognito until the user enables it in `chrome://extensions`. Then it runs a separate worker with its own IndexedDB, which Chrome discards when the incognito session ends.
+`"incognito": "split"`. QuietWeb is disabled in incognito until the user enables it in `chrome://extensions`. Then it runs a separate worker with its own IndexedDB, which Chrome discards when the incognito session ends.
 
 ## Page permissions (the Permissions view)
 
-Privora reports, per site and frame:
+QuietWeb reports, per site and frame:
 
-- **State** from `navigator.permissions.query` — granted / denied / prompt — or **Unsupported** / **Unknown** where the browser does not expose it. Privora never guesses.
+- **State** from `navigator.permissions.query` — granted / denied / prompt — or **Unsupported** / **Unknown** where the browser does not expose it. QuietWeb never guesses.
 - **Permissions-Policy**, i.e. whether the document is even allowed to request the feature (`document.permissionsPolicy` / `featurePolicy`).
 - **Observed use** — calls to getUserMedia, geolocation, Notification.requestPermission, clipboard and so on, captured by the instrumentation.

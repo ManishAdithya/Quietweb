@@ -30,7 +30,7 @@ export function normalizeHost(input: unknown): string | null {
 /**
  * Registrable domain ("site") for a host.
  *  - IPs and bare "localhost" are their own site.
- *  - "*.localhost" uses the label before ".localhost" (so the Privora Lab's
+ *  - "*.localhost" uses the label before ".localhost" (so the QuietWeb Lab's
  *    adnet-sim.localhost and news.localhost are different sites, like real eTLD+1s).
  *  - Otherwise PSL via tldts, including private suffixes.
  */
@@ -124,7 +124,7 @@ export function checkRestricted(url: string | undefined, fileAccess = false): Re
     case 'file:':
       return fileAccess
         ? { restricted: false }
-        : { restricted: true, reason: 'Local files need "Allow access to file URLs" enabled for Privora in chrome://extensions.' };
+        : { restricted: true, reason: 'Local files need "Allow access to file URLs" enabled for QuietWeb in chrome://extensions.' };
     case 'chrome:':
     case 'edge:':
     case 'brave:':

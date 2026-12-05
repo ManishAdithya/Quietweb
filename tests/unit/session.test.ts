@@ -40,7 +40,7 @@ describe('request processing', () => {
     expect(s.counters.thirdParty).toBe(0);
   });
 
-  it('distinguishes Privora blocks from other blockers and matched-but-loaded', () => {
+  it('distinguishes QuietWeb blocks from other blockers and matched-but-loaded', () => {
     const s = session();
     req(s, 'https://ad.doubleclick.net/a.js', { outcome: 'blocked' });
     req(s, 'https://unknown-widget.example/w.js', { outcome: 'blocked' });

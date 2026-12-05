@@ -106,7 +106,7 @@ export default function Overview() {
           </p>
         </Card>
 
-        <Card title="Why this score" subtitle="Each deduction is capped and every signal is counted once." action={<InfoTip text="Correlated signals are assigned to exactly one factor. CDN, payment and sign-in services are never penalised. Requests blocked by Privora do not count against the site." />}>
+        <Card title="Why this score" subtitle="Each deduction is capped and every signal is counted once." action={<InfoTip text="Correlated signals are assigned to exactly one factor. CDN, payment and sign-in services are never penalised. Requests blocked by QuietWeb do not count against the site." />}>
           {score.status !== 'ok' ? (
             <p className="text-sm text-mist-400">{score.insufficientReason}</p>
           ) : score.deductions.length === 0 ? (
@@ -148,7 +148,7 @@ export default function Overview() {
         <Stat label="Requests" value={session.counters.total.toLocaleString()} icon={<Globe2 className="size-3" />} />
         <Stat label="Third-party sites" value={thirdSites} hint="Distinct registrable domains other than the page's (same-organisation domains excluded)" />
         <Stat label="Known trackers" value={trackers.length} tone={trackers.length ? '#ff4d6d' : undefined} icon={<Radar className="size-3" />} hint={`${orgs.size} organisations`} />
-        <Stat label="Blocked" value={session.counters.blocked} tone={session.counters.blocked ? '#34d399' : undefined} hint="Confirmed: ERR_BLOCKED_BY_CLIENT and a matching Privora rule" />
+        <Stat label="Blocked" value={session.counters.blocked} tone={session.counters.blocked ? '#34d399' : undefined} hint="Confirmed: ERR_BLOCKED_BY_CLIENT and a matching QuietWeb rule" />
         <Stat label="Cookies" value={session.cookies?.total ?? '—'} icon={<Cookie className="size-3" />} hint={session.cookies ? `${session.cookies.tracking} known tracking` : 'Not analysed yet'} />
         <Stat label="FP patterns" value={fp.patternsCount} tone={fp.patternsCount ? '#c45cff' : undefined} icon={<Fingerprint className="size-3" />} hint={`${fp.observedApis.length} fingerprinting-relevant APIs observed`} />
       </div>

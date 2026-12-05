@@ -8,7 +8,7 @@ import { store } from './store';
 import { broadcast, registerUiPorts } from './ui';
 
 /**
- * Privora background service worker (Manifest V3).
+ * QuietWeb background service worker (Manifest V3).
  * All listeners are attached synchronously during the first turn of the event loop so the
  * browser can wake the worker for them; state is hydrated asynchronously afterwards and
  * events arriving in the meantime are buffered by the store.
@@ -62,4 +62,4 @@ async function init(): Promise<void> {
   refreshAllBadges();
 }
 
-init().catch((e) => console.error('[privora] init failed', e));
+init().catch((e) => console.error('[quietweb] init failed', e));

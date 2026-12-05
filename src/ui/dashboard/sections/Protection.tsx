@@ -222,7 +222,7 @@ export default function Protection() {
         <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-5">
           {(
             [
-              ['Enabled rulesets', rules.enabledRulesets.length ? rules.enabledRulesets.map((r) => r.replace('privora_', '')).join(', ') : 'none'],
+              ['Enabled rulesets', rules.enabledRulesets.length ? rules.enabledRulesets.map((r) => r.replace('quietweb_', '')).join(', ') : 'none'],
               ['Static rules active', rules.staticRules.toLocaleString()],
               ['Dynamic rules', `${rules.dynamicRules} / ${rules.dynamicLimit.toLocaleString()}`],
               ['Session rules (pauses)', String(rules.sessionRules)],
@@ -236,7 +236,7 @@ export default function Protection() {
           ))}
         </dl>
         <p className="mt-3 text-xs leading-relaxed text-mist-400">
-          Precedence: temporary pause &gt; site allowlist &gt; tracker exceptions &gt; custom allow &gt; custom block &gt; individually blocked trackers &gt; category rules. A request counts as <b>blocked</b> only when Chrome reports it was blocked and a Privora rule matches; requests that merely match a rule (e.g. exceptions) are labelled separately.
+          Precedence: temporary pause &gt; site allowlist &gt; tracker exceptions &gt; custom allow &gt; custom block &gt; individually blocked trackers &gt; category rules. A request counts as <b>blocked</b> only when Chrome reports it was blocked and a QuietWeb rule matches; requests that merely match a rule (e.g. exceptions) are labelled separately.
         </p>
       </Card>
     </div>

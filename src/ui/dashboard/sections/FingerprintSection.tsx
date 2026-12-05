@@ -6,7 +6,7 @@ import { useAnalysis } from '../useAnalysis';
 
 const LEVELS = [
   { id: 'potential', title: '1 · Potentially accessible', icon: <Eye className="size-4" />, text: 'What any website could read from this browser without asking. Not an observation about this site.', color: '#8a9bbd' },
-  { id: 'observed', title: '2 · Observed API access', icon: <ScanSearch className="size-4" />, text: 'Browser APIs this page actually called, as seen by Privora’s instrumentation.', color: '#22d3ee' },
+  { id: 'observed', title: '2 · Observed API access', icon: <ScanSearch className="size-4" />, text: 'Browser APIs this page actually called, as seen by QuietWeb’s instrumentation.', color: '#22d3ee' },
   { id: 'pattern', title: '3 · Fingerprinting pattern', icon: <Fingerprint className="size-4" />, text: 'Combinations of calls consistent with fingerprinting. Explained, with confidence levels — never a single call.', color: '#c45cff' },
   { id: 'confirmed', title: '4 · Known tracking', icon: <ShieldAlert className="size-4" />, text: 'Activity from organisations the tracker dataset lists as fingerprinting providers.', color: '#ff4d6d' },
 ] as const;
@@ -43,7 +43,7 @@ function useLocalSurfaces() {
         ctx.fillStyle = '#f60';
         ctx.fillRect(100, 1, 62, 20);
         ctx.fillStyle = '#069';
-        ctx.fillText('Privora ✓ 𝕏 ◆', 2, 15);
+        ctx.fillText('QuietWeb ✓ 𝕏 ◆', 2, 15);
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(c.toDataURL()));
         const hex = [...new Uint8Array(buf)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
         out.push({ label: 'Canvas render hash', value: `${hex}… (computed now, not stored)`, group: 'canvas' });
@@ -67,7 +67,7 @@ export default function FingerprintSection() {
     <div className="space-y-5">
       {!fp.instrumentationActive && (
         <Banner>
-          Instrumentation has not reported from this page. Possible reasons: it is disabled in Settings, the page loaded before Privora was installed or granted access (reload it), or this is a saved/demo session. Network-based findings are still shown.
+          Instrumentation has not reported from this page. Possible reasons: it is disabled in Settings, the page loaded before QuietWeb was installed or granted access (reload it), or this is a saved/demo session. Network-based findings are still shown.
         </Banner>
       )}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -86,7 +86,7 @@ export default function FingerprintSection() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-        <Card title="Signals & reasoning" subtitle="Why Privora classified what it saw — confidence reflects how specific the combination is.">
+        <Card title="Signals & reasoning" subtitle="Why QuietWeb classified what it saw — confidence reflects how specific the combination is.">
           {fp.signals.length === 0 ? (
             <p className="flex items-center gap-2 py-6 text-sm text-ok">
               <CheckCircle2 className="size-4" /> No fingerprinting signals observed on this page.
@@ -161,14 +161,14 @@ export default function FingerprintSection() {
 
       <Card title="Instrumentation limitations">
         <ul className="grid gap-2 text-xs leading-relaxed text-mist-300 md:grid-cols-2">
-          <li>· <b>Timing:</b> instrumentation is injected at document start; scripts inlined before injection, or pages already open when Privora was installed, are not observed until reload.</li>
+          <li>· <b>Timing:</b> instrumentation is injected at document start; scripts inlined before injection, or pages already open when QuietWeb was installed, are not observed until reload.</li>
           <li>· <b>Workers:</b> Web Workers, Service Workers and Worklets (incl. AudioWorklet) run outside the page and are not instrumented.</li>
-          <li>· <b>Frames:</b> cross-origin iframes are instrumented only where Privora has host access; sandboxed/opaque frames may not report.</li>
+          <li>· <b>Frames:</b> cross-origin iframes are instrumented only where QuietWeb has host access; sandboxed/opaque frames may not report.</li>
           <li>· <b>Bypasses:</b> a determined script can obtain pristine APIs (e.g. from a fresh iframe before injection) or detect wrapping; absence of signals is not proof of absence.</li>
           <li>· <b>Restricted pages:</b> browser-internal pages and extension stores cannot be instrumented.</li>
           <li>· <b>Self-reported:</b> a page can forge instrumentation events about itself; they are validated and bounded but can only affect that page’s own analysis.</li>
           <li>· <b>Attribution:</b> calling scripts are sampled from stack traces (first calls per API) and only the hostname is kept.</li>
-          <li>· <b>Privacy:</b> Privora counts calls; it never captures canvas pixels, audio output, GPU strings or device labels from pages. {Object.keys(API_CATALOG).length} APIs are monitored.</li>
+          <li>· <b>Privacy:</b> QuietWeb counts calls; it never captures canvas pixels, audio output, GPU strings or device labels from pages. {Object.keys(API_CATALOG).length} APIs are monitored.</li>
         </ul>
       </Card>
     </div>
