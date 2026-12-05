@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "website", "runtimeExecutable": "npm", "runtimeArgs": ["run", "site:dev"], "port": 5180 },
+    { "name": "lab", "runtimeExecutable": "node", "runtimeArgs": ["test-site/server.mjs"], "port": 7300 }
+  ]
+}

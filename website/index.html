@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privora — See what the web sees</title>
+    <meta name="description" content="Privora is a local-first browser privacy intelligence extension. It reveals trackers, fingerprinting, cookies and data flows on every page — and blocks them." />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#04060c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!-- ============ INTRO ============ -->
+    <div id="intro" aria-hidden="true">
+      <div class="intro-grid"></div>
+      <div class="intro-core">
+        <svg class="intro-eye" viewBox="0 0 200 120">
+          <defs>
+            <linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient>
+          </defs>
+          <path class="lid" d="M10 60 C45 10 155 10 190 60 C155 110 45 110 10 60 Z" />
+          <circle class="iris" cx="100" cy="60" r="26" />
+          <circle class="pupil" cx="100" cy="60" r="10" />
+        </svg>
+        <div class="intro-word" data-text="PRIVORA">PRIVORA</div>
+        <div class="intro-meta"><span id="intro-status">initialising privacy core</span><span id="intro-pct">000</span></div>
+        <div class="intro-bar"><i id="intro-bar"></i></div>
+      </div>
+      <div class="intro-shutter top"></div>
+      <div class="intro-shutter bottom"></div>
+    </div>
+
+    <div id="cursor" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Privora home">
+        <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M4 32C12 18 22 12 32 12s20 6 28 20c-8 14-18 20-28 20S12 46 4 32z" fill="none" stroke="url(#ng)" stroke-width="5" /><circle cx="32" cy="32" r="9" fill="url(#ng)" /><defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient></defs></svg>
+        <span>Privora</span>
+      </a>
+      <nav>
+        <a href="#sees">Exposure</a>
+        <a href="#features">Features</a>
+        <a href="#graph">Graph</a>
+        <a href="#score">Score</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn small" href="#install">Get Privora</a>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Browser privacy intelligence · local-first</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="word">See what</span></span>
+            <span class="line"><span class="word grad">the web sees.</span></span>
+          </h1>
+          <p class="lead">Every page you open quietly talks to dozens of companies. Privora watches the conversation — trackers, fingerprinting, cookies, permissions — explains it in plain language, and lets you shut it down.</p>
+          <div class="cta">
+            <a class="btn" href="#install"><span>Install the extension</span></a>
+            <a class="btn ghost" href="#sees"><span>Scan this browser</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt data-count="4034">0</dt><dd>tracker domains classified</dd></div>
+            <div><dt data-count="1798">0</dt><dd>organisations mapped</dd></div>
+            <div><dt data-count="0" data-suffix=" bytes">0</dt><dd>sent to any server</dd></div>
+          </dl>
+        </div>
+        <div class="hero-hud" aria-hidden="true">
+          <div class="hud-ring"></div>
+          <div class="hud-label l1">canvas.toDataURL <b>blocked</b></div>
+          <div class="hud-label l2">adnet → 3rd party <b class="bad">tracker</b></div>
+          <div class="hud-label l3">cdn.example <b class="good">essential</b></div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Trackers</span><i>◆</i><span>Fingerprinting</span><i>◆</i><span>Cookies</span><i>◆</i><span>Permissions</span><i>◆</i><span>Data flows</span><i>◆</i><span>Blocking</span><i>◆</i><span>Reports</span><i>◆</i>
+          <span>Trackers</span><i>◆</i><span>Fingerprinting</span><i>◆</i><span>Cookies</span><i>◆</i><span>Permissions</span><i>◆</i><span>Data flows</span><i>◆</i><span>Blocking</span><i>◆</i><span>Reports</span><i>◆</i>
+        </div>
+      </div>
+
+      <!-- ============ WHAT THE WEB SEES ============ -->
+      <section id="sees" class="section sees">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 · Live exposure scan</p>
+          <h2>This is what <span class="grad">any website</span> can read about you. Right now.</h2>
+          <p class="sub">Computed in your browser, on this page. Nothing below leaves your device — this site has no analytics, no cookies and no server calls.</p>
+        </div>
+        <div class="terminal reveal" id="terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>privora://local-scan</span><button id="rescan" class="term-btn" type="button">re-scan</button></div>
+          <div class="term-body" id="term-body"></div>
+          <div class="term-foot">
+            <div>
+              <span class="k">Fingerprint entropy (estimate)</span>
+              <div class="entropy"><i id="entropy-bar"></i></div>
+            </div>
+            <div class="fp-id"><span class="k">Your local fingerprint</span><b id="fp-hash">——————</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURES ============ -->
+      <section id="features" class="section">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 · Capabilities</p>
+          <h2>Six engines. <span class="grad">One honest answer.</span></h2>
+        </div>
+        <div class="features">
+          <article class="feature tilt reveal" style="--c: #22d3ee">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg></div>
+            <h3>Real-time network monitor</h3>
+            <p>Every request a page makes, classified as first-party, tracker, essential service or unknown — without reading bodies, headers or query strings.</p>
+            <span class="f-tag">webRequest · ring buffer</span>
+          </article>
+          <article class="feature tilt reveal" style="--c: #ff4d6d">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></svg></div>
+            <h3>Tracker intelligence</h3>
+            <p>An open, versioned dataset of 4,000+ tracker domains mapped to 1,800 organisations. Same-company domains are recognised as first-party.</p>
+            <span class="f-tag">Disconnect · CC BY-NC-SA</span>
+          </article>
+          <article class="feature tilt reveal" style="--c: #a78bfa">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 11c0 3-1 6-3 8M8 7a6 6 0 0 1 10 4c0 2 0 4-1 6M5 10a8 8 0 0 1 2-4M4 15c.5-1 1-2.5 1-4M15 21c.5-1 1-2.5 1.2-4M12 15c0 1.5-.3 3-1 4" /></svg></div>
+            <h3>Fingerprint detection</h3>
+            <p>Canvas read-back, WebGL GPU queries, audio stacks, font probing, WebRTC. Graded as potential → observed → pattern → confirmed. Never guessed.</p>
+            <span class="f-tag">main-world instrumentation</span>
+          </article>
+          <article class="feature tilt reveal" style="--c: #ffb020">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" /><circle cx="8.5" cy="9" r="1" /><circle cx="15" cy="15" r="1" /><circle cx="9" cy="15" r="1" /></svg></div>
+            <h3>Cookie intelligence</h3>
+            <p>Lifetimes, SameSite, Secure, HttpOnly, partitioning and tracking purpose — explained per cookie. Values are never read into storage.</p>
+            <span class="f-tag">chrome.cookies · CHIPS</span>
+          </article>
+          <article class="feature tilt reveal" style="--c: #34d399">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z" /><path d="m9 12 2 2 4-4" /></svg></div>
+            <h3>Precision blocking</h3>
+            <p>Declarative Net Request rulesets by category, per-site protection, custom rules, allowlists and a temporary pause. “Blocked” means confirmed — not just matched.</p>
+            <span class="f-tag">DNR · 1,800+ rules</span>
+          </article>
+          <article class="feature tilt reveal" style="--c: #67e8f9">
+            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7" /></svg></div>
+            <h3>Explainable score</h3>
+            <p>A 0–100 privacy score where every point lost is itemised, capped and documented. Too little data? It says so instead of inventing a number.</p>
+            <span class="f-tag">methodology v1.0</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ GRAPH (pinned) ============ -->
+      <section id="graph" class="section graph-section">
+        <div class="graph-pin">
+          <div class="graph-copy">
+            <p class="eyebrow">03 · Tracking network</p>
+            <h2 id="graph-title">One page. <span class="grad">Twenty-three companies.</span></h2>
+            <p class="sub" id="graph-sub">Each node is a service your browser contacted. Lines are who-loaded-whom. Red is tracking.</p>
+            <div class="graph-steps">
+              <div class="gstep" data-step="0"><b>Load</b> a news article</div>
+              <div class="gstep" data-step="1"><b>Watch</b> third parties chain-load trackers</div>
+              <div class="gstep" data-step="2"><b>Enable</b> Privora protection</div>
+            </div>
+            <div class="graph-legend"><span><i style="background:#22d3ee"></i>site</span><span><i style="background:#ff4d6d"></i>tracker</span><span><i style="background:#a78bfa"></i>fingerprinting</span><span><i style="background:#34d399"></i>essential</span><span><i style="background:#64748b"></i>unknown</span></div>
+          </div>
+          <div class="graph-stage"><canvas id="graph-canvas" aria-label="Animated tracking network illustration" role="img"></canvas><div class="graph-badge" id="graph-badge">protection off</div></div>
+        </div>
+      </section>
+
+      <!-- ============ SCORE ============ -->
+      <section id="score" class="section score">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 · The Privora Score</p>
+          <h2>A number you can <span class="grad">argue with.</span></h2>
+          <p class="sub">Every deduction is shown, capped and explained. Scroll to analyse a typical tracked news page.</p>
+        </div>
+        <div class="score-wrap">
+          <div class="score-dial reveal">
+            <svg viewBox="0 0 200 200">
+              <defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient></defs>
+              <circle cx="100" cy="100" r="84" class="track" />
+              <circle cx="100" cy="100" r="84" class="arc" id="score-arc" />
+            </svg>
+            <div class="score-num"><b id="score-num">100</b><span id="score-band">analysing…</span></div>
+          </div>
+          <ul class="factors" id="factors">
+            <li data-v="22" data-max="40"><span>Known trackers</span><i><b></b></i><em>−0</em></li>
+            <li data-v="14" data-max="25"><span>Fingerprinting</span><i><b></b></i><em>−0</em></li>
+            <li data-v="6" data-max="10"><span>Third-party breadth</span><i><b></b></i><em>−0</em></li>
+            <li data-v="7" data-max="10"><span>Tracking cookies</span><i><b></b></i><em>−0</em></li>
+            <li data-v="2" data-max="5"><span>Cookie security</span><i><b></b></i><em>−0</em></li>
+            <li data-v="3" data-max="9"><span>Sensitive APIs</span><i><b></b></i><em>−0</em></li>
+            <li data-v="0" data-max="15"><span>Insecure transport</span><i><b></b></i><em>−0</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PRINCIPLES ============ -->
+      <section class="section principles">
+        <div class="principle reveal"><b>0</b><span>telemetry, analytics or remote logging</span></div>
+        <div class="principle reveal"><b>100%</b><span>analysis performed on your device</span></div>
+        <div class="principle reveal"><b>Never</b><span>stores cookie values, bodies or query strings</span></div>
+        <div class="principle reveal"><b>Opt-in</b><span>site access, incognito and dataset updates</span></div>
+      </section>
+
+      <!-- ============ INSTALL ============ -->
+      <section id="install" class="section install">
+        <div class="section-head reveal">
+          <p class="eyebrow">05 · Install</p>
+          <h2>Running in <span class="grad">under a minute.</span></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="n">01</span><h3>Build</h3><pre><code>npm install
+npm run build</code></pre><p>Produces an unpacked extension in <code>dist/</code>.</p></li>
+          <li class="step reveal"><span class="n">02</span><h3>Load</h3><pre><code>chrome://extensions
+→ Developer mode
+→ Load unpacked → dist/</code></pre><p>Chrome 121 or newer.</p></li>
+          <li class="step reveal"><span class="n">03</span><h3>Grant & explore</h3><pre><code>npm run lab
+→ http://news.localhost:7300</code></pre><p>Allow site access on the welcome screen, then open the lab’s scenarios.</p></li>
+        </ol>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq" class="section faq">
+        <div class="section-head reveal">
+          <p class="eyebrow">06 · Questions</p>
+          <h2>Straight answers.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="reveal"><summary>Does Privora send my browsing data anywhere?</summary><p>No. There is no telemetry, analytics or remote logging. The only optional network request is a manual dataset update from the public tracker list on GitHub, which you trigger yourself — and it is validated before use.</p></details>
+          <details class="reveal"><summary>Why does it ask for access to all sites?</summary><p>Fingerprinting detection needs a small script in each page, and cookie analysis needs host access. Access is optional: without it, network monitoring and blocking still work, and the extension tells you exactly what is unavailable.</p></details>
+          <details class="reveal"><summary>Is “blocked” really blocked?</summary><p>Privora only reports a request as blocked when Chrome failed it with a client block <em>and</em> one of Privora’s own rules matches it. A rule match on a request that still loaded is shown separately.</p></details>
+          <details class="reveal"><summary>Can it detect every fingerprinting technique?</summary><p>No tool can. Privora observes common APIs and grades evidence in four levels. Server-side and network-level fingerprinting (TLS, IP) are invisible to an extension, and the limitations page says so.</p></details>
+          <details class="reveal"><summary>Will blocking break websites?</summary><p>Essential services (CDNs, payments, sign-in) are never blocked by category rules, and the social category is off by default. If a site misbehaves, turn protection off for that site with one click or pause everything temporarily.</p></details>
+          <details class="reveal"><summary>What about incognito?</summary><p>Disabled by default. If you allow it in Chrome, incognito data stays in a separate, ephemeral store that disappears with the session.</p></details>
+        </div>
+      </section>
+
+      <section class="section final reveal">
+        <h2>The web is watching.<br /><span class="grad">Now you are too.</span></h2>
+        <a class="btn" href="#install"><span>Get Privora</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Privora · local-first privacy intelligence</span>
+      <span>Tracker data © Disconnect, Inc. (CC BY-NC-SA 4.0)</span>
+      <span>This page uses no cookies, analytics or external requests.</span>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
