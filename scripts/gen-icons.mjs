@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates QuietWeb's PNG icons procedurally (no binary assets in the repo, no image deps).
- * Motif: an eye ("see what the web sees") inside a shield-like rounded tile.
+ * Motif: a lens (ring) with a signal bar beneath it, on a black tile; the "off" set is muted grey.
  */
 import { deflateSync } from 'node:zlib';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -43,35 +43,20 @@ function png(size, rgba) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-const lerp = (a, b, t) => a + (b - a) * t;
-const mix = (c1, c2, t) => c1.map((v, i) => lerp(v, c2[i], t));
-
 function sample(x, y, muted) {
-  // x,y in [-1,1]
-  const cyan = muted ? [148, 163, 184] : [34, 211, 238];
-  const violet = muted ? [100, 116, 139] : [167, 139, 250];
-  const bgA = [10, 15, 30];
-  const bgB = [17, 24, 48];
-  // rounded square tile
-  const r = 0.36;
-  const qx = Math.max(Math.abs(x) - (1 - r), 0);
-  const qy = Math.max(Math.abs(y) - (1 - r), 0);
+  // x,y in [-1,1] -> u,v in the 64-unit space of the SVG mark
+  const u = (x + 1) * 32;
+  const v = (y + 1) * 32;
+  // black rounded tile
+  const r = 14;
+  const qx = Math.max(Math.abs(u - 32) - (32 - r), 0);
+  const qy = Math.max(Math.abs(v - 32) - (32 - r), 0);
   if (Math.hypot(qx, qy) > r) return null;
-  let col = mix(bgA, bgB, (y + 1) / 2);
-  // eye almond: intersection of two circles
-  const R = 1.05;
-  const off = 0.62;
-  const d1 = Math.hypot(x, y - off) - R;
-  const d2 = Math.hypot(x, y + off) - R;
-  const almond = Math.max(d1, d2);
-  const grad = mix(cyan, violet, (x + 1) / 2);
-  if (Math.abs(almond) < 0.07) col = grad;
-  const rr = Math.hypot(x, y);
-  if (almond < -0.07) {
-    if (rr < 0.34) col = mix(grad, [255, 255, 255], 0.08);
-    if (rr < 0.16) col = [6, 10, 20];
-    if (Math.hypot(x + 0.09, y + 0.1) < 0.06) col = [240, 253, 255];
-  }
+  let col = [0, 0, 0];
+  // ring: circle at (29,29), r 15, stroke 8
+  if (Math.abs(Math.hypot(u - 29, v - 29) - 15) < 4) col = muted ? [120, 118, 112] : [245, 243, 238];
+  // signal bar: x 36..58, y 45..54
+  if (u >= 36 && u <= 58 && v >= 45 && v <= 54) col = muted ? [70, 68, 64] : [77, 124, 255];
   return col;
 }
 
@@ -85,7 +70,7 @@ function render(size, muted) {
         for (let sx = 0; sx < SS; sx++) {
           const x = ((px + (sx + 0.5) / SS) / size) * 2 - 1;
           const y = ((py + (sy + 0.5) / SS) / size) * 2 - 1;
-          const c = sample(x * 1.02, y * 1.02, muted);
+          const c = sample(x, y, muted);
           if (c) {
             rs += c[0];
             gs += c[1];

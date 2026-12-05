@@ -8,21 +8,12 @@ export function cx(...c: (string | false | null | undefined)[]): string {
 }
 
 export function Logo({ size = 28, withText = true, className }: { size?: number; withText?: boolean; className?: string }) {
-  const id = useId();
   return (
     <div className={cx('flex items-center gap-2.5', className)}>
       <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-        <defs>
-          <linearGradient id={`${id}g`} x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#67e8f9" />
-            <stop offset="1" stopColor="#a78bfa" />
-          </linearGradient>
-        </defs>
-        <rect x="2" y="2" width="60" height="60" rx="18" fill="#0b1222" stroke="rgb(148 163 184 / .18)" />
-        <path d="M8 32 Q32 8 56 32 Q32 56 8 32 Z" fill="none" stroke={`url(#${id}g)`} strokeWidth="4" strokeLinejoin="round" />
-        <circle cx="32" cy="32" r="10" fill={`url(#${id}g)`} />
-        <circle cx="32" cy="32" r="4.5" fill="#05070d" />
-        <circle cx="29" cy="29" r="2" fill="#ecfeff" />
+        <rect width="64" height="64" rx="14" fill="#000" stroke="rgb(255 255 255 / .12)" />
+        <circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" strokeWidth="8" />
+        <rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff" />
       </svg>
       {withText && (
         <span className="font-display text-[17px] font-semibold tracking-tight">
