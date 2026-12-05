@@ -40,8 +40,8 @@ const mast = $('#mast')!;
 ScrollTrigger.create({ start: 40, end: 'max', onToggle: (s) => mast.classList.toggle('scrolled', s.isActive) });
 
 // ---------------- hero ----------------
-const chatter = createChatter($<HTMLCanvasElement>('#chatter')!, sample.domains.map(([d]) => d), reduced);
-$('#ds-version')!.textContent = `open dataset (${sample.version})`;
+const chatter = createChatter($<HTMLCanvasElement>('#chatter')!, $<HTMLCanvasElement>('#lens')!, sample.domains.map(([d]) => d), reduced);
+$('#ds-version')!.textContent = 'open tracker list';
 const toggle = $<HTMLButtonElement>('#quiet-toggle')!;
 const headline = $('.headline')!;
 const lines = $$('.headline .hl');
@@ -55,8 +55,8 @@ toggle.addEventListener('click', () => {
   $('#quiet-state')!.textContent = on ? 'on' : 'off';
   chatter.setQuiet(on);
   $('#chatter-note')!.textContent = on
-    ? `${sample.domains.length} tracker domains from ${sample.sampleOrgs} companies, silenced.`
-    : 'Move your cursor through the noise.';
+    ? `${sample.domains.length} tracking addresses from ${sample.sampleOrgs} companies, silenced.`
+    : 'Try it, or move your mouse over the background.';
   const copy = on ? COPY.on : COPY.off;
   gsap.to(lines, {
     yPercent: 105,
@@ -93,27 +93,58 @@ $$('[data-count]').forEach((n) => {
 
 // ---------------- section heads: line wipe ----------------
 if (!reduced) {
-  $$('.sec-head h2, .outro-big, .promise-notes, .card, .steps, .faq-cols').forEach((h) =>
+  $$('.sec-head h2, .outro-big, .promise-notes, .card, .steps, .faq-cols, .terms').forEach((h) =>
     gsap.from(h, { clipPath: 'inset(0 0 100% 0)', y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }),
   );
   $$('.sec-head p, .footnote').forEach((p) => gsap.from(p, { opacity: 0, y: 14, duration: 0.8, scrollTrigger: { trigger: p, start: 'top 90%', once: true } }));
-  gsap.from('.index li', { opacity: 0, x: -30, duration: 0.7, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '.index', start: 'top 80%', once: true } });
+  gsap.from('.index li', { opacity: 0, x: -30, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: '.index', start: 'top 80%', once: true } });
 }
 
 // ---------------- anatomy ----------------
 type Kind = 't' | 'e' | 'u' | 'f';
 const WIRE: { host: string; what: string; kind: Kind; parts: string[] }[] = [
-  { host: 'news.localhost', what: 'the page itself', kind: 'f', parts: ['page'] },
-  { host: 'cdn-sim.localhost', what: 'CDN · images, fonts', kind: 'e', parts: ['cdn', 'page'] },
-  { host: 'adnet-sim.localhost', what: 'advertising', kind: 't', parts: ['ads'] },
-  { host: 's1.adnet-sim.localhost', what: 'advertising · pixel', kind: 't', parts: ['ads'] },
-  { host: 'metrics-sim.localhost', what: 'analytics · via page + ad', kind: 't', parts: ['page', 'ads'] },
+  { host: 'news.localhost', what: 'the news site itself', kind: 'f', parts: ['page'] },
+  { host: 'cdn-sim.localhost', what: 'image & font delivery', kind: 'e', parts: ['cdn', 'page'] },
+  { host: 'adnet-sim.localhost', what: 'ad company', kind: 't', parts: ['ads'] },
+  { host: 's1.adnet-sim.localhost', what: 'ad company · invisible pixel', kind: 't', parts: ['ads'] },
+  { host: 'metrics-sim.localhost', what: 'visitor counting', kind: 't', parts: ['page', 'ads'] },
   { host: 'fp-sim.localhost', what: 'fingerprinting', kind: 't', parts: ['page'] },
-  { host: 'social-sim.localhost', what: 'social widget · cookie', kind: 't', parts: ['social'] },
-  { host: 'pay-sim.localhost', what: 'payments', kind: 'e', parts: ['pay'] },
-  { host: 'widgets-sim.localhost', what: 'unclassified API', kind: 'u', parts: ['widget'] },
+  { host: 'social-sim.localhost', what: 'social network', kind: 't', parts: ['social'] },
+  { host: 'pay-sim.localhost', what: 'payment provider', kind: 'e', parts: ['pay'] },
+  { host: 'widgets-sim.localhost', what: 'unidentified service', kind: 'u', parts: ['widget'] },
 ];
-const PART_LABEL: Record<string, string> = { page: 'the article', cdn: 'the photo', ads: 'the ad slot', social: 'the like button', pay: 'the subscribe button', widget: 'the weather widget' };
+const PARTS: Record<string, { name: string; tag: string; body: string }> = {
+  page: {
+    name: 'The article',
+    tag: 'Mostly trackers',
+    body: 'The text comes from the news site itself, but the page also quietly loads a visitor-counting service and a script that measures your browser to fingerprint you.',
+  },
+  cdn: {
+    name: 'The photo',
+    tag: 'Needed',
+    body: 'Images and fonts come from a delivery service so the page loads fast. The page needs it to work, so QuietWeb never blocks it.',
+  },
+  ads: {
+    name: 'The ad',
+    tag: 'Trackers',
+    body: 'The ad brings in an ad company. It drops an invisible “pixel” and a tracking cookie, so it can recognise you on every other site that shows its ads.',
+  },
+  social: {
+    name: 'The like button',
+    tag: 'Tracker',
+    body: "The button loads code from a social network. Even if you never click it, the network learns you read this article and sets a cookie to remember you.",
+  },
+  pay: {
+    name: 'The subscribe button',
+    tag: 'Needed',
+    body: 'A payment provider handles the subscription. It is needed for paying, so QuietWeb leaves it alone.',
+  },
+  widget: {
+    name: 'The weather widget',
+    tag: 'Unknown',
+    body: "The widget calls a service QuietWeb doesn't recognise. It isn't blocked, but it's flagged so you can decide for yourself.",
+  },
+};
 const wireList = $('#wire-list')!;
 const wireItems = WIRE.map((w) => {
   const li = el('li', { className: `k-${w.kind}` }, el('i'), el('span', {}, w.host), el('small', {}, w.what));
@@ -122,10 +153,16 @@ const wireItems = WIRE.map((w) => {
 });
 const wireCount = $('#wire-count')!;
 const wireTitle = $('#wire-title')!;
+const explain = $('#explain')!;
+const exTag = $('#ex-tag')!;
+const exTitle = $('#ex-title')!;
+const exBody = $('#ex-body')!;
+const DEFAULT_EX = [exTag.textContent!, exTitle.textContent!, exBody.textContent!] as const;
 wireCount.textContent = String(WIRE.length);
 const mock = $('.mock')!;
 const focusPart = (part: string | null) => {
   mock.classList.toggle('focus', !!part);
+  explain.classList.toggle('on', !!part);
   $$('[data-part]', mock).forEach((p) => p.classList.toggle('on', p.dataset.part === part));
   let n = 0;
   wireItems.forEach(({ li, w }) => {
@@ -134,19 +171,27 @@ const focusPart = (part: string | null) => {
     li.classList.toggle('hit', hit);
     li.classList.toggle('dim', !!part && !hit);
   });
-  wireTitle.textContent = part ? `What ${PART_LABEL[part]} brought along` : 'Everything this page contacted';
-  wireCount.textContent = String(part ? n : WIRE.length);
+  const info = part ? PARTS[part] : undefined;
+  exTag.textContent = info ? info.tag : DEFAULT_EX[0];
+  exTitle.textContent = info ? info.name : DEFAULT_EX[1];
+  exBody.textContent = info ? info.body : DEFAULT_EX[2];
+  explain.dataset.kind = info ? info.tag.toLowerCase().replace(/\s.*/, '') : '';
+  wireTitle.textContent = part ? `Brought in by ${info!.name.toLowerCase()}` : 'Everything this page contacted';
+  wireCount.textContent = part ? `${n} of ${WIRE.length}` : String(WIRE.length);
 };
 $$('[data-part]', mock).forEach((p) => {
   p.tabIndex = 0;
   p.addEventListener('pointerenter', () => focusPart(p.dataset.part!));
   p.addEventListener('focus', () => focusPart(p.dataset.part!));
+  p.addEventListener('click', () => focusPart(p.dataset.part!));
 });
-mock.addEventListener('pointerleave', () => focusPart(null));
+mock.addEventListener('pointerleave', (e) => {
+  if (e.pointerType === 'mouse') focusPart(null);
+});
 mock.addEventListener('focusout', (e) => {
   if (!mock.contains(e.relatedTarget as Node)) focusPart(null);
 });
-if (!reduced) gsap.from('#wire-list li', { opacity: 0, y: 10, duration: 0.5, stagger: 0.06, scrollTrigger: { trigger: '.wire', start: 'top 80%', once: true } });
+if (!reduced) gsap.from('#wire-list li', { opacity: 0, y: 10, duration: 0.5, stagger: 0.06, clearProps: 'opacity,transform', scrollTrigger: { trigger: '.wire', start: 'top 85%', once: true } });
 
 // ---------------- receipt (computed locally, nothing sent) ----------------
 function fnv(s: string): string {
@@ -185,19 +230,19 @@ function collect(): Row[] {
   const found = fonts.filter((f) => document.fonts.check(`12px "${f}"`)).length;
   return [
     ['BROWSER', brands || n.userAgent.split(') ').pop() || 'unknown', 3],
-    ['PLATFORM', n.userAgentData?.platform || n.platform || 'unknown', 2],
+    ['COMPUTER', n.userAgentData?.platform || n.platform || 'unknown', 2],
     ['LANGUAGES', (n.languages ?? [n.language]).join(', '), 4],
     ['TIME ZONE', Intl.DateTimeFormat().resolvedOptions().timeZone, 4],
     ['SCREEN', `${screen.width}×${screen.height} @${devicePixelRatio}x`, 4],
-    ['COLOUR DEPTH', `${screen.colorDepth}-bit`, 1],
-    ['CPU CORES', String(n.hardwareConcurrency ?? 'hidden'), 2],
+    ['COLOURS', `${screen.colorDepth}-bit`, 1],
+    ['PROCESSOR CORES', String(n.hardwareConcurrency ?? 'hidden'), 2],
     ['MEMORY', n.deviceMemory ? `${n.deviceMemory} GB` : 'hidden', n.deviceMemory ? 1 : 0],
-    ['TOUCH POINTS', String(n.maxTouchPoints), 1],
-    ['GPU', gpu, gpu === 'hidden' ? 0 : 7],
-    ['CANVAS HASH', canvasId, canvasId === 'blocked' ? 0 : 8],
-    ['FONTS FOUND', `${found} of ${fonts.length} probed`, 4],
+    ['TOUCH SCREEN', n.maxTouchPoints ? `${n.maxTouchPoints} points` : 'none', 1],
+    ['GRAPHICS CARD', gpu, gpu === 'hidden' ? 0 : 7],
+    ['DRAWING TEST', canvasId, canvasId === 'blocked' ? 0 : 8],
+    ['FONTS INSTALLED', `${found} of ${fonts.length} checked`, 4],
     ['DO NOT TRACK', n.doNotTrack === '1' ? 'on' : 'off', 1],
-    ['PRIVACY CONTROL', n.globalPrivacyControl ? 'on' : 'off', 1],
+    ['PRIVACY SIGNAL', n.globalPrivacyControl ? 'on' : 'off', 1],
   ];
 }
 let printing = 0;
@@ -215,12 +260,12 @@ function printReceipt() {
     list.append(li);
     return li;
   });
-  const bits = rows.reduce((s, r) => s + r[2], 0);
+  const exposed = rows.filter((r) => r[2] > 0).length;
   const values = rows.map((r) => r[1]);
   const hash = fnv(values.join('|')) + fnv([...values].reverse().join('#'));
   const finish = () => {
     if (id !== printing) return;
-    $('#r-bits')!.textContent = `~${bits}`;
+    $('#r-bits')!.textContent = `${exposed} of ${rows.length}`;
     $('#r-hash')!.textContent = hash.slice(0, 8);
     const bar = $('#r-bar')!;
     for (const ch of hash) {

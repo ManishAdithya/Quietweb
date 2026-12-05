@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>QuietWeb — See what the web sees</title>
-    <meta name="description" content="QuietWeb is a local-first browser extension that exposes the trackers, fingerprinting and cookies behind every page — and silences them." />
+    <meta name="description" content="QuietWeb is a free Chrome extension that shows you which companies are tracking you on every website, and lets you block them." />
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' ws:; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="theme-color" content="#000000" />
@@ -19,12 +19,12 @@
         <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="15" /><rect x="36" y="45" width="22" height="9" rx="2" /></svg>
         <span>QuietWeb</span>
       </a>
-      <span class="mast-meta">No. 01 &nbsp;·&nbsp; Local edition &nbsp;·&nbsp; Zero tracking</span>
+      <span class="mast-meta">Free &nbsp;·&nbsp; Private by design &nbsp;·&nbsp; No tracking</span>
       <nav aria-label="Sections">
-        <a href="#anatomy">Anatomy</a>
-        <a href="#receipt">Receipt</a>
-        <a href="#index">Index</a>
-        <a href="#report">Score</a>
+        <a href="#basics">Basics</a>
+        <a href="#anatomy">Example</a>
+        <a href="#receipt">Your browser</a>
+        <a href="#index">Features</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="pill" href="#install">Install</a>
@@ -34,59 +34,92 @@
       <!-- ================= HERO ================= -->
       <section class="hero" id="top">
         <canvas id="chatter" aria-hidden="true"></canvas>
+        <canvas id="lens" aria-hidden="true"></canvas>
         <div class="hero-inner">
-          <p class="kicker">A browser extension for people who notice things</p>
+          <p class="kicker">A free privacy extension for Chrome</p>
           <h1 class="headline">
             <span class="hl-line"><span class="hl">The web never</span></span>
             <span class="hl-line"><span class="hl" id="hl-2"><em>stops talking.</em></span></span>
           </h1>
           <div class="hero-foot">
-            <p class="lede">Behind every page, dozens of companies whisper about you. QuietWeb lets you <u>hear</u> them — every tracker, fingerprint and cookie — and then lets you switch them off.</p>
+            <p class="lede">When you open a website, other companies you never chose load along with it, to learn who you are and what you read. QuietWeb <u>shows you who they are</u>, and lets you block them with one switch.</p>
             <div class="quiet-switch">
               <button id="quiet-toggle" class="switch" role="switch" aria-checked="false" type="button">
                 <span class="switch-track"><span class="switch-knob"></span></span>
                 <span class="switch-label">Quiet mode <b id="quiet-state">off</b></span>
               </button>
-              <p class="switch-note" id="chatter-note">Move your cursor through the noise.</p>
+              <p class="switch-note" id="chatter-note">Try it, or move your mouse over the background.</p>
             </div>
           </div>
         </div>
-        <p class="hero-src">Every word in the background is a real tracker domain from the <span id="ds-version">open dataset</span> QuietWeb ships with.</p>
+        <p class="hero-src">Each word in the background is the web address of a real tracking company, taken from the <span id="ds-version">open tracker list</span> QuietWeb uses.</p>
       </section>
 
       <!-- ================= FACT STRIP ================= -->
       <section class="facts" aria-label="Key facts">
-        <div class="fact"><b data-count="domainCount">0</b><span>tracker domains recognised</span></div>
-        <div class="fact"><b data-count="entityCount">0</b><span>organisations behind them</span></div>
-        <div class="fact"><b>0</b><span>bytes QuietWeb sends anywhere</span></div>
-        <div class="fact"><b>4</b><span>levels of fingerprinting evidence</span></div>
+        <div class="fact"><b data-count="domainCount">0</b><span>tracking addresses it recognises</span></div>
+        <div class="fact"><b data-count="entityCount">0</b><span>companies behind them</span></div>
+        <div class="fact"><b>0</b><span>bits of your data QuietWeb collects</span></div>
+        <div class="fact"><b>1</b><span>click to pause it on any site</span></div>
+      </section>
+
+      <!-- ================= BASICS ================= -->
+      <section class="sec basics" id="basics">
+        <header class="sec-head">
+          <span class="sec-no">01</span>
+          <h2>Three words, <em>explained.</em></h2>
+          <p>You don't need to be a tech expert to use QuietWeb. Here are the only three ideas you need.</p>
+        </header>
+        <div class="terms">
+          <article class="term">
+            <span class="term-n">Tracker</span>
+            <p class="term-like">Like the same stranger standing in every shop you walk into.</p>
+            <p>A company whose code loads quietly inside the websites you visit, often through ads, “like” buttons or visitor counters. Because the same company sits on thousands of sites, it can piece together where you go.</p>
+          </article>
+          <article class="term">
+            <span class="term-n">Cookie</span>
+            <p class="term-like">Like a name tag you didn't know you were wearing.</p>
+            <p>A small note a website saves in your browser. Good ones keep you signed in or remember your basket. Tracking cookies are name tags a company reads back on every site where it's present.</p>
+          </article>
+          <article class="term">
+            <span class="term-n">Fingerprint</span>
+            <p class="term-like">Like being recognised by your walk, even in a new coat.</p>
+            <p>Even without cookies, your browser gives away small details: screen size, fonts, graphics card, time zone. Together they're often unique enough to recognise you, and you can't delete them.</p>
+          </article>
+        </div>
       </section>
 
       <!-- ================= ANATOMY ================= -->
       <section class="sec anatomy" id="anatomy">
         <header class="sec-head">
-          <span class="sec-no">01</span>
-          <h2>Anatomy of an <em>ordinary</em> page.</h2>
-          <p>Hover over any part of this article. On the right is who it quietly brings along. <span class="muted">(The QuietWeb Lab's synthetic “tracked news” scenario — every host is simulated.)</span></p>
+          <span class="sec-no">02</span>
+          <h2>What one ordinary page <em>really</em> loads.</h2>
+          <p>This is a pretend news article. Point at any part of it (or tap it on a phone) to see which outside companies that part brings in, and why it matters.</p>
         </header>
         <div class="anat-grid">
           <article class="mock" aria-label="Example article">
             <div class="mock-top" data-part="page"><span>news.localhost</span><span>Tuesday</span></div>
             <h3 class="mock-h" data-part="page">Lab mice discover privacy</h3>
-            <div class="mock-img" data-part="cdn"><span>photo · served from a CDN</span></div>
+            <div class="mock-img" data-part="cdn"><span>Photo</span></div>
             <div class="mock-txt" data-part="page"><i></i><i></i><i></i><i style="width:62%"></i></div>
             <div class="mock-ad" data-part="ads"><span>Advertisement</span></div>
             <div class="mock-txt" data-part="page"><i></i><i style="width:80%"></i></div>
             <div class="mock-row">
               <div class="mock-like" data-part="social">♥ Like · Share</div>
-              <div class="mock-pay" data-part="pay">Subscribe — $2</div>
+              <div class="mock-pay" data-part="pay">Subscribe for $2</div>
             </div>
             <div class="mock-widget" data-part="widget"><span>Live weather</span><b>21°</b></div>
           </article>
+          <div class="explain" id="explain" aria-live="polite">
+            <span class="ex-tag" id="ex-tag">Start here</span>
+            <h3 id="ex-title">Point at any part of the article</h3>
+            <p id="ex-body">Opening this one page contacted 9 different addresses. 5 of them belong to trackers.</p>
+          </div>
           <div class="wire">
             <div class="wire-head"><span id="wire-title">Everything this page contacted</span><span id="wire-count">0</span></div>
             <ol class="wire-list" id="wire-list"></ol>
-            <p class="wire-legend"><span class="t">tracker</span><span class="e">essential</span><span class="u">unknown</span><span class="f">first-party</span></p>
+            <p class="wire-legend"><span class="t">tracker</span><span class="e">needed</span><span class="u">unknown</span><span class="f">the site itself</span></p>
+            <p class="wire-note">All addresses here are pretend ones from QuietWeb's built-in test lab.</p>
           </div>
         </div>
       </section>
@@ -94,9 +127,9 @@
       <!-- ================= RECEIPT ================= -->
       <section class="sec receipt-sec" id="receipt">
         <header class="sec-head">
-          <span class="sec-no">02</span>
-          <h2>Your browser, <em>itemised.</em></h2>
-          <p>Any website can read these values without asking. This receipt was printed on your device, by this page, just now — nothing was sent anywhere.</p>
+          <span class="sec-no">03</span>
+          <h2>What your browser tells <em>every site.</em></h2>
+          <p>Any website can read details like these without asking. One on its own means little. Together they act like a fingerprint that can recognise you even after you clear your cookies. This receipt was made on your device just now, and nothing was sent anywhere.</p>
         </header>
         <div class="receipt-stage">
           <div class="receipt" id="receipt-paper">
@@ -107,8 +140,8 @@
               <span id="r-date"></span>
             </div>
             <ul class="r-items" id="r-items"></ul>
-            <div class="r-total"><span>IDENTIFYING BITS (EST.)</span><b id="r-bits">—</b></div>
-            <div class="r-total sub"><span>YOUR FINGERPRINT</span><b id="r-hash">————————</b></div>
+            <div class="r-total"><span>DETAILS GIVEN AWAY</span><b id="r-bits">—</b></div>
+            <div class="r-total sub"><span>YOUR FINGERPRINT ID</span><b id="r-hash">————————</b></div>
             <div class="r-bar" id="r-bar" aria-hidden="true"></div>
             <p class="r-thanks">Thank you for being unique.<br />Unfortunately, that is the problem.</p>
           </div>
@@ -119,86 +152,87 @@
       <!-- ================= INDEX ================= -->
       <section class="sec index-sec" id="index">
         <header class="sec-head">
-          <span class="sec-no">03</span>
-          <h2>What it <em>does.</em></h2>
+          <span class="sec-no">04</span>
+          <h2>What QuietWeb <em>does.</em></h2>
         </header>
         <ol class="index">
-          <li><span class="ix-n">i.</span><h3>Listens to the network</h3><p>Every request a page makes, sorted into first-party, tracker, essential service or unknown — without ever reading bodies, headers or query strings.</p><span class="ix-t">webRequest</span></li>
-          <li><span class="ix-n">ii.</span><h3>Names the companies</h3><p>An open, versioned dataset maps thousands of domains to the organisations that own them. Domains of the same company count as one.</p><span class="ix-t">Disconnect list</span></li>
-          <li><span class="ix-n">iii.</span><h3>Catches fingerprinting</h3><p>Canvas read-back, GPU queries, audio stacks, font probing, WebRTC. Graded <em>potential → observed → pattern → confirmed</em>. A single API call is never called fingerprinting.</p><span class="ix-t">main-world probes</span></li>
-          <li><span class="ix-n">iv.</span><h3>Reads cookies, not their contents</h3><p>Lifetime, SameSite, Secure, partitioning and purpose — explained one by one. Values are never stored. Removing one warns you if it would sign you out.</p><span class="ix-t">chrome.cookies</span></li>
-          <li><span class="ix-n">v.</span><h3>Switches them off</h3><p>Blocking by category, by site, by domain or by your own rules — with a pause button. “Blocked” only means blocked when the browser confirms it.</p><span class="ix-t">declarativeNetRequest</span></li>
-          <li><span class="ix-n">vi.</span><h3>Explains its score</h3><p>A 0–100 score where every lost point is itemised and capped. Not enough evidence? It says so instead of guessing.</p><span class="ix-t">methodology v1.0</span></li>
-          <li><span class="ix-n">vii.</span><h3>Writes it down</h3><p>Snapshots, before/after comparisons with protection on and off, and reports as JSON, HTML or PDF.</p><span class="ix-t">local reports</span></li>
+          <li><span class="ix-n">i.</span><h3>Shows who's watching</h3><p>Lists every outside company a page talks to, and sorts them: the site itself, things it needs (like images or payments), trackers, and unknowns.</p><span class="ix-t">Live, on every page</span></li>
+          <li><span class="ix-n">ii.</span><h3>Names the companies</h3><p>Thousands of tracking addresses are matched to the real companies behind them, so you see a company's name instead of a list of strange web addresses.</p><span class="ix-t">Open tracker list</span></li>
+          <li><span class="ix-n">iii.</span><h3>Spots fingerprinting</h3><p>Notices when a page quietly measures your browser to recognise you. It only raises the alarm on real evidence, never on a single harmless check.</p><span class="ix-t">Evidence first</span></li>
+          <li><span class="ix-n">iv.</span><h3>Explains cookies</h3><p>Tells you, in plain words, which cookies keep you signed in and which ones follow you around. It never reads what's inside them.</p><span class="ix-t">Never reads contents</span></li>
+          <li><span class="ix-n">v.</span><h3>Blocks the trackers</h3><p>Turn trackers off with one switch, for everything or just one site. If a site stops working, pause protection for it in one click.</p><span class="ix-t">One-click pause</span></li>
+          <li><span class="ix-n">vi.</span><h3>Scores each page</h3><p>Gives every page a privacy score from 0 to 100 and shows exactly where each point was lost.</p><span class="ix-t">Shows its working</span></li>
+          <li><span class="ix-n">vii.</span><h3>Keeps a record</h3><p>Save a snapshot of a page, compare it with protection on and off, and export a report.</p><span class="ix-t">Stays on your device</span></li>
         </ol>
       </section>
 
       <!-- ================= REPORT CARD ================= -->
       <section class="sec report-sec" id="report">
         <header class="sec-head">
-          <span class="sec-no">04</span>
-          <h2>A score you can <em>argue with.</em></h2>
-          <p>Here is the lab's tracked news page, graded the way QuietWeb grades every page. Scroll to mark it.</p>
+          <span class="sec-no">05</span>
+          <h2>A score that shows <em>its work.</em></h2>
+          <p>Here's how QuietWeb grades the pretend news page from above. Keep scrolling to watch it mark the page.</p>
         </header>
         <div class="card">
           <div class="card-left">
             <span class="card-label">Privacy score</span>
             <b class="card-score" id="card-score">100</b>
             <span class="card-of">out of 100</span>
-            <div class="stamp" id="stamp">Elevated<br />exposure</div>
+            <div class="stamp" id="stamp">Heavily<br />tracked</div>
           </div>
           <ul class="card-lines" id="card-lines">
-            <li data-v="22" data-max="40"><span>Known trackers</span><em>4 organisations reached</em><b>−0</b></li>
-            <li data-v="14" data-max="25"><span>Fingerprinting</span><em>canvas + audio patterns</em><b>−0</b></li>
-            <li data-v="6" data-max="10"><span>Third-party exposure</span><em>unclassified hosts</em><b>−0</b></li>
-            <li data-v="7" data-max="10"><span>Tracking cookies</span><em>identifiers set</em><b>−0</b></li>
-            <li data-v="2" data-max="5"><span>Cookie security</span><em>missing Secure flag</em><b>−0</b></li>
-            <li data-v="3" data-max="9"><span>Sensitive APIs</span><em>location requested</em><b>−0</b></li>
-            <li data-v="0" data-max="15"><span>Insecure transport</span><em>none</em><b>−0</b></li>
+            <li data-v="22" data-max="40"><span>Tracking companies</span><em>4 reached this page</em><b>−0</b></li>
+            <li data-v="14" data-max="25"><span>Fingerprinting</span><em>your browser was measured</em><b>−0</b></li>
+            <li data-v="6" data-max="10"><span>Unknown services</span><em>1 couldn't be identified</em><b>−0</b></li>
+            <li data-v="7" data-max="10"><span>Tracking cookies</span><em>name tags were set</em><b>−0</b></li>
+            <li data-v="2" data-max="5"><span>Careless cookies</span><em>sent without protection</em><b>−0</b></li>
+            <li data-v="3" data-max="9"><span>Sensitive requests</span><em>asked for your location</em><b>−0</b></li>
+            <li data-v="0" data-max="15"><span>Unencrypted connections</span><em>none</em><b>−0</b></li>
           </ul>
         </div>
-        <p class="footnote">Each line has a hard cap, so no single signal can dominate. Blocked trackers cost nothing — they never reached the company. Full methodology ships with the extension.</p>
+        <p class="footnote">No single problem can sink the whole score, because each line has a limit. Trackers you've blocked cost nothing: they never reached the company.</p>
       </section>
 
       <!-- ================= PROMISE ================= -->
       <section class="sec promise">
-        <p class="promise-line"><span>No telemetry.</span> <span>No analytics.</span> <span>No account.</span> <span class="accent">Nothing leaves your device.</span></p>
+        <p class="promise-line"><span>No tracking.</span> <span>No ads.</span> <span>No account.</span> <span class="accent">Nothing leaves your computer.</span></p>
         <dl class="promise-notes">
-          <div><dt>Cookie values</dt><dd>never stored</dd></div>
-          <div><dt>Query strings</dt><dd>never stored</dd></div>
-          <div><dt>Site access</dt><dd>opt-in</dd></div>
-          <div><dt>Incognito</dt><dd>off by default</dd></div>
-          <div><dt>Retention</dt><dd>30 days, adjustable</dd></div>
-          <div><dt>This website</dt><dd>no cookies, no requests</dd></div>
+          <div><dt>What's inside your cookies</dt><dd>never read</dd></div>
+          <div><dt>Your browsing</dt><dd>never sent anywhere</dd></div>
+          <div><dt>Access to websites</dt><dd>only if you allow it</dd></div>
+          <div><dt>Private windows</dt><dd>off unless you turn it on</dd></div>
+          <div><dt>History it keeps</dt><dd>30 days, you choose</dd></div>
+          <div><dt>This website</dt><dd>no cookies, no trackers</dd></div>
         </dl>
       </section>
 
       <!-- ================= INSTALL ================= -->
       <section class="sec install" id="install">
         <header class="sec-head">
-          <span class="sec-no">05</span>
-          <h2>Three steps to <em>silence.</em></h2>
+          <span class="sec-no">06</span>
+          <h2>How to <em>install it.</em></h2>
+          <p>QuietWeb isn't in the Chrome Web Store yet, so for now it's installed from its source code. It takes a couple of minutes if you have Node.js.</p>
         </header>
         <ol class="steps">
-          <li><span class="st-n">1</span><div><h3>Build it</h3><code>npm install &amp;&amp; npm run build</code><p>Creates the unpacked extension in <b>dist/</b>.</p></div></li>
-          <li><span class="st-n">2</span><div><h3>Load it</h3><code>chrome://extensions → Developer mode → Load unpacked</code><p>Choose <b>dist/</b>. Chrome 121 or newer.</p></div></li>
-          <li><span class="st-n">3</span><div><h3>Listen</h3><code>npm run lab → news.localhost:7300</code><p>Allow site access on the welcome page, then open the lab's scenarios.</p></div></li>
+          <li><span class="st-n">1</span><div><h3>Build it</h3><code>npm install &amp;&amp; npm run build</code><p>This creates the extension in a folder called <b>dist</b>.</p></div></li>
+          <li><span class="st-n">2</span><div><h3>Add it to Chrome</h3><code>chrome://extensions → Developer mode → Load unpacked</code><p>Pick the <b>dist</b> folder. Needs Chrome 121 or newer.</p></div></li>
+          <li><span class="st-n">3</span><div><h3>Try it safely</h3><code>npm run lab</code><p>Opens a pretend website full of fake trackers, so you can watch QuietWeb work.</p></div></li>
         </ol>
       </section>
 
       <!-- ================= FAQ ================= -->
       <section class="sec faq" id="faq">
         <header class="sec-head">
-          <span class="sec-no">06</span>
+          <span class="sec-no">07</span>
           <h2>Fair questions.</h2>
         </header>
         <div class="faq-cols">
-          <details><summary>Does QuietWeb send my browsing anywhere?</summary><p>No. There is no telemetry, analytics or remote logging. The only optional request is a manual update of the public tracker list, which you trigger yourself and which is validated before use.</p></details>
-          <details><summary>Why does it want access to all sites?</summary><p>Fingerprinting detection needs a small script in each page, and cookie analysis needs host access. Both are optional: network monitoring and blocking work without them, and the extension tells you exactly what is missing.</p></details>
-          <details><summary>Is “blocked” really blocked?</summary><p>Only when Chrome failed the request with a client block <em>and</em> one of QuietWeb's own rules matches it. A rule match that still loaded is shown separately, and so are blocks by other extensions.</p></details>
-          <details><summary>Can it catch every fingerprinting trick?</summary><p>No tool can. QuietWeb watches common APIs and grades evidence in four levels. Server-side and network-level fingerprinting are invisible to any extension, and it says so.</p></details>
-          <details><summary>Will it break websites?</summary><p>Essential services — CDNs, payments, sign-in — are never blocked by category, and social widgets are allowed by default. One click turns protection off for a site, or pauses it for a while.</p></details>
-          <details><summary>What about incognito?</summary><p>Off by default. If you allow it, incognito data lives in a separate store that disappears with the session.</p></details>
+          <details><summary>Does QuietWeb send my browsing anywhere?</summary><p>No. Everything stays on your computer. The only time it goes online is when you choose to update the tracker list, and that download is checked before it's used.</p></details>
+          <details><summary>Why does it ask to access all websites?</summary><p>To spot fingerprinting and explain cookies, it has to look inside the pages you open. That's optional: listing and blocking trackers works without it, and QuietWeb tells you what you'd be missing.</p></details>
+          <details><summary>When it says “blocked”, is it really blocked?</summary><p>Yes. It only says blocked when Chrome confirms the request was stopped by one of QuietWeb's own rules. Anything else is labelled honestly.</p></details>
+          <details><summary>Can it catch every trick?</summary><p>No tool can. Some tracking happens on the companies' own servers, where no browser extension can see. QuietWeb catches the common tricks and tells you what it can't see.</p></details>
+          <details><summary>Will it break websites?</summary><p>Rarely. Things sites need to work, like images, payments and sign-in, are never blocked. If a site misbehaves, one click turns protection off for that site.</p></details>
+          <details><summary>What about private (incognito) windows?</summary><p>QuietWeb stays off there unless you turn it on. If you do, anything it records disappears when you close the window.</p></details>
         </div>
       </section>
 
@@ -214,7 +248,7 @@
         <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="15" /><rect x="36" y="45" width="22" height="9" rx="2" /></svg>
         <b>QuietWeb</b>
       </div>
-      <p>Set in Instrument Serif, Inter and JetBrains Mono. Tracker data © Disconnect, Inc., CC BY-NC-SA 4.0. This page uses no cookies, analytics or third-party requests.</p>
+      <p>Tracker list © Disconnect, Inc. (CC BY-NC-SA 4.0). This page uses no cookies and loads nothing from other companies.</p>
     </footer>
 
     <script type="module" src="./src/main.ts"></script>

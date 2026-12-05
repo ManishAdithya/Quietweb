@@ -25,8 +25,9 @@ const SIGNAL = [77, 124, 255];
 const WHITE = [245, 243, 238];
 const GREY = [110, 108, 102];
 
-export function createChatter(canvas: HTMLCanvasElement, domains: string[], reduced: boolean): Chatter {
+export function createChatter(canvas: HTMLCanvasElement, overlay: HTMLCanvasElement, domains: string[], reduced: boolean): Chatter {
   const ctx = canvas.getContext('2d')!;
+  const octx = overlay.getContext('2d')!;
   let W = 0;
   let H = 0;
   let dpr = 1;
@@ -49,6 +50,9 @@ export function createChatter(canvas: HTMLCanvasElement, domains: string[], redu
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    overlay.width = canvas.width;
+    overlay.height = canvas.height;
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const count = Math.min(domains.length, Math.round((W * H) / (reduced ? 14000 : 8500)));
     words.length = 0;
     for (let i = 0; i < count; i++) {
@@ -88,6 +92,7 @@ export function createChatter(canvas: HTMLCanvasElement, domains: string[], redu
     pointer.py += ((pointer.inside ? (pointer.ty / H) * 2 - 1 : 0) - pointer.py) * Math.min(1, dt * 3 || 1);
 
     ctx.clearRect(0, 0, W, H);
+    octx.clearRect(0, 0, W, H);
     const cx = W / 2;
     const cy = H / 2;
     const maxD = Math.hypot(cx, cy);
@@ -139,23 +144,24 @@ export function createChatter(canvas: HTMLCanvasElement, domains: string[], redu
       }
     }
 
-    // the quiet-zone lens
+    // the quiet-zone lens, drawn on a layer above the hero text so it is visible everywhere
     if (pointer.inside && quietT < 0.98) {
-      ctx.strokeStyle = 'rgba(245,243,238,.55)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 5]);
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, lens, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(245,243,238,.8)';
-      ctx.font = '11px "JetBrains Mono Variable", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('QUIET ZONE', pointer.x, pointer.y + lens + 16);
-      ctx.textAlign = 'left';
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 3, 0, Math.PI * 2);
-      ctx.fill();
+      const o = octx;
+      o.strokeStyle = 'rgba(200,241,105,.75)';
+      o.lineWidth = 1.25;
+      o.setLineDash([3, 5]);
+      o.beginPath();
+      o.arc(pointer.x, pointer.y, lens, 0, Math.PI * 2);
+      o.stroke();
+      o.setLineDash([]);
+      o.fillStyle = 'rgba(200,241,105,.9)';
+      o.font = '11px "JetBrains Mono Variable", monospace';
+      o.textAlign = 'center';
+      o.textBaseline = 'middle';
+      o.fillText('QUIET ZONE', pointer.x, pointer.y + lens + 16);
+      o.beginPath();
+      o.arc(pointer.x, pointer.y, 3, 0, Math.PI * 2);
+      o.fill();
     }
   }
 
