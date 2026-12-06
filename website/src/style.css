@@ -73,7 +73,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .city-stats { position: absolute; z-index: 2; top: 96px; right: var(--pad); display: flex; gap: 32px; pointer-events: none; font: 14px var(--mono); color: var(--grey-2); text-transform: uppercase; letter-spacing: .08em; text-align: right; }
 .city-stats b { display: block; font: 300 clamp(30px, 3vw, 44px)/1 var(--sans); letter-spacing: -.03em; color: var(--white); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .city-stats .ok b { color: var(--calm); }
-@media (max-width: 720px) { .city-stats { top: 76px; gap: 20px; } .hero { padding-top: 330px; } }
+@media (max-width: 720px) { .city-stats { top: 80px; gap: 20px; } .hero { padding-top: 500px; min-height: 0; } #city { top: 150px; bottom: auto; height: 360px; } .hero::before { display: none; } }
 .hero-inner .quiet-switch, .hero-inner a, .hero-inner button { pointer-events: auto; }
 .kicker { font: 15px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--grey-1); margin: 0 0 18px; }
 .headline { font: 400 clamp(64px, 12.5vw, 220px)/.86 var(--serif); letter-spacing: -.035em; margin: 0 0 28px; text-shadow: 0 0 40px #000, 0 0 12px #000; }

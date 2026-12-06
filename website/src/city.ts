@@ -193,13 +193,13 @@ export function createCity({ canvas, tip, domains, reduced, onStats }: CityOptio
     R.setSize(w, h, false);
     const a = w / h;
     const wide = a > 1.15;
-    const v = wide ? 15.5 : 21;
+    // narrow screens get the city in its own box above the copy: fit the whole town across
+    const v = wide ? 15.5 : Math.max(12, 16 / a);
     Object.assign(cam, { left: -v * a, right: v * a, top: v, bottom: -v });
     cam.updateProjectionMatrix();
     // screen-right = (+x, -z), screen-up = (-x, -z) in this iso view
     const right = wide ? Math.min(9, v * a * 0.32) : 0;
-    // narrow: pin the house ~200px from the top (iso world-up moves 0.816 units on screen)
-    const up = wide ? 1.5 : (h / 2 - 200) / (h / (2 * v)) / 0.816;
+    const up = wide ? 1.5 : 0.5;
     city.position.set(right - up, 0, -right - up);
   }
   new ResizeObserver(size).observe(canvas);
