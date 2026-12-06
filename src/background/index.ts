@@ -2,7 +2,7 @@ import { loadSettings } from '../storage/settings';
 import { applyRules, withExpiredPausesRemoved } from './blocking';
 import { mutateSettings, refreshAllBadges, registerMessageHandler, runRetention, updateBadge } from './commands';
 import { loadDatasetOverride } from './dataset';
-import { registerNetworkListeners } from './network';
+import { attachWebRequestListeners, registerNetworkListeners } from './network';
 import { syncContentScripts } from './scripts';
 import { store } from './store';
 import { broadcast, registerUiPorts } from './ui';
@@ -38,6 +38,8 @@ chrome.runtime.onInstalled.addListener((details) => {
 });
 
 chrome.permissions.onAdded.addListener(() => {
+  // webRequest listeners attached before access was granted never fire until re-attached
+  attachWebRequestListeners();
   void store.whenReady().then(() => syncContentScripts(store.settings));
   broadcast({ t: 'permissions' });
 });

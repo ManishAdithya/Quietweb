@@ -13,6 +13,7 @@ import { applyRules, ruleStatus } from './blocking';
 import { collectCookies, removeCookies } from './cookies';
 import { checkForUpdate, datasetStatus, resetDataset } from './dataset';
 import { scriptStatus, syncContentScripts, hasHostAccess } from './scripts';
+import { attachWebRequestListeners } from './network';
 import { store } from './store';
 import { broadcast, sessionOrPlaceholder } from './ui';
 
@@ -390,6 +391,7 @@ async function handleCommand(cmd: Command): Promise<unknown> {
     case 'resetDataset':
       return resetDataset();
     case 'permissionsChanged':
+      attachWebRequestListeners();
       await syncContentScripts(store.settings);
       return true;
   }
