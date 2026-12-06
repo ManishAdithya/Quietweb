@@ -15,6 +15,7 @@ import { checkForUpdate, datasetStatus, resetDataset } from './dataset';
 import { scriptStatus, syncContentScripts, hasHostAccess } from './scripts';
 import { attachWebRequestListeners } from './network';
 import { store } from './store';
+import { weeklySummary } from './weekly';
 import { broadcast, sessionOrPlaceholder } from './ui';
 
 const EXT_ORIGIN = () => new URL(chrome.runtime.getURL('')).origin;
@@ -281,6 +282,7 @@ async function handleCommand(cmd: Command): Promise<unknown> {
         monitoring: patch.monitoring ? { ...s.monitoring, ...patch.monitoring } : s.monitoring,
         retention: patch.retention ? { ...s.retention, ...patch.retention } : s.retention,
         dataset: patch.dataset ? { ...s.dataset, ...patch.dataset } : s.dataset,
+        sharing: patch.sharing ? { ...s.sharing, ...patch.sharing } : s.sharing,
       }));
     }
     case 'setSiteProtection': {
@@ -357,6 +359,8 @@ async function handleCommand(cmd: Command): Promise<unknown> {
       await putSnapshot({ ...s, label: cmd.label.trim() || s.label });
       return true;
     }
+    case 'getWeeklySummary':
+      return weeklySummary();
     case 'getTrackerStats':
       return listTrackerStats();
     case 'clearAllData': {

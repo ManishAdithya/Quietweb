@@ -241,7 +241,7 @@ export function Dashboard() {
             <div className="mb-1 flex items-center gap-1.5 text-mist-200">
               <Sparkles className="size-3.5 text-cyan-300" /> Local-first
             </div>
-            All analysis runs on this device. No telemetry, no accounts, no remote servers.
+            All analysis runs on this device. Your browsing never leaves it. Only anonymous weekly counts are sent, and you can turn them off in Settings.
             {app && <div className="mt-1.5 font-mono text-[10px]">v{app.version}</div>}
           </div>
         </aside>

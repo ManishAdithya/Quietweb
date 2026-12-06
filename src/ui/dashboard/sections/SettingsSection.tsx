@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Database, DownloadCloud, KeyRound, Lock, RotateCcw, Trash2 } from 'lucide-react';
+import { BarChart3, Database, DownloadCloud, KeyRound, Lock, RotateCcw, Trash2 } from 'lucide-react';
 import { requestHostAccess, send, useAsync } from '../../lib/api';
 import { bytes } from '../../lib/format';
 import { Banner, Button, Card, Modal, Pill, Select, Toggle } from '../../components/ui';
@@ -21,6 +21,7 @@ export default function SettingsSection() {
   const { settings, app, toast, refreshApp } = useDash();
   const [confirmClear, setConfirmClear] = useState(false);
   const [busy, setBusy] = useState(false);
+  const week = useAsync(() => send<{ week: string; blocked: number; sites: number; pages: number }>({ t: 'getWeeklySummary' }), []);
   const diag = useAsync(() => send<Record<string, unknown> & { storage: { usage: number; quota: number } | null; stats: Record<string, unknown>; uptimeMs: number; sessions: number; retainedRequestRecords: number }>({ t: 'getDiagnostics' }), []);
   if (!settings || !app) return null;
 
@@ -77,6 +78,38 @@ export default function SettingsSection() {
             <Row label="Request records kept per tab" hint="Counters stay exact; only the detailed timeline is trimmed beyond this.">
               <Select label="Records per tab" value={String(m.maxRequestsPerTab)} onChange={(v) => void patch({ monitoring: { ...m, maxRequestsPerTab: Number(v) } })} options={['500', '1500', '3000', '6000'].map((v) => ({ value: v, label: Number(v).toLocaleString() }))} />
             </Row>
+          </div>
+        </Card>
+
+        <Card title="Weekly counts" subtitle="Helps the maker of QuietWeb see how many people use it." >
+          <div className="space-y-3 text-sm" data-testid="weekly-counts">
+            <Row label="Send anonymous weekly counts" hint="Once a day, QuietWeb sends this week's totals to quietweb.vercel.app. You can switch this off at any time.">
+              <Toggle checked={settings.sharing.weeklyCounts} onChange={(v) => void patch({ sharing: { weeklyCounts: v } })} label="Send anonymous weekly counts" />
+            </Row>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-white/[.03] p-3">
+                <div className="mb-1.5 font-semibold text-calm">What is sent</div>
+                <ul className="list-disc space-y-1 pl-4 text-mist-300">
+                  <li>A random ID for this copy of QuietWeb</li>
+                  <li>How many trackers were blocked this week, and on how many websites (a number)</li>
+                  <li>The 5 tracking companies seen most often, like Google Ads</li>
+                  <li>The QuietWeb version</li>
+                </ul>
+              </div>
+              <div className="rounded-xl bg-white/[.03] p-3">
+                <div className="mb-1.5 font-semibold text-mist-100">What is never sent</div>
+                <ul className="list-disc space-y-1 pl-4 text-mist-300">
+                  <li>Which websites you visit, or any web address</li>
+                  <li>Your name, email or anything you type</li>
+                  <li>Cookies, passwords or page contents</li>
+                </ul>
+              </div>
+            </div>
+            {week.data && (
+              <p className="flex items-center gap-2 text-mist-300">
+                <BarChart3 className="size-4 text-calm" /> This week on this computer: <b className="text-mist-100">{week.data.blocked.toLocaleString()}</b> trackers blocked on <b className="text-mist-100">{week.data.sites.toLocaleString()}</b> websites.
+              </p>
+            )}
           </div>
         </Card>
 

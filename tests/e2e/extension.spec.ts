@@ -155,3 +155,18 @@ test('popup simple view explains the page in plain words', async ({ context, ext
   await expect(popup.locator('body')).toContainText('Back to simple view');
   if (process.env.SHOT) await popup.screenshot({ path: process.env.SHOT.replace(/\.png$/, '-details.png'), fullPage: true });
 });
+
+test('settings show the weekly counts switch, on by default, and it can be turned off', async ({ context, extensionId }) => {
+  const page = await context.newPage();
+  await page.goto(`chrome-extension://${extensionId}/dashboard.html#/settings`);
+  const card = page.getByTestId('weekly-counts');
+  await expect(card).toContainText('What is never sent');
+  await expect(card).toContainText(/This week on this computer/);
+  const sw = card.getByRole('switch', { name: 'Send anonymous weekly counts' });
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
+  if (process.env.SHOT) await card.screenshot({ path: process.env.SHOT.replace(/\.png$/, '-weekly.png') });
+  await sw.click();
+  await expect(sw).toHaveAttribute('aria-checked', 'false');
+  await page.reload();
+  await expect(page.getByTestId('weekly-counts').getByRole('switch', { name: 'Send anonymous weekly counts' })).toHaveAttribute('aria-checked', 'false');
+});

@@ -4,7 +4,7 @@
 
 QuietWeb is a local-first Chrome extension (Manifest V3) that shows, in plain language, who a web page talks to and what it learns about you: trackers, fingerprinting, cookies, permissions and the network of third parties behind every page. It can also block trackers using Chrome's Declarative Net Request engine.
 
-Everything happens on your device. There is no telemetry, no analytics and no remote logging.
+All analysis happens on your device, and your browsing never leaves it. The one thing QuietWeb sends is an anonymous **weekly count** (trackers blocked, number of websites, the five most common tracking companies and a random install ID; never website names). It is on by default and can be switched off in **Settings → Weekly counts**. See [docs/threat-model.md](docs/threat-model.md).
 
 | | |
 |---|---|

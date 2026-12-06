@@ -19,5 +19,5 @@
     "noEmit": true,
     "types": ["chrome", "vite/client", "node"]
   },
-  "include": ["src", "tests", "website/src", "scripts/*.ts", "vite.config.ts", "vitest.config.ts", "playwright.config.ts", "website/vite.config.ts"]
+  "include": ["src", "api", "tests", "website/src", "scripts/*.ts", "vite.config.ts", "vitest.config.ts", "playwright.config.ts", "website/vite.config.ts"]
 }

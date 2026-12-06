@@ -305,6 +305,8 @@ export interface Settings {
     keepTrackerStats: boolean;
   };
   dataset: { allowRemoteUpdates: boolean };
+  /** Anonymous weekly counts sent to the QuietWeb website (see core/weekly.ts). On by default. */
+  sharing: { weeklyCounts: boolean };
 }
 
 export interface ScoreDeduction {

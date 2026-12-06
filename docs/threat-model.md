@@ -14,7 +14,7 @@ flowchart LR
 
 | Guarantee | How it is enforced |
 |---|---|
-| No telemetry | No analytics code. The CSP `connect-src 'self' https://raw.githubusercontent.com` makes other network calls from extension pages impossible. |
+| Weekly counts only | Once a day the extension POSTs this week's totals to `https://quietweb.vercel.app/api/report`: a random install ID, trackers blocked, number of distinct websites (counted locally from one-way hashes that are never sent), pages, the five most common tracking companies and the version. No URLs, site names, cookies or page content. On by default; **Settings → Weekly counts** turns it off and nothing is sent. The server validates every field, stores only those counts (not the IP address) and keeps one row per install per week. The CSP `connect-src 'self' https://raw.githubusercontent.com https://quietweb.vercel.app` makes any other network call from extension pages impossible. The hosting provider may keep standard short-lived request logs. |
 | No query strings, bodies or headers | `sanitizeUrl`/`sanitizePath` keep only origin and path, and mask email/ID/token-like segments. Unit tests assert that secrets never appear in serialised sessions. |
 | No cookie values | `RawCookie` has no `value` field. Reports strip `storeId`. Tests assert this. |
 | Bounded retention | Snapshots and tracker statistics expire (default 30 days, configurable). Live sessions are pruned when tabs close. Tracker statistics store counts per domain, never which sites. |

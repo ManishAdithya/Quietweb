@@ -46,7 +46,7 @@ export default function Guide() {
         </p>
         <div className="mt-6 flex flex-wrap gap-2.5 text-sm">
           <Fact icon={<ShieldCheck className="size-4" />}>Protects you automatically</Fact>
-          <Fact icon={<Globe2 className="size-4" />}>Nothing leaves your computer</Fact>
+          <Fact icon={<Globe2 className="size-4" />}>Your browsing stays on your computer</Fact>
           <Fact icon={<CheckCircle2 className="size-4" />}>Websites keep working</Fact>
         </div>
       </header>
@@ -139,7 +139,7 @@ export default function Guide() {
       <section aria-labelledby="g-know">
         <SectionTitle id="g-know" kicker="Part 4" title="Good to know" />
         <dl className="grid gap-3 md:grid-cols-2">
-          <Qa q="Does QuietWeb send my browsing anywhere?">No. Everything it sees stays on this computer. There are no accounts and nothing is uploaded.</Qa>
+          <Qa q="Does QuietWeb send my browsing anywhere?">No. The websites you visit stay on this computer. QuietWeb only sends anonymous weekly counts: how many trackers it blocked, on how many websites, and the most common tracking companies. You can switch this off in Settings, under Weekly counts.</Qa>
           <Qa q="Do I need to keep this page open?">No. QuietWeb protects you in every tab, all the time, even when the dashboard is closed.</Qa>
           <Qa q="Why is the list empty on a page I already had open?">Pages that were open before you installed QuietWeb, or before you let it see websites, aren't being watched yet. Reload the page.</Qa>
           <Qa q="Is the score exact?">It's an honest estimate from what your browser can see. No extension can see what companies do on their own servers.</Qa>

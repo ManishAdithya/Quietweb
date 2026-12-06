@@ -38,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   monitoring: { instrumentFingerprinting: true, maxRequestsPerTab: 1500, showBadge: true },
   retention: { snapshotsDays: 30, trackerStatsDays: 30, keepTrackerStats: true },
   dataset: { allowRemoteUpdates: false },
+  sharing: { weeklyCounts: true },
 };
 
 export function rulesetId(cat: TrackerCategory): string {

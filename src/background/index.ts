@@ -5,6 +5,7 @@ import { loadDatasetOverride } from './dataset';
 import { attachWebRequestListeners, registerNetworkListeners } from './network';
 import { syncContentScripts } from './scripts';
 import { store } from './store';
+import { sendWeeklyReport } from './weekly';
 import { broadcast, registerUiPorts } from './ui';
 
 /**
@@ -23,6 +24,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   void store.whenReady().then(async () => {
     if (alarm.name === 'flush') await store.flush();
     if (alarm.name === 'retention') await runRetention();
+    if (alarm.name === 'weekly-report') await sendWeeklyReport(store.settings.sharing.weeklyCounts);
     if (alarm.name === 'pause-expiry') {
       const next = withExpiredPausesRemoved(store.settings);
       if (next) await mutateSettings(() => next);
@@ -60,6 +62,8 @@ async function init(): Promise<void> {
   await syncContentScripts(store.settings);
   await chrome.alarms.create('flush', { periodInMinutes: 1 });
   await chrome.alarms.create('retention', { periodInMinutes: 60, delayInMinutes: 1 });
+  // daily; created once so frequent worker restarts don't keep pushing it back
+  if (!(await chrome.alarms.get('weekly-report'))) await chrome.alarms.create('weekly-report', { periodInMinutes: 24 * 60, delayInMinutes: 5 });
   await chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: false }).catch(() => undefined);
   refreshAllBadges();
 }

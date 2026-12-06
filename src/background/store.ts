@@ -4,6 +4,7 @@ import { createSession } from '../core/session';
 import type { Settings, TabSession, TrackerStat } from '../core/types';
 import { bumpTrackerStats, deleteSession, isQuotaError, loadSessions, pruneSessions, putSessions } from '../storage/db';
 import { DEFAULT_SETTINGS } from '../core/rules';
+import { recordWeeklyPage } from './weekly';
 
 /**
  * Central mutable state of the service worker. Everything important is persisted
@@ -94,7 +95,10 @@ class Store {
   /** Start a fresh observation session for a tab (navigation / reload). */
   startSession(tabId: number, url: string, now: number, kind: 'load' | 'reload' | 'restore' = 'load'): TabSession {
     const prev = this.sessions.get(tabId);
-    if (prev) this.recordTrackerStats(prev);
+    if (prev) {
+      this.recordTrackerStats(prev);
+      recordWeeklyPage(prev);
+    }
     const r = checkRestricted(url);
     const s = createSession(tabId, url, getClassifier(), now, r.restricted ? 'restricted' : 'monitoring');
     if (r.restricted) s.restrictedReason = r.reason;
@@ -106,7 +110,10 @@ class Store {
 
   async removeTab(tabId: number): Promise<void> {
     const s = this.sessions.get(tabId);
-    if (s) this.recordTrackerStats(s);
+    if (s) {
+      this.recordTrackerStats(s);
+      recordWeeklyPage(s);
+    }
     this.sessions.delete(tabId);
     this.dirty.delete(tabId);
     this.lastMainFrame.delete(tabId);

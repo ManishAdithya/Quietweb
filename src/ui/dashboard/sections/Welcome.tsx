@@ -120,6 +120,7 @@ function AllowStep({ has, denied, onAllow, onDemo, onDone, onSkip }: { has: bool
             <em className="text-calm">watching out.</em>
           </h2>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-mist-300">QuietWeb is already protecting you. Next, a two-minute guide: what to do first and how to check what it's doing.</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-mist-400">The websites you visit stay on this computer. QuietWeb sends only anonymous weekly counts (no website names). You can turn that off in Settings → Weekly counts.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button variant="primary" onClick={onDone}>
               Show me how to use it <ArrowRight className="size-4" />
@@ -145,7 +146,7 @@ function AllowStep({ has, denied, onAllow, onDemo, onDone, onSkip }: { has: bool
           To show you who a page talks to, QuietWeb needs Chrome's permission to look at the sites you visit. Chrome will ask you to confirm.
         </p>
         <ul className="mt-5 space-y-2 text-[15px] text-mist-200">
-          <PromiseItem>Everything stays on this computer. Nothing is sent anywhere.</PromiseItem>
+          <PromiseItem>The websites you visit stay on this computer. QuietWeb only sends anonymous weekly counts (no website names), and you can turn that off in Settings → Weekly counts.</PromiseItem>
           <PromiseItem>QuietWeb never reads what you type, your passwords or what's inside your cookies.</PromiseItem>
           <PromiseItem>Blocking trackers works even if you say no.</PromiseItem>
         </ul>

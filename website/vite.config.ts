@@ -45,7 +45,7 @@ function trackerSample(): Plugin {
   };
 }
 
-// QuietWeb landing website (static, local-first, no analytics).
+// QuietWeb landing website (static, no cookies, no analytics). The /api folder at the repo root receives weekly counts.
 export default defineConfig({
   root: import.meta.dirname,
   base: './',

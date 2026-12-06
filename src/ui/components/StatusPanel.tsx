@@ -28,8 +28,8 @@ export function StatusPanel({ status, reason, tabId, compact }: { status: TabSes
         }
       >
         {compact
-          ? 'Allow QuietWeb to observe network activity on websites. Everything stays on this device.'
-          : 'QuietWeb observes requests, cookies and browser API usage locally to explain what websites can see. Access can be revoked at any time from Chrome’s extension menu. Nothing is ever sent anywhere.'}
+          ? 'Allow QuietWeb to observe network activity on websites. Your browsing stays on this device.'
+          : 'QuietWeb observes requests, cookies and browser API usage locally to explain what websites can see. Access can be revoked at any time from Chrome’s extension menu. Your browsing is never sent anywhere.'}
       </EmptyState>
     );
   return (

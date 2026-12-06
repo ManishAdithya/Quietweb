@@ -73,6 +73,8 @@ export const SettingsSchema = z.object({
     keepTrackerStats: z.boolean(),
   }),
   dataset: z.object({ allowRemoteUpdates: z.boolean() }),
+  // added later: settings saved before it existed get the default instead of being "recovered"
+  sharing: z.object({ weeklyCounts: z.boolean() }).default({ weeklyCounts: true }),
 });
 
 /** Parse stored settings, falling back to defaults field-by-field where possible. */
@@ -123,6 +125,7 @@ export const CommandSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('deleteSnapshot'), id: z.string().max(40) }),
   z.object({ t: z.literal('renameSnapshot'), id: z.string().max(40), label: z.string().max(80) }),
   z.object({ t: z.literal('getTrackerStats') }),
+  z.object({ t: z.literal('getWeeklySummary') }),
   z.object({ t: z.literal('clearAllData') }),
   z.object({ t: z.literal('reloadTab'), tabId, bypassCache: z.boolean().optional() }),
   z.object({ t: z.literal('getDiagnostics') }),
@@ -141,4 +144,7 @@ export type PortMessage = z.infer<typeof PortMessageSchema>;
 export const UI_PORT = 'quietweb-ui';
 
 /** Narrow patch allowed through updateSettings (lists are managed through dedicated commands). */
-export const SettingsPatchSchema = SettingsSchema.pick({ onboardingDone: true, protection: true, monitoring: true, retention: true, dataset: true }).partial();
+export const SettingsPatchSchema = SettingsSchema.pick({ onboardingDone: true, protection: true, monitoring: true, retention: true, dataset: true })
+  .partial()
+  // no default here, or every patch would switch sharing back on
+  .extend({ sharing: z.object({ weeklyCounts: z.boolean() }).optional() });

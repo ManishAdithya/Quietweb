@@ -424,7 +424,7 @@ export function Promises() {
   const { fps } = useVideoConfig();
   const exit = useExit(150);
   const items = [
-    { t: 'Everything stays on your computer.', s: 'Nothing is ever sent anywhere.' },
+    { t: 'Your browsing stays on your computer.', s: 'Only anonymous weekly counts, and you can switch them off.' },
     { t: 'No accounts. No telemetry.', s: 'QuietWeb never reads what you type.' },
     { t: 'Sites keep working.', s: 'Only trackers are stopped. The page loads as normal.' },
   ];
