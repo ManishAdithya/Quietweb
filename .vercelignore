@@ -4,4 +4,4 @@ dist-e2e
 dist-site
 test-results
 playwright-report
-.claude
+/.*

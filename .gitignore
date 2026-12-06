@@ -6,7 +6,6 @@ test-results/
 playwright-report/
 *.log
 .DS_Store
-.claude/settings.local.json
 
 .vercel
 .env*
