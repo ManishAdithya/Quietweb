@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, ArrowRight, Ban, Check, CheckCircle2, Eye, Lock, Puzzle, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Ban, CheckCircle2, Eye, Lock, Puzzle, ShieldCheck } from 'lucide-react';
 import { requestHostAccess, send } from '../../lib/api';
 import { Button, Logo, cx } from '../../components/ui';
 import { useDash } from '../context';
@@ -70,7 +70,7 @@ export default function Welcome() {
               <div className="flex justify-center">{s.art}</div>
             </>
           ) : (
-            <AllowStep has={has} denied={granted === false} onAllow={() => void allow()} onDemo={demo} onDone={() => navigate('overview')} />
+            <AllowStep has={has} denied={granted === false} onAllow={() => void allow()} onDemo={demo} onDone={() => navigate('guide')} onSkip={() => navigate('overview')} />
           )}
         </div>
 
@@ -108,7 +108,7 @@ export default function Welcome() {
   );
 }
 
-function AllowStep({ has, denied, onAllow, onDemo, onDone }: { has: boolean; denied: boolean; onAllow: () => void; onDemo: () => void; onDone: () => void }) {
+function AllowStep({ has, denied, onAllow, onDemo, onDone, onSkip }: { has: boolean; denied: boolean; onAllow: () => void; onDemo: () => void; onDone: () => void; onSkip: () => void }) {
   if (has)
     return (
       <>
@@ -119,10 +119,13 @@ function AllowStep({ has, denied, onAllow, onDemo, onDone }: { has: boolean; den
             <br />
             <em className="text-calm">watching out.</em>
           </h2>
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-mist-300">Open any website, then click the QuietWeb icon in your toolbar to see who that page talked to.</p>
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-mist-300">QuietWeb is already protecting you. Next, a two-minute guide: what to do first and how to check what it's doing.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button variant="primary" onClick={onDone}>
-              <Check className="size-4" /> Done
+              Show me how to use it <ArrowRight className="size-4" />
+            </Button>
+            <Button variant="ghost" onClick={onSkip}>
+              Skip to the dashboard
             </Button>
           </div>
         </div>

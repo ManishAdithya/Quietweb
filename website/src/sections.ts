@@ -23,6 +23,7 @@ export function initSections(reduced: boolean, domains: string[]) {
   features(reduced);
   report(reduced);
   promise();
+  useSteps(reduced);
   chat(reduced);
 }
 
@@ -422,7 +423,17 @@ function promise() {
   onView(grid, (v) => v && items.forEach((li, i) => setTimeout(() => li.classList.add('in'), i * 120)), 0.25);
 }
 
-// ---------------- 07 FAQ chat ----------------
+// ---------------- 07 how to use ----------------
+function useSteps(reduced: boolean) {
+  if (reduced) return;
+  $$('.use-step').forEach((step, i) =>
+    gsap.from(step, { opacity: 0, y: 40, duration: 0.8, delay: (i % 2) * 0.12, ease: 'power3.out', scrollTrigger: { trigger: step, start: 'top 88%', once: true } }),
+  );
+  const fix = $('.use-fix');
+  if (fix) gsap.from(fix, { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: fix, start: 'top 90%', once: true } });
+}
+
+// ---------------- 08 FAQ chat ----------------
 function chat(reduced: boolean) {
   const log = $('#chat-log');
   if (!log) return;

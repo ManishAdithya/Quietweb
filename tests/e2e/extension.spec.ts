@@ -124,8 +124,17 @@ test('first-run tour walks through three steps and ends ready to go', async ({ c
   // the e2e build already has site access, so the last step says everything is ready
   await expect(step).toContainText(/all set/i);
   await shot(4);
-  await page.getByRole('button', { name: /^Done/ }).click();
-  await expect(page).toHaveURL(/#\/overview/);
+  await page.getByRole('button', { name: /^Show me how to use it/ }).click();
+  await expect(page).toHaveURL(/#\/guide/);
+  await expect(page.getByRole('heading', { name: 'Your first five minutes' })).toBeVisible();
+  await expect(page.getByTestId('guide-step')).toHaveCount(6);
+  await expect(page.locator('body')).toContainText('If a website stops working');
+  if (process.env.SHOT) {
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: process.env.SHOT.replace(/\.png$/, '-guide.png'), fullPage: true });
+  }
+  await page.getByRole('button', { name: /^Trackers/ }).last().click();
+  await expect(page).toHaveURL(/#\/trackers/);
   expect(errors).toEqual([]);
 });
 

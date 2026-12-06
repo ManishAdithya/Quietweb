@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNo
 import {
   Activity,
   BarChart3,
+  BookOpen,
   Cookie,
   FileText,
   Fingerprint,
@@ -35,6 +36,7 @@ const Reports = lazy(() => import('./sections/Reports'));
 const Protection = lazy(() => import('./sections/Protection'));
 const SettingsSection = lazy(() => import('./sections/SettingsSection'));
 const Welcome = lazy(() => import('./sections/Welcome'));
+const Guide = lazy(() => import('./sections/Guide'));
 
 interface NavItem {
   id: string;
@@ -43,6 +45,7 @@ interface NavItem {
   needsSession: boolean;
 }
 const NAV: NavItem[] = [
+  { id: 'guide', label: 'How to use', icon: <BookOpen className="size-4" />, needsSession: false },
   { id: 'overview', label: 'Overview', icon: <Gauge className="size-4" />, needsSession: true },
   { id: 'live', label: 'Live activity', icon: <Activity className="size-4" />, needsSession: true },
   { id: 'network', label: 'Tracking network', icon: <Network className="size-4" />, needsSession: true },
@@ -181,6 +184,8 @@ export function Dashboard() {
     switch (section) {
       case 'welcome':
         return <Welcome />;
+      case 'guide':
+        return <Guide />;
       case 'overview':
         return <Overview />;
       case 'live':
@@ -217,7 +222,7 @@ export function Dashboard() {
           <nav className="mt-6 flex flex-1 flex-col gap-0.5" aria-label="Dashboard sections">
             {NAV.map((n, i) => (
               <div key={n.id}>
-                {i === 7 && <div className="mx-2 my-2 border-t border-white/6" />}
+                {(i === 1 || i === 8) && <div className="mx-2 my-2 border-t border-white/6" />}
                 <button
                   onClick={() => setSection(n.id)}
                   aria-current={section === n.id ? 'page' : undefined}

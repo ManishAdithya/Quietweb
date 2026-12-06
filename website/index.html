@@ -25,6 +25,7 @@
         <a href="#anatomy">Example</a>
         <a href="#receipt">Your browser</a>
         <a href="#index">Features</a>
+        <a href="#use">How to use</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="pill" href="#install">Install</a>
@@ -377,10 +378,64 @@
         <p class="footnote">Chrome may remind you that a “developer mode” extension is turned on. That's normal for anything not installed from the Web Store. Prefer to build it yourself? Run <code class="inline">npm install &amp;&amp; npm run build</code>, then load the <b>dist</b> folder.</p>
       </section>
 
+      <!-- ================= HOW TO USE ================= -->
+      <section class="sec use" id="use">
+        <header class="sec-head">
+          <span class="sec-no">07</span>
+          <h2>Using it, <em>step by step.</em></h2>
+          <p>QuietWeb protects you on its own the moment it's installed. These six steps show you how to check what it's doing. No tech knowledge needed.</p>
+        </header>
+
+        <ol class="use-steps">
+          <li class="use-step">
+            <span class="use-n">1</span>
+            <div class="use-txt"><h3>Pin it to your toolbar</h3><p>Click the <b>puzzle piece</b> at the top right of Chrome, then the <b>pin</b> next to QuietWeb. Its icon now sits next to the address bar.</p></div>
+            <div class="use-art"><div class="mini-bar"><i></i><span class="mini-qw"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" stroke-width="8"/><rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff"/></svg></span><span class="mini-puz hl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="currentColor"/></svg></span></div></div>
+          </li>
+          <li class="use-step">
+            <span class="use-n">2</span>
+            <div class="use-txt"><h3>Browse like you always do</h3><p>Open a site you use every day. A news or shopping site is a good first try. QuietWeb blocks trackers by itself, so you don't have to click anything.</p></div>
+            <div class="use-art"><div class="mini-page"><span class="mini-url">news-site.com</span><i class="l1"></i><i></i><i class="l3"></i><i class="blk"></i></div></div>
+          </li>
+          <li class="use-step">
+            <span class="use-n">3</span>
+            <div class="use-txt"><h3>Glance at the number</h3><p>The small number on the icon is <b>how many tracking companies</b> the page tried to use. No number means none were found.</p></div>
+            <div class="use-art"><div class="mini-bar"><i></i><span class="mini-qw hl"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" stroke-width="8"/><rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff"/></svg><b class="mini-badge">6</b></span><span class="mini-puz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="currentColor"/></svg></span></div></div>
+          </li>
+          <li class="use-step">
+            <span class="use-n">4</span>
+            <div class="use-txt"><h3>Click the icon and read the coloured box</h3><p>One sentence tells you how protected you are on that page.</p>
+              <ul class="use-key"><li><i style="background:#c8f169"></i><b>Green</b> You're protected.</li><li><i style="background:#f2b544"></i><b>Yellow</b> Mostly protected. Something got through.</li><li><i style="background:#ff5a4d"></i><b>Red</b> Protection is off for this site.</li></ul></div>
+            <div class="use-art"><div class="mini-verdicts"><span class="v g">You're protected.</span><span class="v y">Mostly protected.</span><span class="v r">Protection is off on this site.</span></div></div>
+          </li>
+          <li class="use-step">
+            <span class="use-n">5</span>
+            <div class="use-txt"><h3>Check the privacy score</h3><p>Every page gets a score <b>out of 100. Higher is better</b>: the page can learn less about you. The dashboard lists the reason for every point taken off.</p></div>
+            <div class="use-art"><div class="mini-score"><div class="ms-top"><span>Privacy score</span><b>92<small>/100</small></b></div><div class="ms-bar"><i style="flex:40;background:#ff5a4d"></i><i style="flex:25;background:#ff8a3d"></i><i style="flex:20;background:#f2b544"></i><i style="flex:16;background:#c8f169"></i></div><div class="ms-lbl"><span style="flex:40">High</span><span style="flex:25">Elevated</span><span style="flex:20">Moderate</span><span style="flex:16">Low</span></div></div></div>
+          </li>
+          <li class="use-step">
+            <span class="use-n">6</span>
+            <div class="use-txt"><h3>See who was watching, and block what's left</h3><p>Under <b>Who this page talked to</b>, companies are sorted into three groups:</p>
+              <ul class="use-key"><li><i style="background:#f2b544"></i><b>Can still see you</b> Click <b>Block</b> and the page reloads without it.</li><li><i style="background:#c8f169"></i><b>Stopped by QuietWeb</b> Already blocked. Nothing to do.</li><li><i style="background:#9b978f"></i><b>Allowed</b> Things the site needs, like images and payments.</li></ul></div>
+            <div class="use-art"><div class="mini-groups"><span class="gh y">Can still see you</span><span class="gr">Meta <em>Block</em></span><span class="gh g">Stopped by QuietWeb</span><span class="gr">Google Ads</span></div></div>
+          </li>
+        </ol>
+
+        <div class="use-fix">
+          <div class="use-fix-head"><span class="tag">If a website stops working</span><p>It's rare, but here's the fix. It only affects that one site.</p></div>
+          <ol>
+            <li><b>01</b>Click the QuietWeb icon while you're on that site.</li>
+            <li><b>02</b>Switch off <q>Protect me on this site</q>.</li>
+            <li><b>03</b>Reload the page. Switch it back on whenever you like.</li>
+          </ol>
+        </div>
+        <p class="footnote">Want more detail? Click <b>Dashboard</b> in the QuietWeb window. Its <b>How to use</b> page explains every screen, and you can explore everything with sample data first.</p>
+      </section>
+
       <!-- ================= FAQ ================= -->
       <section class="sec faq" id="faq">
         <header class="sec-head">
-          <span class="sec-no">07</span>
+          <span class="sec-no">08</span>
           <h2>Fair <em>questions.</em></h2>
           <p>Ask QuietWeb directly. Tap a question.</p>
         </header>

@@ -45,11 +45,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 17px var(--sans); letter-spacing: -.01em; }
 .mast-meta { font: 14px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--grey-2); }
 .mast nav { margin-left: auto; display: flex; gap: 26px; }
-.mast nav a { font-size: 16px; text-decoration: none; color: var(--grey-1); position: relative; }
+.mast nav a { font-size: 16px; white-space: nowrap; text-decoration: none; color: var(--grey-1); position: relative; }
 .mast nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: var(--white); transform: scaleX(0); transform-origin: right; transition: transform .35s; }
 .mast nav a:hover { color: var(--white); }
 .mast nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-@media (max-width: 980px) { .mast-meta { display: none; } }
+@media (max-width: 1240px) { .mast-meta { display: none; } }
+@media (max-width: 900px) { .mast nav { gap: 18px; } .mast nav a { font-size: 15px; } }
 @media (max-width: 760px) { .mast nav { display: none; } .mast .pill { margin-left: auto; } }
 
 .pill {
