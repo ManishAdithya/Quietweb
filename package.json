@@ -17,7 +17,7 @@
     "test:e2e": "npm run build:e2e && playwright test",
     "lab": "node test-site/server.mjs",
     "site:dev": "vite --config website/vite.config.ts",
-    "site:build": "vite build --config website/vite.config.ts",
+    "site:build": "npm run build && vite build --config website/vite.config.ts && node scripts/zip-extension.mjs",
     "site:preview": "vite preview --config website/vite.config.ts",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
@@ -38,6 +38,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
+    "three": "^0.160.1",
     "tldts": "^7.6.4",
     "zod": "^4.6.7"
   },
@@ -53,6 +54,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.160.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",

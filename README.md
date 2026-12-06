@@ -21,6 +21,10 @@ Everything happens on your device. There is no telemetry, no analytics and no re
 
 ## Quick start
 
+**Without building:** download [quietweb.zip](https://quietweb.vercel.app/quietweb.zip), unzip it, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the `quietweb` folder. `npm run site:build` produces this zip (`scripts/zip-extension.mjs`).
+
+**From source:**
+
 ```bash
 npm install
 npm run build          # -> dist/  (unpacked extension)

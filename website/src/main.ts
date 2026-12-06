@@ -7,7 +7,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import sample from 'virtual:tracker-sample';
-import { createChatter } from './chatter';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,23 +39,38 @@ const mast = $('#mast')!;
 ScrollTrigger.create({ start: 40, end: 'max', onToggle: (s) => mast.classList.toggle('scrolled', s.isActive) });
 
 // ---------------- hero ----------------
-const chatter = createChatter($<HTMLCanvasElement>('#chatter')!, $<HTMLCanvasElement>('#lens')!, sample.domains.map(([d]) => d), reduced);
+const stAir = $('#st-air')!;
+const stBnc = $('#st-bnc')!;
+let city: { setQuiet(on: boolean): void } | null = null;
+void import('./city').then(({ createCity }) => {
+  city = createCity({
+    canvas: $<HTMLCanvasElement>('#city')!,
+    tip: $('#city-tip')!,
+    domains: sample.domains.map(([d]) => d),
+    reduced,
+    onStats: (air, bnc) => {
+      stAir.textContent = String(air);
+      stBnc.textContent = String(bnc);
+    },
+  });
+  city.setQuiet($('#quiet-toggle')!.getAttribute('aria-checked') === 'true');
+});
 $('#ds-version')!.textContent = 'open tracker list';
 const toggle = $<HTMLButtonElement>('#quiet-toggle')!;
 const headline = $('.headline')!;
 const lines = $$('.headline .hl');
 const COPY = {
-  off: ['The web never', '<em>stops talking.</em>'],
-  on: ['The web, at last,', '<em>goes quiet.</em>'],
+  off: ['Every site has', '<em>a drone.</em>'],
+  on: ['Home is', '<em>quiet now.</em>'],
 };
 toggle.addEventListener('click', () => {
   const on = toggle.getAttribute('aria-checked') !== 'true';
   toggle.setAttribute('aria-checked', String(on));
   $('#quiet-state')!.textContent = on ? 'on' : 'off';
-  chatter.setQuiet(on);
-  $('#chatter-note')!.textContent = on
-    ? `${sample.domains.length} tracking addresses from ${sample.sampleOrgs} companies, silenced.`
-    : 'Try it, or move your mouse over the background.';
+  city?.setQuiet(on);
+  $('#city-note')!.textContent = on
+    ? 'Dome up. Trackers bounce off and learn nothing.'
+    : 'Flip it, or hover a building to see who is watching.';
   const copy = on ? COPY.on : COPY.off;
   gsap.to(lines, {
     yPercent: 105,
@@ -74,7 +88,7 @@ toggle.addEventListener('click', () => {
 function heroIn() {
   if (reduced) return;
   gsap.from('.headline .hl', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
-  gsap.from(['.kicker', '.lede', '.quiet-switch', '.hero-src', '.mast'], { opacity: 0, y: 16, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.5 });
+  gsap.from(['.kicker', '.lede', '.quiet-switch', '.hero-src', '.city-stats', '.mast'], { opacity: 0, y: 16, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.5 });
 }
 
 // ---------------- facts ----------------

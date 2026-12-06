@@ -33,26 +33,30 @@
     <main id="main">
       <!-- ================= HERO ================= -->
       <section class="hero" id="top">
-        <canvas id="chatter" aria-hidden="true"></canvas>
-        <canvas id="lens" aria-hidden="true"></canvas>
+        <canvas id="city" aria-hidden="true"></canvas>
+        <div class="city-tip" id="city-tip" aria-hidden="true"></div>
+        <div class="city-stats" aria-hidden="true">
+          <div><b id="st-air">0</b><span>trackers in the air</span></div>
+          <div class="ok"><b id="st-bnc">0</b><span>bounced off</span></div>
+        </div>
         <div class="hero-inner">
           <p class="kicker">A free privacy extension for Chrome</p>
           <h1 class="headline">
-            <span class="hl-line"><span class="hl">The web never</span></span>
-            <span class="hl-line"><span class="hl" id="hl-2"><em>stops talking.</em></span></span>
+            <span class="hl-line"><span class="hl">Every site has</span></span>
+            <span class="hl-line"><span class="hl" id="hl-2"><em>a drone.</em></span></span>
           </h1>
           <div class="hero-foot">
-            <p class="lede">When you open a website, other companies you never chose load along with it, to learn who you are and what you read. QuietWeb <u>shows you who they are</u>, and lets you block them with one switch.</p>
+            <p class="lede">Think of every website you open as a building in your neighbourhood. The little red drones are trackers: other companies flying back to your house to learn who you are. QuietWeb <u>shows you every one</u>, and puts a dome over your home with one switch.</p>
             <div class="quiet-switch">
               <button id="quiet-toggle" class="switch" role="switch" aria-checked="false" type="button">
                 <span class="switch-track"><span class="switch-knob"></span></span>
                 <span class="switch-label">Quiet mode <b id="quiet-state">off</b></span>
               </button>
-              <p class="switch-note" id="chatter-note">Try it, or move your mouse over the background.</p>
+              <p class="switch-note" id="city-note">Flip it, or hover a building to see who is watching.</p>
             </div>
           </div>
         </div>
-        <p class="hero-src">Each word in the background is the web address of a real tracking company, taken from the <span id="ds-version">open tracker list</span> QuietWeb uses.</p>
+        <p class="hero-src">Each building is a kind of website, and the addresses in its label are real tracking companies from the <span id="ds-version">open tracker list</span> QuietWeb uses. Drag to turn the city.</p>
       </section>
 
       <!-- ================= FACT STRIP ================= -->
@@ -210,14 +214,19 @@
       <section class="sec install" id="install">
         <header class="sec-head">
           <span class="sec-no">06</span>
-          <h2>How to <em>install it.</em></h2>
-          <p>QuietWeb isn't in the Chrome Web Store yet, so for now it's installed from its source code. It takes a couple of minutes if you have Node.js.</p>
+          <h2>Install it in <em>a minute.</em></h2>
+          <p>QuietWeb isn't in the Chrome Web Store yet, so you add it to Chrome by hand. Download, unzip, and point Chrome at the folder.</p>
         </header>
+        <div class="dl">
+          <a class="pill big" id="download" href="/quietweb.zip" download>Download QuietWeb <span class="dl-meta">zip · 1.1 MB</span></a>
+          <span class="dl-note">Works in Chrome, Edge, Brave and other Chromium browsers (Chrome 121 or newer).</span>
+        </div>
         <ol class="steps">
-          <li><span class="st-n">1</span><div><h3>Build it</h3><code>npm install &amp;&amp; npm run build</code><p>This creates the extension in a folder called <b>dist</b>.</p></div></li>
-          <li><span class="st-n">2</span><div><h3>Add it to Chrome</h3><code>chrome://extensions → Developer mode → Load unpacked</code><p>Pick the <b>dist</b> folder. Needs Chrome 121 or newer.</p></div></li>
-          <li><span class="st-n">3</span><div><h3>Try it safely</h3><code>npm run lab</code><p>Opens a pretend website full of fake trackers, so you can watch QuietWeb work.</p></div></li>
+          <li><span class="st-n">1</span><div><h3>Unzip it</h3><p>Right-click <b>quietweb.zip</b> and choose <b>Extract All</b> (on a Mac, just double-click it). You'll get a folder called <b>quietweb</b>. Keep it somewhere it won't be deleted, as Chrome loads QuietWeb from there.</p></div></li>
+          <li><span class="st-n">2</span><div><h3>Open extensions</h3><code>chrome://extensions</code><p>Paste this into the address bar, then switch on <b>Developer mode</b> in the top-right corner.</p></div></li>
+          <li><span class="st-n">3</span><div><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <b>quietweb</b> folder. Pin QuietWeb from the puzzle-piece menu so it's always in view.</p></div></li>
         </ol>
+        <p class="footnote">Chrome may remind you that a “developer mode” extension is turned on. That's normal for anything not installed from the Web Store. Prefer to build it yourself? <code class="inline">npm install &amp;&amp; npm run build</code>, then load the <b>dist</b> folder.</p>
       </section>
 
       <!-- ================= FAQ ================= -->
@@ -239,7 +248,7 @@
       <section class="outro">
         <p class="outro-small">Close this tab and the noise starts again.</p>
         <h2 class="outro-big">Make it <em>quiet.</em></h2>
-        <a class="pill big" href="#install">Install QuietWeb</a>
+        <a class="pill big" href="#install">Get QuietWeb</a>
       </section>
     </main>
 

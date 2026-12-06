@@ -62,11 +62,18 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .pill.big { padding: 18px 34px; font-size: 17px; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px var(--pad) 28px; overflow: hidden; border-bottom: 1px solid var(--line); }
-#chatter { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: none; }
-#lens { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; pointer-events: none; }
-@media (pointer: coarse) { #chatter { cursor: auto; } }
-.hero-inner { position: relative; z-index: 2; pointer-events: none; cursor: none; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px var(--pad) 28px; overflow: hidden; border-bottom: 1px solid var(--line); }
+#city { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.hero-inner { position: relative; z-index: 2; pointer-events: none; }
+.city-tip { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; font: 12px var(--mono); background: var(--white); color: #000; padding: 8px 12px; border-radius: 8px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.city-tip.show { opacity: 1; }
+.city-tip i { font-style: normal; color: #b3261e; font-weight: 700; }
+.city-tip s { text-decoration: none; color: #4a6b00; font-weight: 700; }
+.city-tip small { display: block; margin-top: 3px; color: #6b6862; font-size: 11px; }
+.city-stats { position: absolute; z-index: 2; top: 96px; right: var(--pad); display: flex; gap: 32px; pointer-events: none; font: 11px var(--mono); color: var(--grey-2); text-transform: uppercase; letter-spacing: .08em; text-align: right; }
+.city-stats b { display: block; font: 300 clamp(30px, 3vw, 44px)/1 var(--sans); letter-spacing: -.03em; color: var(--white); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.city-stats .ok b { color: var(--calm); }
+@media (max-width: 720px) { .city-stats { top: 76px; gap: 20px; } .hero { padding-top: 330px; } }
 .hero-inner .quiet-switch, .hero-inner a, .hero-inner button { pointer-events: auto; }
 .kicker { font: 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--grey-1); margin: 0 0 18px; }
 .headline { font: 400 clamp(64px, 12.5vw, 220px)/.86 var(--serif); letter-spacing: -.035em; margin: 0 0 28px; text-shadow: 0 0 40px #000, 0 0 12px #000; }
@@ -252,7 +259,13 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .st-n { font: 400 72px/.8 var(--serif); color: var(--signal); }
 .steps h3 { font: 400 30px var(--serif); margin-bottom: 12px; }
 .steps code { display: block; font: 13px var(--mono); background: var(--ink-2); border: 1px solid var(--line); padding: 12px 14px; color: var(--white); margin-bottom: 10px; word-break: break-word; }
-.steps p { margin: 0; color: var(--grey-2); font-size: 14px; }
+.steps p { margin: 0; color: var(--grey-1); font-size: 15px; }
+
+.dl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0 0 32px; }
+.dl-meta { font: 12px var(--mono); opacity: .6; margin-left: 4px; }
+.dl-note { color: var(--grey-2); font-size: 14px; }
+.steps p b { color: var(--white); font-weight: 500; }
+code.inline { font: 13px var(--mono); background: var(--ink-2); border: 1px solid var(--line); padding: 2px 6px; color: var(--white); }
 
 /* ---------- faq ---------- */
 .faq-cols { columns: 2 420px; column-gap: 48px; }
@@ -276,5 +289,6 @@ details p { margin: -6px 0 24px; color: var(--grey-1); font-size: 15px; }
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
 }
 
-/* keep the copy readable over the chatter */
-.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, #000 0%, #000000b3 18%, #00000040 48%, transparent 70%); }
+/* keep the copy readable over the city */
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, #000 0%, #000000b3 16%, #00000040 40%, transparent 60%), linear-gradient(to right, #000000c0 0%, #00000060 30%, transparent 52%); }
+html, body { overflow-x: clip; }
