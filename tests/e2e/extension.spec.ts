@@ -57,9 +57,7 @@ test('blocks synthetic trackers but keeps essential services', async ({ context,
   await expect(page.locator('#log')).toContainText('social-sim (social): loaded'); // social is off by default
 
   const tabId = await tabIdFor(ext, 'news.localhost');
-  await expect
-    .poll(async () => (await cmd<Sess>(ext, { t: 'getSession', tabId })).domains['adnet-sim.localhost']?.blocked ?? 0, { timeout: 10_000 })
-    .toBeGreaterThan(0);
+  await expect.poll(async () => (await cmd<Sess>(ext, { t: 'getSession', tabId })).domains['adnet-sim.localhost']?.blocked ?? 0, { timeout: 10_000 }).toBeGreaterThan(0);
   const s = await cmd<Sess>(ext, { t: 'getSession', tabId });
   expect(s.domains['adnet-sim.localhost']).toMatchObject({ tracker: true, category: 'advertising', synthetic: true });
   expect(s.domains['cdn-sim.localhost']).toMatchObject({ tracker: false, blocked: 0 });
@@ -71,9 +69,7 @@ test('detects fingerprinting in the page', async ({ context, ext }) => {
   await page.getByRole('button', { name: 'Canvas text read-back' }).click();
   await page.getByRole('button', { name: 'WebGL GPU identification' }).click();
   const tabId = await tabIdFor(ext, 'news.localhost');
-  await expect
-    .poll(async () => (await cmd<Sess>(ext, { t: 'getSession', tabId })).fingerprint.extras.canvasTextReadbacks, { timeout: 10_000 })
-    .toBeGreaterThan(0);
+  await expect.poll(async () => (await cmd<Sess>(ext, { t: 'getSession', tabId })).fingerprint.extras.canvasTextReadbacks, { timeout: 10_000 }).toBeGreaterThan(0);
   const s = await cmd<Sess>(ext, { t: 'getSession', tabId });
   expect(s.instrumentation.active).toBe(true);
 });
@@ -101,6 +97,35 @@ test('dashboard and popup render without errors', async ({ context, extensionId 
   await expect(page.locator('body')).toContainText(/QuietWeb/i);
   await page.goto(`chrome-extension://${extensionId}/popup.html`);
   await expect(page.locator('body')).toContainText(/QuietWeb/i);
+  expect(errors).toEqual([]);
+});
+
+test('first-run tour walks through three steps and ends ready to go', async ({ context, extensionId }) => {
+  const errors: string[] = [];
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 820 });
+  await page.goto(`chrome-extension://${extensionId}/dashboard.html#/welcome`);
+  const step = page.getByTestId('tour-step');
+  await expect(step).toContainText('It stops companies');
+  const shot = async (n: number) => {
+    if (!process.env.SHOT) return;
+    await page.waitForTimeout(900); // let the step's fade-in finish
+    await page.screenshot({ path: process.env.SHOT.replace(/\.png$/, `-tour${n}.png`) });
+  };
+  await shot(1);
+  await page.getByRole('button', { name: /^Next/ }).click();
+  await expect(step).toContainText('watching');
+  await shot(2);
+  await page.keyboard.press('ArrowRight');
+  await expect(step).toContainText('One score');
+  await shot(3);
+  await page.getByRole('button', { name: /^Last step/ }).click();
+  // the e2e build already has site access, so the last step says everything is ready
+  await expect(step).toContainText(/all set/i);
+  await shot(4);
+  await page.getByRole('button', { name: /^Done/ }).click();
+  await expect(page).toHaveURL(/#\/overview/);
   expect(errors).toEqual([]);
 });
 
