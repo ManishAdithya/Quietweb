@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { parseReport } from '../src/core/weekly';
+import { parseReport } from '../src/core/weekly.js';
 
 /**
  * Receives one weekly report from an installed copy of QuietWeb.
