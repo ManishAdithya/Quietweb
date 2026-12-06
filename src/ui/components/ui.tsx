@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, Info, Loader2, Search, X } from 'lucide-react';
 import { CATEGORY_INFO } from '../../core/categories';
 import type { Category, ExposureLevel } from '../../core/types';
@@ -247,13 +248,39 @@ export function EmptyState({ icon, title, children, action }: { icon?: ReactNode
   );
 }
 
+/**
+ * Small "i" with an explanation. The bubble is rendered in a portal with fixed positioning so
+ * sticky headers and cards with overflow never cover or clip it; it opens below the icon when
+ * there is no room above, and is kept inside the window horizontally.
+ */
 export function InfoTip({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const id = useId();
+  const [pos, setPos] = useState<{ left: number; top: number; below: boolean } | null>(null);
+  const W = 256;
+  const show = () => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const below = r.top < 140; // not enough room above (sticky header lives there)
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - W / 2), window.innerWidth - W - 8);
+    setPos({ left, top: below ? r.bottom + 8 : r.top - 8, below });
+  };
+  const hide = () => setPos(null);
   return (
-    <span className="group relative inline-flex align-middle">
-      <Info className="size-3.5 text-mist-400 group-hover:text-cyan-300" aria-label={text} />
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-64 -translate-x-1/2 rounded-lg border border-white/10 bg-ink-800 px-3 py-2 text-xs font-normal normal-case leading-relaxed tracking-normal text-mist-200 opacity-0 shadow-xl transition group-hover:opacity-100">
-        {text}
-      </span>
+    <span ref={ref} className="inline-flex align-middle" tabIndex={0} aria-describedby={pos ? id : undefined} onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}>
+      <Info className={cx('size-3.5', pos ? 'text-cyan-300' : 'text-mist-400')} aria-label={text} />
+      {pos &&
+        createPortal(
+          <span
+            id={id}
+            role="tooltip"
+            style={{ left: pos.left, top: pos.top, width: W, transform: pos.below ? undefined : 'translateY(-100%)' }}
+            className="pointer-events-none fixed z-[1000] rounded-lg border border-white/10 bg-ink-800 px-3 py-2 text-xs font-normal normal-case leading-relaxed tracking-normal text-mist-200 shadow-xl"
+          >
+            {text}
+          </span>,
+          document.body,
+        )}
     </span>
   );
 }

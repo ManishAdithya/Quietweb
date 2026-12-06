@@ -106,7 +106,7 @@ export default function Overview() {
           </p>
         </Card>
 
-        <Card title="Why this score" subtitle="Each deduction is capped and every signal is counted once." action={<InfoTip text="Correlated signals are assigned to exactly one factor. CDN, payment and sign-in services are never penalised. Requests blocked by QuietWeb do not count against the site." />}>
+        <Card title="Why this score" subtitle="Points taken off the 100. Each kind of problem has a maximum, so no single one can sink the whole score." action={<InfoTip text="Every problem is counted under one heading only, never twice. The maximums reflect how serious each kind is: tracking companies can take off up to 40, fingerprinting 25, insecure connections 15, and smaller issues 5 to 10. CDN, payment and sign-in services never cost points, and trackers QuietWeb blocked do not count against the site." />}>
           {score.status !== 'ok' ? (
             <p className="text-sm text-mist-400">{score.insufficientReason}</p>
           ) : score.deductions.length === 0 ? (
@@ -121,9 +121,9 @@ export default function Overview() {
                     <span className="flex items-center gap-1.5">
                       {d.label} <InfoTip text={FACTORS[d.factor].rule} />
                     </span>
-                    <span className="font-mono text-[#ff8da1]">
+                    <span className="font-mono text-[#ff8da1]" title={`${d.points} of at most ${d.max} points taken off for this`}>
                       −{d.points}
-                      <span className="text-mist-400"> / {d.max}</span>
+                      <span className="text-mist-400"> (max {d.max})</span>
                     </span>
                   </div>
                   <div className="mt-1">
