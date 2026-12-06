@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, Cookie, Fingerprint, Globe2, LayoutDashboard, PanelRight, Settings2, ShieldCheck, ShieldOff, Radar } from 'lucide-react';
+import { AlertTriangle, Ban, BarChart3, CheckCircle2, ChevronDown, ChevronUp, Cookie, Fingerprint, Globe2, LayoutDashboard, PanelRight, Settings2, ShieldAlert, ShieldCheck, ShieldOff, Radar } from 'lucide-react';
+import { PLAIN_PURPOSE, companyStatus, plainVerdict, type CompanyStat, type CompanyStatus, type Verdict } from '../../core/plain';
 import { CATEGORY_INFO } from '../../core/categories';
 import { EXPOSURE_LABEL } from '../../core/score';
 import { isGloballyPaused } from '../../core/rules';
@@ -14,8 +15,16 @@ export function Popup() {
   const { state } = useAppState();
   const { summary, session, connected } = useLiveTab(tabId, 'summary');
   const [busy, setBusy] = useState(false);
+  const [detailed, setDetailed] = useState(() => localStorage.getItem('qw-popup-view') === 'detailed');
+  const showDetailed = (on: boolean) => {
+    localStorage.setItem('qw-popup-view', on ? 'detailed' : 'simple');
+    setDetailed(on);
+  };
 
   useEffect(() => {
+    // ?tab=N lets tests (and the dashboard) open the popup for a specific tab
+    const forced = Number(new URLSearchParams(location.search).get('tab'));
+    if (Number.isInteger(forced) && forced > 0) return setTabId(forced);
     activeTabId()
       .then((id) => (id === null ? setTabErr(true) : setTabId(id)))
       .catch(() => setTabErr(true));
@@ -88,8 +97,35 @@ export function Popup() {
         </div>
       )}
 
-      {summary && summary.status === 'monitoring' && settings && (
+      {summary && summary.status === 'monitoring' && settings && !detailed && (
+        <SimpleView
+          host={summary.host}
+          companies={summary.companies ?? []}
+          protectedHere={protectedHere}
+          globalOn={globalOn}
+          busy={busy}
+          synthetic={!!summary.synthetic}
+          onProtect={(v) => void toggleSite(v)}
+          onGlobal={() => void send({ t: 'updateSettings', patch: { protection: { ...settings.protection, enabled: true } } })}
+          onBlock={async (hosts) => {
+            setBusy(true);
+            try {
+              for (const domain of hosts) await send({ t: 'setTrackerDomain', domain, mode: 'block' });
+              if (tabId !== null) await send({ t: 'reloadTab', tabId });
+            } finally {
+              setBusy(false);
+            }
+          }}
+          onDetails={() => showDetailed(true)}
+          onDashboard={() => openDashboard('overview', tabId)}
+        />
+      )}
+
+      {summary && summary.status === 'monitoring' && settings && detailed && (
         <div className="relative space-y-3 px-3 pb-3">
+          <button className="flex w-full items-center justify-center gap-1.5 rounded-xl py-1.5 text-sm text-mist-300 hover:bg-white/5 hover:text-mist-100" onClick={() => showDetailed(false)}>
+            <ChevronUp className="size-4" /> Back to simple view
+          </button>
           <div className="glass flex items-center gap-3 rounded-2xl px-3 py-2.5">
             <Globe2 className="size-4 shrink-0 text-cyan-300" />
             <div className="min-w-0 flex-1">
@@ -209,6 +245,121 @@ function Footer({ tabId, onSide }: { tabId: number | null; onSide: () => void })
       <Button variant="ghost" size="sm" className="col-span-2" onClick={() => openDashboard('network', tabId)}>
         <BarChart3 className="size-3.5" /> Open tracking network
       </Button>
+    </div>
+  );
+}
+
+const TONE: Record<Verdict['tone'], { color: string; bg: string; icon: React.ReactNode }> = {
+  good: { color: '#34d399', bg: 'rgba(52,211,153,.10)', icon: <ShieldCheck className="size-9" /> },
+  calm: { color: '#34d399', bg: 'rgba(52,211,153,.10)', icon: <ShieldCheck className="size-9" /> },
+  warn: { color: '#ffb020', bg: 'rgba(255,176,32,.10)', icon: <ShieldAlert className="size-9" /> },
+  bad: { color: '#ff4d6d', bg: 'rgba(255,77,109,.10)', icon: <ShieldOff className="size-9" /> },
+};
+
+const GROUPS: { status: CompanyStatus; title: string; icon: React.ReactNode; color: string }[] = [
+  { status: 'through', title: 'Can still see you', icon: <AlertTriangle className="size-4" />, color: '#ffb020' },
+  { status: 'stopped', title: 'Stopped by QuietWeb', icon: <Ban className="size-4" />, color: '#34d399' },
+  { status: 'helper', title: 'Allowed: helpers the site needs', icon: <CheckCircle2 className="size-4" />, color: '#94a3b8' },
+];
+
+/** The default popup: one sentence, one switch, and who the page talked to in everyday words. */
+function SimpleView(p: {
+  host: string;
+  companies: CompanyStat[];
+  protectedHere: boolean;
+  globalOn: boolean;
+  busy: boolean;
+  synthetic: boolean;
+  onProtect: (on: boolean) => void;
+  onGlobal: () => void;
+  onBlock: (hosts: string[]) => Promise<void>;
+  onDetails: () => void;
+  onDashboard: () => void;
+}) {
+  const v = plainVerdict(p.companies, p.protectedHere);
+  const tone = TONE[v.tone];
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="relative space-y-3 px-3 pb-3">
+      {p.synthetic && <Banner>Sample data for demonstration</Banner>}
+      <div className="rounded-2xl p-4" style={{ background: tone.bg, boxShadow: `inset 0 0 0 1px ${tone.color}40` }}>
+        <div className="flex items-start gap-3">
+          <span style={{ color: tone.color }}>{tone.icon}</span>
+          <div className="min-w-0">
+            <div className="font-display text-xl font-semibold leading-tight" style={{ color: tone.color }}>
+              {v.title}
+            </div>
+            <p className="mt-1 text-sm leading-snug text-mist-100">{v.body}</p>
+          </div>
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-black/25 px-3 py-2.5">
+          <div className="min-w-0">
+            <div className="text-sm font-medium">Protect me on this site</div>
+            <div className="truncate text-xs text-mist-400" title={p.host}>
+              {p.host}
+            </div>
+          </div>
+          {p.globalOn ? (
+            <Toggle checked={p.protectedHere} disabled={p.busy} onChange={p.onProtect} label="Protect me on this site" />
+          ) : (
+            <Button size="sm" variant="primary" onClick={p.onGlobal}>
+              Turn on
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {p.companies.length > 0 && (
+        <div className="glass rounded-2xl p-3">
+          <button className="flex w-full items-center justify-between text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
+            <span className="text-sm font-semibold">Who this page talked to</span>
+            <span className="flex items-center gap-1 text-xs text-mist-400">
+              {p.companies.length} {p.companies.length === 1 ? 'company' : 'companies'} {open ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+            </span>
+          </button>
+          {open && (
+            <div className="mt-2 max-h-[300px] space-y-3 overflow-y-auto pr-1">
+              {GROUPS.map((g) => {
+                const list = p.companies.filter((c) => companyStatus(c) === g.status);
+                if (!list.length) return null;
+                return (
+                  <section key={g.status}>
+                    <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: g.color }}>
+                      {g.icon} {g.title}
+                    </h3>
+                    <ul className="space-y-1.5">
+                      {list.map((c) => (
+                        <li key={c.name} className="rounded-xl bg-white/[.03] px-3 py-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-sm font-medium" title={c.hosts.join(', ')}>
+                              {c.name}
+                            </span>
+                            {g.status === 'through' && p.protectedHere && (
+                              <Button size="sm" variant="danger" disabled={p.busy} onClick={() => void p.onBlock(c.hosts)}>
+                                Block
+                              </Button>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs leading-snug text-mist-300">{PLAIN_PURPOSE[c.category]}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-2">
+        <Button onClick={p.onDetails}>
+          <ChevronDown className="size-4" /> Show details
+        </Button>
+        <Button variant="ghost" onClick={p.onDashboard}>
+          <LayoutDashboard className="size-4" /> Dashboard
+        </Button>
+      </div>
     </div>
   );
 }

@@ -109,3 +109,19 @@ test('dashboard and popup render without errors', async ({ context, extensionId 
   await expect(page.locator('body')).toContainText(/QuietWeb/i);
   expect(errors).toEqual([]);
 });
+
+test('popup simple view explains the page in plain words', async ({ context, ext, extensionId }) => {
+  const page = await context.newPage();
+  await page.goto(`${LAB}/tracked`);
+  await page.waitForTimeout(2500);
+  const tabId = await tabIdFor(ext, 'news.localhost');
+  const popup = await context.newPage();
+  await popup.setViewportSize({ width: 380, height: 760 });
+  await popup.goto(`chrome-extension://${extensionId}/popup.html?tab=${tabId}`);
+  await expect(popup.locator('body')).toContainText('Who this page talked to', { timeout: 10_000 });
+  await expect(popup.locator('body')).toContainText('Stopped by QuietWeb');
+  await expect(popup.locator('body')).toContainText('Wanted to follow you around the web to show you ads.');
+  if (process.env.SHOT) await popup.screenshot({ path: process.env.SHOT, fullPage: true });
+  await popup.getByRole('button', { name: 'Show details' }).click();
+  await expect(popup.locator('body')).toContainText('Back to simple view');
+});

@@ -1,4 +1,5 @@
 import type { Classifier } from './classifier';
+import { groupCompanies, type CompanyStat } from './plain';
 import { normalizeHost, registrableDomain, safeUrl, sanitizePath, sanitizeUrl } from './domain';
 import { API_KEYS, emptyFingerprint, EXTRA_KEYS } from './fingerprint';
 import type {
@@ -329,6 +330,8 @@ export interface SessionSummary {
   trackerOrgs: number;
   thirdPartySites: number;
   recentTrackers: Pick<DomainStat, 'host' | 'entity' | 'category' | 'requests' | 'blocked' | 'lastSeen' | 'synthetic'>[];
+  /** Outside companies grouped for the plain-language view (capped). */
+  companies: CompanyStat[];
   cookies: TabSession['cookies'];
   instrumentationActive: boolean;
   synthetic?: boolean;
@@ -357,6 +360,7 @@ export function summarize(session: TabSession): SessionSummary {
       .sort((a, b) => b.lastSeen - a.lastSeen)
       .slice(0, 6)
       .map(({ host, entity, category, requests, blocked, lastSeen, synthetic }) => ({ host, entity, category, requests, blocked, lastSeen, synthetic })),
+    companies: groupCompanies(doms).slice(0, 40),
     cookies: session.cookies,
     instrumentationActive: session.instrumentation.active,
     synthetic: session.synthetic,
