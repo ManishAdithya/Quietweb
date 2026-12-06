@@ -3,6 +3,7 @@
 | Symptom | Cause / fix |
 |---|---|
 | "QuietWeb does not have access to this site" | Host access not granted. Click *Allow* in the popup or welcome page, or `chrome://extensions → QuietWeb → Site access → On all sites`. |
+| `chrome://extensions` shows "You need to request host permissions in the manifest file in order to be notified about requests from the webRequest API" | Harmless. QuietWeb started before you allowed it to observe websites. Allow access as above, clear the error with the bin icon and reload the extension. It does not come back once access is granted. |
 | Fingerprinting section says instrumentation inactive | Access not granted, instrumentation disabled in Settings, or the page was open before installation: reload it. |
 | "This page cannot be analysed" | `chrome://`, Web Store, extension or `file://` pages. For local files enable *Allow access to file URLs*. |
 | Score says *Not enough activity* | Fewer than 3 requests or under 1.5 s observed. Wait or reload. |

@@ -31,7 +31,7 @@ npm run build          # -> dist/  (unpacked extension)
 ```
 
 1. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and select `dist/` (Chrome 121+).
-2. The welcome page opens. Click **Allow QuietWeb to observe websites** to enable fingerprinting and cookie analysis. Network monitoring and blocking work without it.
+2. The welcome page opens. Click **Allow QuietWeb to observe websites**. This lets QuietWeb see the traffic, fingerprinting and cookies of the sites you visit. Without it, tracker blocking still works, but QuietWeb cannot see any traffic, so there is no live list, graph or score. Until you allow it, Chrome may show a harmless "You need to request host permissions" note on `chrome://extensions`; clear it and it will not return once access is allowed.
 3. Start the offline test lab and browse its scenarios:
 
 ```bash
