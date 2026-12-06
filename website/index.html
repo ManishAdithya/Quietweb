@@ -61,10 +61,13 @@
 
       <!-- ================= FACT STRIP ================= -->
       <section class="facts" aria-label="Key facts">
-        <div class="fact"><b data-count="domainCount">0</b><span>tracking addresses it recognises</span></div>
-        <div class="fact"><b data-count="entityCount">0</b><span>companies behind them</span></div>
-        <div class="fact"><b>0</b><span>bits of your data QuietWeb collects</span></div>
-        <div class="fact"><b>1</b><span>click to pause it on any site</span></div>
+        <div class="facts-row">
+          <div class="fact"><b data-count="domainCount">0</b><span>tracking addresses it recognises</span></div>
+          <div class="fact"><b data-count="entityCount">0</b><span>companies behind them</span></div>
+          <div class="fact"><b>0</b><span>bits of your data QuietWeb collects</span></div>
+          <div class="fact"><b>1</b><span>click to pause it on any site</span></div>
+        </div>
+        <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
       </section>
 
       <!-- ================= BASICS ================= -->
@@ -72,24 +75,84 @@
         <header class="sec-head">
           <span class="sec-no">01</span>
           <h2>Three words, <em>explained.</em></h2>
-          <p>You don't need to be a tech expert to use QuietWeb. Here are the only three ideas you need.</p>
+          <p>You don't need to be a tech expert to use QuietWeb. These are the only three ideas you need. Tap a card to flip it.</p>
         </header>
-        <div class="terms">
-          <article class="term">
-            <span class="term-n">Tracker</span>
-            <p class="term-like">Like the same stranger standing in every shop you walk into.</p>
-            <p>A company whose code loads quietly inside the websites you visit, often through ads, “like” buttons or visitor counters. Because the same company sits on thousands of sites, it can piece together where you go.</p>
-          </article>
-          <article class="term">
-            <span class="term-n">Cookie</span>
-            <p class="term-like">Like a name tag you didn't know you were wearing.</p>
-            <p>A small note a website saves in your browser. Good ones keep you signed in or remember your basket. Tracking cookies are name tags a company reads back on every site where it's present.</p>
-          </article>
-          <article class="term">
-            <span class="term-n">Fingerprint</span>
-            <p class="term-like">Like being recognised by your walk, even in a new coat.</p>
-            <p>Even without cookies, your browser gives away small details: screen size, fonts, graphics card, time zone. Together they're often unique enough to recognise you, and you can't delete them.</p>
-          </article>
+        <div class="flips">
+          <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-in">
+                <span class="face front"><svg class="ill ill-t" viewBox="0 0 320 200" aria-hidden="true">
+<defs><linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18285a"/><stop offset=".85" stop-color="#0b0b0b"/></linearGradient>
+<radialGradient id="tGlow"><stop offset="0" stop-color="#ffd38a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+<radialGradient id="tEye"><stop offset="0" stop-color="#ff5a4d"/><stop offset="1" stop-color="#ff5a4d" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="200" rx="14" fill="url(#tSky)"/>
+<g fill="#fff"><circle cx="30" cy="22" r="1.2" opacity=".7"/><circle cx="74" cy="40" r="1" opacity=".5"/><circle cx="128" cy="18" r="1.4" opacity=".8"/><circle cx="190" cy="34" r="1" opacity=".5"/><circle cx="236" cy="14" r="1.2" opacity=".6"/><circle cx="160" cy="48" r=".9" opacity=".4"/></g>
+<circle cx="284" cy="30" r="11" fill="#f5f3ee" opacity=".85"/><circle cx="289" cy="26" r="10" fill="#18285a"/>
+<g transform="translate(18 0)">
+<rect x="0" y="72" width="84" height="98" fill="#1c2233"/><rect x="-4" y="64" width="92" height="10" rx="2" fill="#2c3558"/>
+<rect x="12" y="78" width="60" height="18" rx="3" fill="#0b0b0b" stroke="#4d7cff" stroke-width="1.5"/><text x="42" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#4d7cff" font-family="Inter Variable, sans-serif" letter-spacing=".5">NEWS</text>
+<g clip-path="inset(0)"><rect x="0" y="100" width="14" height="13" fill="#4d7cff"/><rect x="14" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="28" y="100" width="14" height="13" fill="#4d7cff"/><rect x="42" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="56" y="100" width="14" height="13" fill="#4d7cff"/><rect x="70" y="100" width="14" height="13" fill="#f5f3ee"/><circle cx="7" cy="113" r="7" fill="#4d7cff"/><circle cx="21" cy="113" r="7" fill="#f5f3ee"/><circle cx="35" cy="113" r="7" fill="#4d7cff"/><circle cx="49" cy="113" r="7" fill="#f5f3ee"/><circle cx="63" cy="113" r="7" fill="#4d7cff"/><circle cx="77" cy="113" r="7" fill="#f5f3ee"/></g>
+<circle cx="25" cy="135" r="26" fill="url(#tGlow)"/><rect x="8" y="122" width="34" height="28" rx="2" fill="#ffd38a"/><path d="M25 122v28M8 136h34" stroke="#c99a52" stroke-width="1.5"/>
+<rect x="52" y="126" width="24" height="44" rx="2" fill="#0e0e0e" stroke="#33384a"/><circle cx="71" cy="149" r="1.6" fill="#ffd38a"/>
+</g>
+<g transform="translate(118 0)">
+<rect x="0" y="72" width="84" height="98" fill="#231f2e"/><rect x="-4" y="64" width="92" height="10" rx="2" fill="#3a3150"/>
+<rect x="12" y="78" width="60" height="18" rx="3" fill="#0b0b0b" stroke="#ff5a4d" stroke-width="1.5"/><text x="42" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#ff5a4d" font-family="Inter Variable, sans-serif" letter-spacing=".5">SHOP</text>
+<g clip-path="inset(0)"><rect x="0" y="100" width="14" height="13" fill="#ff5a4d"/><rect x="14" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="28" y="100" width="14" height="13" fill="#ff5a4d"/><rect x="42" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="56" y="100" width="14" height="13" fill="#ff5a4d"/><rect x="70" y="100" width="14" height="13" fill="#f5f3ee"/><circle cx="7" cy="113" r="7" fill="#ff5a4d"/><circle cx="21" cy="113" r="7" fill="#f5f3ee"/><circle cx="35" cy="113" r="7" fill="#ff5a4d"/><circle cx="49" cy="113" r="7" fill="#f5f3ee"/><circle cx="63" cy="113" r="7" fill="#ff5a4d"/><circle cx="77" cy="113" r="7" fill="#f5f3ee"/></g>
+<circle cx="25" cy="135" r="26" fill="url(#tGlow)"/><rect x="8" y="122" width="34" height="28" rx="2" fill="#ffd38a"/><path d="M25 122v28M8 136h34" stroke="#c99a52" stroke-width="1.5"/>
+<rect x="52" y="126" width="24" height="44" rx="2" fill="#0e0e0e" stroke="#33384a"/><circle cx="71" cy="149" r="1.6" fill="#ffd38a"/>
+</g>
+<g transform="translate(218 0)">
+<rect x="0" y="72" width="84" height="98" fill="#1b2420"/><rect x="-4" y="64" width="92" height="10" rx="2" fill="#2c3a33"/>
+<rect x="12" y="78" width="60" height="18" rx="3" fill="#0b0b0b" stroke="#c8f169" stroke-width="1.5"/><text x="42" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#c8f169" font-family="Inter Variable, sans-serif" letter-spacing=".5">VIDEO</text>
+<g clip-path="inset(0)"><rect x="0" y="100" width="14" height="13" fill="#7fa83a"/><rect x="14" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="28" y="100" width="14" height="13" fill="#7fa83a"/><rect x="42" y="100" width="14" height="13" fill="#f5f3ee"/><rect x="56" y="100" width="14" height="13" fill="#7fa83a"/><rect x="70" y="100" width="14" height="13" fill="#f5f3ee"/><circle cx="7" cy="113" r="7" fill="#7fa83a"/><circle cx="21" cy="113" r="7" fill="#f5f3ee"/><circle cx="35" cy="113" r="7" fill="#7fa83a"/><circle cx="49" cy="113" r="7" fill="#f5f3ee"/><circle cx="63" cy="113" r="7" fill="#7fa83a"/><circle cx="77" cy="113" r="7" fill="#f5f3ee"/></g>
+<circle cx="25" cy="135" r="26" fill="url(#tGlow)"/><rect x="8" y="122" width="34" height="28" rx="2" fill="#ffd38a"/><path d="M25 122v28M8 136h34" stroke="#c99a52" stroke-width="1.5"/>
+<rect x="52" y="126" width="24" height="44" rx="2" fill="#0e0e0e" stroke="#33384a"/><circle cx="71" cy="149" r="1.6" fill="#ffd38a"/>
+</g>
+<path class="t-trail" d="M43 122 Q 93 -20 143 122 Q 193 -20 243 122" fill="none" stroke="#ff5a4d" stroke-width="2" stroke-dasharray="5 6" opacity=".85"/>
+<g class="t-stranger"><circle cx="43" cy="134" r="12" fill="url(#tEye)" opacity=".6"/><path d="M31 150 Q43 136 55 150Z" fill="#0b0b0b"/><circle cx="43" cy="134" r="6" fill="#0b0b0b"/><rect x="33" y="126" width="20" height="3" rx="1" fill="#0b0b0b"/><rect x="37" y="118" width="12" height="9" rx="1" fill="#0b0b0b"/><circle cx="40.5" cy="134" r="1.6" fill="#ff5a4d"/><circle cx="45.5" cy="134" r="1.6" fill="#ff5a4d"/></g>
+<g class="t-ping"><circle cx="43" cy="128" r="4" fill="#ff5a4d"/><circle cx="143" cy="128" r="4" fill="#ff5a4d"/><circle cx="243" cy="128" r="4" fill="#ff5a4d"/></g>
+<rect x="0" y="170" width="320" height="30" fill="#101010"/><path d="M0 170h320" stroke="#2a2a2a"/><path d="M10 186h30M70 186h30M130 186h30M190 186h30M250 186h30" stroke="#2a2a2a" stroke-width="2"/>
+<g class="t-walker"><circle cx="0" cy="146" r="5" fill="#9db6ff"/><path d="M-5 168v-12a5 5 0 0 1 10 0v12z" fill="#4d7cff"/></g>
+</svg><span class="fw">Tracker</span><span class="fl">Like the same stranger standing in every shop you walk into.</span><span class="fhint">Tap to flip ↻</span></span>
+                <span class="face back"><span class="fw-s">Tracker</span><span class="fb">A company whose code loads quietly inside the websites you visit, often through ads, “like” buttons or visitor counters. Because the same company sits on thousands of sites, it can piece together where you go.</span><span class="fhint">Tap to flip back ↺</span></span>
+              </span>
+            </button>
+          <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-in">
+                <span class="face front"><svg class="ill ill-c" viewBox="0 0 320 200" aria-hidden="true">
+<defs><linearGradient id="cBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1830"/><stop offset=".85" stop-color="#0b0b0b"/></linearGradient>
+<radialGradient id="cDough" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f0c27e"/><stop offset=".7" stop-color="#c98d48"/><stop offset="1" stop-color="#9a6127"/></radialGradient>
+<mask id="cBite"><rect width="320" height="200" fill="#fff"/><circle cx="150" cy="62" r="20" fill="#000"/><circle cx="160" cy="88" r="15" fill="#000"/></mask></defs>
+<rect width="320" height="200" rx="14" fill="url(#cBg)"/>
+<g opacity=".95"><rect x="176" y="18" width="130" height="100" rx="8" fill="#141414" stroke="#2e2e2e"/><circle cx="188" cy="30" r="3" fill="#3a3a3a"/><circle cx="198" cy="30" r="3" fill="#3a3a3a"/><circle cx="208" cy="30" r="3" fill="#3a3a3a"/>
+<rect x="218" y="22" width="82" height="16" rx="8" fill="#0b0b0b"/><rect x="228" y="28" width="46" height="4" rx="2" fill="#3a3a3a"/>
+<rect x="188" y="50" width="56" height="40" rx="4" fill="#232323"/><rect x="252" y="50" width="44" height="8" rx="3" fill="#2a2a2a"/><rect x="252" y="64" width="38" height="8" rx="3" fill="#2a2a2a"/><rect x="252" y="78" width="30" height="12" rx="4" fill="#4d7cff"/></g>
+<ellipse cx="100" cy="182" rx="54" ry="8" fill="#000" opacity=".55"/>
+<g mask="url(#cBite)"><circle cx="100" cy="104" r="64" fill="url(#cDough)"/><circle cx="70" cy="80" r="6" fill="#4a2a12"/><circle cx="69" cy="79" r="2.1" fill="#7a4a24"/><circle cx="104" cy="70" r="5" fill="#4a2a12"/><circle cx="103" cy="69" r="1.8" fill="#7a4a24"/><circle cx="82" cy="120" r="7" fill="#4a2a12"/><circle cx="81" cy="119" r="2.4" fill="#7a4a24"/><circle cx="118" cy="132" r="5" fill="#4a2a12"/><circle cx="117" cy="131" r="1.8" fill="#7a4a24"/><circle cx="58" cy="108" r="4.5" fill="#4a2a12"/><circle cx="57" cy="107" r="1.6" fill="#7a4a24"/><circle cx="96" cy="100" r="4" fill="#4a2a12"/><circle cx="95" cy="99" r="1.4" fill="#7a4a24"/><circle cx="124" cy="104" r="5.5" fill="#4a2a12"/><circle cx="123" cy="103" r="1.9" fill="#7a4a24"/></g>
+<g fill="#c98d48"><circle cx="172" cy="124" r="2.5"/><circle cx="180" cy="140" r="1.8"/><circle cx="166" cy="150" r="2.2"/></g>
+<g class="c-tag"><path d="M78 40v24" stroke="#9b978f" stroke-width="2"/><g transform="rotate(-8 78 64)"><rect x="30" y="64" width="100" height="66" rx="9" fill="#ff5a4d"/><text x="80" y="82" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Inter Variable, sans-serif">HELLO, I'M</text><rect x="37" y="88" width="86" height="34" rx="5" fill="#fff"/><text x="80" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#000" font-family="JetBrains Mono Variable, monospace">#A7F3</text></g></g>
+<g class="c-readers"><path d="M150 120 L193 156"/><path d="M150 124 L236 168"/><path d="M152 116 L278 154"/></g>
+<g font-family="Inter Variable, sans-serif" font-weight="800" font-size="15" text-anchor="middle"><circle cx="206" cy="160" r="13" fill="#4d7cff"/><text x="206" y="165" fill="#fff">N</text><circle cx="248" cy="172" r="13" fill="#c8f169"/><text x="248" y="177" fill="#000">V</text><circle cx="290" cy="160" r="13" fill="#f2b544"/><text x="290" y="165" fill="#000">S</text></g>
+</svg><span class="fw">Cookie</span><span class="fl">Like a name tag you didn't know you were wearing.</span><span class="fhint">Tap to flip ↻</span></span>
+                <span class="face back"><span class="fw-s">Cookie</span><span class="fb">A small note a website saves in your browser. Good ones keep you signed in or remember your basket. Tracking cookies are name tags a company reads back on every site where it's present.</span><span class="fhint">Tap to flip back ↺</span></span>
+              </span>
+            </button>
+          <button class="flip" type="button" aria-pressed="false">
+              <span class="flip-in">
+                <span class="face front"><svg class="ill ill-f" viewBox="0 0 320 200" aria-hidden="true">
+<defs><linearGradient id="fBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1d48"/><stop offset=".85" stop-color="#070707"/></linearGradient>
+<pattern id="fDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#ffffff22"/></pattern>
+<filter id="fGlow" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<rect width="320" height="200" rx="14" fill="url(#fBg)"/><rect width="320" height="200" rx="14" fill="url(#fDots)"/>
+<g class="fp-mini" transform="translate(92 100) scale(.7)"></g>
+<g fill="none" stroke="#c8f169" stroke-width="3" stroke-linecap="round"><path d="M22 30V14h16M146 14h16v16M22 170v16h16M146 186h16v-16"/></g>
+<g class="f-scan"><rect x="22" y="0" width="140" height="6" fill="#c8f169" filter="url(#fGlow)" opacity=".8"/><rect x="22" y="2" width="140" height="2.5" rx="1" fill="#c8f169"/></g>
+<g class="f-chip" style="--i:0"><rect x="186" y="22" width="122" height="28" rx="8" fill="#141414" stroke="#2e2e2e"/><circle cx="200" cy="36" r="4.5" class="f-dot"/><text x="212" y="41" font-size="15" fill="#f5f3ee" font-family="Inter Variable, sans-serif">Screen</text></g><g class="f-chip" style="--i:1"><rect x="186" y="56" width="122" height="28" rx="8" fill="#141414" stroke="#2e2e2e"/><circle cx="200" cy="70" r="4.5" class="f-dot"/><text x="212" y="75" font-size="15" fill="#f5f3ee" font-family="Inter Variable, sans-serif">Fonts</text></g><g class="f-chip" style="--i:2"><rect x="186" y="90" width="122" height="28" rx="8" fill="#141414" stroke="#2e2e2e"/><circle cx="200" cy="104" r="4.5" class="f-dot"/><text x="212" y="109" font-size="15" fill="#f5f3ee" font-family="Inter Variable, sans-serif">Graphics</text></g><g class="f-chip" style="--i:3"><rect x="186" y="124" width="122" height="28" rx="8" fill="#141414" stroke="#2e2e2e"/><circle cx="200" cy="138" r="4.5" class="f-dot"/><text x="212" y="143" font-size="15" fill="#f5f3ee" font-family="Inter Variable, sans-serif">Time zone</text></g>
+<g class="f-result"><rect x="186" y="160" width="122" height="28" rx="8" fill="#c8f169"/><text x="247" y="179" text-anchor="middle" font-size="16" font-weight="800" fill="#000" font-family="Inter Variable, sans-serif">1 in 286,000</text></g>
+</svg><span class="fw">Fingerprint</span><span class="fl">Like being recognised by your walk, even in a new coat.</span><span class="fhint">Tap to flip ↻</span></span>
+                <span class="face back"><span class="fw-s">Fingerprint</span><span class="fb">Even without cookies, your browser gives away small details: screen size, fonts, graphics card, time zone. Together they're often unique enough to recognise you, and you can't delete them.</span><span class="fhint">Tap to flip back ↺</span></span>
+              </span>
+            </button>
         </div>
       </section>
 
@@ -98,116 +161,151 @@
         <header class="sec-head">
           <span class="sec-no">02</span>
           <h2>What one ordinary page <em>really</em> loads.</h2>
-          <p>This is a pretend news article. Point at any part of it (or tap it on a phone) to see which outside companies that part brings in, and why it matters.</p>
+          <p>A pretend news article. Point at any part of it (or tap it on a phone) to see the wires it runs to outside companies. Or switch on X-ray to see them all at once.</p>
         </header>
-        <div class="anat-grid">
-          <article class="mock" aria-label="Example article">
-            <div class="mock-top" data-part="page"><span>news.localhost</span><span>Tuesday</span></div>
-            <h3 class="mock-h" data-part="page">Lab mice discover privacy</h3>
-            <div class="mock-img" data-part="cdn"><span>Photo</span></div>
-            <div class="mock-txt" data-part="page"><i></i><i></i><i></i><i style="width:62%"></i></div>
-            <div class="mock-ad" data-part="ads"><span>Advertisement</span></div>
-            <div class="mock-txt" data-part="page"><i></i><i style="width:80%"></i></div>
-            <div class="mock-row">
-              <div class="mock-like" data-part="social">♥ Like · Share</div>
-              <div class="mock-pay" data-part="pay">Subscribe for $2</div>
-            </div>
-            <div class="mock-widget" data-part="widget"><span>Live weather</span><b>21°</b></div>
-          </article>
-          <div class="explain" id="explain" aria-live="polite">
-            <span class="ex-tag" id="ex-tag">Start here</span>
-            <h3 id="ex-title">Point at any part of the article</h3>
-            <p id="ex-body">Opening this one page contacted 9 different addresses. 5 of them belong to trackers.</p>
+        <div class="xr-bar">
+          <button id="xray" class="switch" role="switch" aria-checked="false" type="button"><span class="switch-track"><span class="switch-knob"></span></span><span class="switch-label">X-ray view <b id="xray-state">off</b></span></button>
+          <p class="xr-count"><b id="wire-count">9</b> <span id="wire-title">addresses contacted by this one page</span></p>
+        </div>
+        <div class="xr-grid" id="xr-grid">
+          <div class="xr-win">
+            <div class="xr-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="xr-url">news.localhost/lab-mice</span></div>
+            <article class="mock" aria-label="Example article">
+              <div class="mock-top" data-part="page"><span>THE DAILY LAB</span><span>Tuesday</span></div>
+              <h3 class="mock-h" data-part="page">Lab mice discover privacy</h3>
+              <div class="mock-img" data-part="cdn"><span>Photo</span></div>
+              <div class="mock-txt" data-part="page"><i></i><i></i><i></i><i style="width:62%"></i></div>
+              <div class="mock-ad" data-part="ads"><span>Advertisement</span></div>
+              <div class="mock-row">
+                <div class="mock-like" data-part="social">♥ Like · Share</div>
+                <div class="mock-pay" data-part="pay">Subscribe for $2</div>
+              </div>
+              <div class="mock-widget" data-part="widget"><span>Live weather</span><b>21°</b></div>
+            </article>
           </div>
-          <div class="wire">
-            <div class="wire-head"><span id="wire-title">Everything this page contacted</span><span id="wire-count">0</span></div>
-            <ol class="wire-list" id="wire-list"></ol>
+          <svg class="xr-wires" id="xr-wires" aria-hidden="true"></svg>
+          <div class="xr-side">
+            <div class="explain" id="explain" aria-live="polite">
+              <span class="ex-tag" id="ex-tag">Start here</span>
+              <h3 id="ex-title">Point at any part of the article</h3>
+              <p id="ex-body">Opening this one page contacted 9 different addresses. 5 of them belong to trackers.</p>
+            </div>
+            <ol class="nodes" id="wire-list"></ol>
             <p class="wire-legend"><span class="t">tracker</span><span class="e">needed</span><span class="u">unknown</span><span class="f">the site itself</span></p>
-            <p class="wire-note">All addresses here are pretend ones from QuietWeb's built-in test lab.</p>
           </div>
         </div>
+        <p class="footnote">All addresses here are pretend ones from QuietWeb's built-in test lab.</p>
       </section>
 
-      <!-- ================= RECEIPT ================= -->
-      <section class="sec receipt-sec" id="receipt">
+      <!-- ================= FINGERPRINT SCAN ================= -->
+      <section class="sec scan-sec" id="receipt">
         <header class="sec-head">
           <span class="sec-no">03</span>
-          <h2>What your browser tells <em>every site.</em></h2>
-          <p>Any website can read details like these without asking. One on its own means little. Together they act like a fingerprint that can recognise you even after you clear your cookies. This receipt was made on your device just now, and nothing was sent anywhere.</p>
+          <h2>This is <em>your</em> browser's fingerprint.</h2>
+          <p>Any website can read details like these without asking. One on its own means little. Together they draw a pattern that can recognise you even after you clear your cookies. This one was drawn on your device just now from your real details, and nothing was sent anywhere.</p>
         </header>
-        <div class="receipt-stage">
-          <div class="receipt" id="receipt-paper">
-            <div class="r-head">
-              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="15" /><rect x="36" y="45" width="22" height="9" rx="2" /></svg>
-              <b>QUIETWEB EXPOSURE CO.</b>
-              <span>Receipt for one (1) browser</span>
-              <span id="r-date"></span>
-            </div>
-            <ul class="r-items" id="r-items"></ul>
-            <div class="r-total"><span>DETAILS GIVEN AWAY</span><b id="r-bits">—</b></div>
-            <div class="r-total sub"><span>YOUR FINGERPRINT ID</span><b id="r-hash">————————</b></div>
-            <div class="r-bar" id="r-bar" aria-hidden="true"></div>
-            <p class="r-thanks">Thank you for being unique.<br />Unfortunately, that is the problem.</p>
+        <div class="scan">
+          <div class="scan-print">
+            <svg id="fp" viewBox="-110 -130 220 260" aria-hidden="true"></svg>
+            <div class="scan-line" aria-hidden="true"></div>
+            <div class="scan-id"><span>Your fingerprint ID</span><b id="r-hash">————————</b></div>
           </div>
-          <button class="pill ghost" id="reprint" type="button">Print again</button>
+          <div class="scan-data">
+            <div class="scan-top"><span>Details any site can read</span><b id="r-bits">—</b></div>
+            <ul class="scan-items" id="r-items"></ul>
+            <div class="scan-foot"><span id="r-date"></span><button class="pill ghost" id="reprint" type="button">Scan again</button></div>
+          </div>
         </div>
       </section>
 
-      <!-- ================= INDEX ================= -->
-      <section class="sec index-sec" id="index">
+      <!-- ================= FEATURES ================= -->
+      <section class="sec feat-sec" id="index">
         <header class="sec-head">
           <span class="sec-no">04</span>
           <h2>What QuietWeb <em>does.</em></h2>
+          <p>Seven things, each shown working. Pick one, or let it play.</p>
         </header>
-        <ol class="index">
-          <li><span class="ix-n">i.</span><h3>Shows who's watching</h3><p>Lists every outside company a page talks to, and sorts them: the site itself, things it needs (like images or payments), trackers, and unknowns.</p><span class="ix-t">Live, on every page</span></li>
-          <li><span class="ix-n">ii.</span><h3>Names the companies</h3><p>Thousands of tracking addresses are matched to the real companies behind them, so you see a company's name instead of a list of strange web addresses.</p><span class="ix-t">Open tracker list</span></li>
-          <li><span class="ix-n">iii.</span><h3>Spots fingerprinting</h3><p>Notices when a page quietly measures your browser to recognise you. It only raises the alarm on real evidence, never on a single harmless check.</p><span class="ix-t">Evidence first</span></li>
-          <li><span class="ix-n">iv.</span><h3>Explains cookies</h3><p>Tells you, in plain words, which cookies keep you signed in and which ones follow you around. It never reads what's inside them.</p><span class="ix-t">Never reads contents</span></li>
-          <li><span class="ix-n">v.</span><h3>Blocks the trackers</h3><p>Turn trackers off with one switch, for everything or just one site. If a site stops working, pause protection for it in one click.</p><span class="ix-t">One-click pause</span></li>
-          <li><span class="ix-n">vi.</span><h3>Scores each page</h3><p>Gives every page a privacy score from 0 to 100 and shows exactly where each point was lost.</p><span class="ix-t">Shows its working</span></li>
-          <li><span class="ix-n">vii.</span><h3>Keeps a record</h3><p>Save a snapshot of a page, compare it with protection on and off, and export a report.</p><span class="ix-t">Stays on your device</span></li>
-        </ol>
+        <div class="feat" id="feat">
+          <div class="feat-tabs" role="tablist" aria-label="Features">
+            <button role="tab" type="button" aria-selected="true"><span class="fn">01</span><span class="ft">Shows who's watching</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">02</span><span class="ft">Names the companies</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">03</span><span class="ft">Spots fingerprinting</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">04</span><span class="ft">Explains cookies</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">05</span><span class="ft">Blocks the trackers</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">06</span><span class="ft">Scores each page</span><i></i></button>
+            <button role="tab" type="button" aria-selected="false"><span class="fn">07</span><span class="ft">Keeps a record</span><i></i></button>
+          </div>
+          <div class="feat-panels">
+            <article class="fp on" role="tabpanel">
+              <div class="fp-demo d-list"><p class="d-h">news.localhost · 9 contacted</p>
+                <ul><li><i class="f"></i>news.localhost<span>the site itself</span></li><li><i class="e"></i>cdn-sim.localhost<span>needed</span></li><li><i class="t"></i>adnet-sim.localhost<span>tracker</span></li><li><i class="t"></i>metrics-sim.localhost<span>tracker</span></li><li><i class="u"></i>widgets-sim.localhost<span>unknown</span></li></ul></div>
+              <div class="fp-txt"><span class="fp-tag">Live, on every page</span><h3>Shows who's watching</h3><p>Lists every outside company a page talks to, and sorts them: the site itself, things it needs (like images or payments), trackers, and unknowns.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-names"><div class="nm"><code>s1.adnet-sim.localhost</code><span class="arr">→</span><b>AdNet Inc.</b></div><div class="nm"><code>pixel.social-sim.localhost</code><span class="arr">→</span><b>Social Co.</b></div><div class="nm"><code>m.metrics-sim.localhost</code><span class="arr">→</span><b>Metrics Ltd.</b></div></div>
+              <div class="fp-txt"><span class="fp-tag">Open tracker list</span><h3>Names the companies</h3><p>Thousands of tracking addresses are matched to the real companies behind them, so you see a company's name instead of a list of strange web addresses.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-alert"><p class="al-h">⚠ Fingerprinting spotted</p><ul><li>Drew a hidden image and read it back</li><li>Measured 40+ installed fonts</li><li>Asked for your graphics card</li></ul><div class="al-meter"><i></i></div><p class="al-f">3 strong signs · not a single harmless check</p></div>
+              <div class="fp-txt"><span class="fp-tag">Evidence first</span><h3>Spots fingerprinting</h3><p>Notices when a page quietly measures your browser to recognise you. It only raises the alarm on real evidence, never on a single harmless check.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-cookies"><div class="ck ok"><b>session</b><span>Keeps you signed in</span><em>helpful</em></div><div class="ck ok"><b>basket</b><span>Remembers your basket</span><em>helpful</em></div><div class="ck bad"><b>_ad_id</b><span>Follows you to other sites</span><em>tracking</em></div><p class="ck-lock">🔒 What's inside is never read</p></div>
+              <div class="fp-txt"><span class="fp-tag">Never reads contents</span><h3>Explains cookies</h3><p>Tells you, in plain words, which cookies keep you signed in and which ones follow you around. It never reads what's inside them.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-block"><div class="bk-row"><span>Block trackers</span><span class="tg"><i></i></span></div><div class="bk-count"><b class="bk-n">0</b><span>trackers stopped on this page</span></div><div class="bk-row sub"><span>Site acting up?</span><span class="bk-pause">Pause on this site</span></div></div>
+              <div class="fp-txt"><span class="fp-tag">One-click pause</span><h3>Blocks the trackers</h3><p>Turn trackers off with one switch, for everything or just one site. If a site stops working, pause protection for it in one click.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-score"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="sc-bg"/><circle cx="60" cy="60" r="50" class="sc-fg" pathLength="100"/></svg><b>46</b><ul><li>Trackers <span>−22</span></li><li>Fingerprinting <span>−14</span></li><li>Cookies <span>−9</span></li><li>Other <span>−9</span></li></ul></div>
+              <div class="fp-txt"><span class="fp-tag">Shows its working</span><h3>Scores each page</h3><p>Gives every page a privacy score from 0 to 100 and shows exactly where each point was lost.</p></div>
+            </article>
+            <article class="fp" role="tabpanel">
+              <div class="fp-demo d-record"><div class="snap off"><span>Protection off</span><b>9</b><em>addresses contacted</em></div><div class="snap on"><span>Protection on</span><b>4</b><em>addresses contacted</em></div><span class="exp">⤓ Export report</span></div>
+              <div class="fp-txt"><span class="fp-tag">Stays on your device</span><h3>Keeps a record</h3><p>Save a snapshot of a page, compare it with protection on and off, and export a report.</p></div>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <!-- ================= REPORT CARD ================= -->
+      <!-- ================= REPORT ================= -->
       <section class="sec report-sec" id="report">
         <header class="sec-head">
           <span class="sec-no">05</span>
           <h2>A score that shows <em>its work.</em></h2>
-          <p>Here's how QuietWeb grades the pretend news page from above. Keep scrolling to watch it mark the page.</p>
+          <p>Here's how QuietWeb grades the pretend news page from above. Watch it count each problem as it finds it.</p>
         </header>
         <div class="card">
-          <div class="card-left">
-            <span class="card-label">Privacy score</span>
-            <b class="card-score" id="card-score">100</b>
-            <span class="card-of">out of 100</span>
+          <div class="gauge">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="g-bg" cx="100" cy="100" r="86" pathLength="100"/><circle class="g-fg" id="g-fg" cx="100" cy="100" r="86" pathLength="100"/></svg>
+            <div class="g-mid"><span class="card-label">Privacy score</span><b class="card-score" id="card-score">100</b><span class="card-of">out of 100</span></div>
             <div class="stamp" id="stamp">Heavily<br />tracked</div>
           </div>
           <ul class="card-lines" id="card-lines">
-            <li data-v="22" data-max="40"><span>Tracking companies</span><em>4 reached this page</em><b>−0</b></li>
-            <li data-v="14" data-max="25"><span>Fingerprinting</span><em>your browser was measured</em><b>−0</b></li>
-            <li data-v="6" data-max="10"><span>Unknown services</span><em>1 couldn't be identified</em><b>−0</b></li>
-            <li data-v="7" data-max="10"><span>Tracking cookies</span><em>name tags were set</em><b>−0</b></li>
-            <li data-v="2" data-max="5"><span>Careless cookies</span><em>sent without protection</em><b>−0</b></li>
-            <li data-v="3" data-max="9"><span>Sensitive requests</span><em>asked for your location</em><b>−0</b></li>
-            <li data-v="0" data-max="15"><span>Unencrypted connections</span><em>none</em><b>−0</b></li>
+            <li data-v="22" data-max="40"><span class="cl-n">Tracking companies</span><b>−0</b><em>4 reached this page · limit 40</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="14" data-max="25"><span class="cl-n">Fingerprinting</span><b>−0</b><em>your browser was measured · limit 25</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="6" data-max="10"><span class="cl-n">Unknown services</span><b>−0</b><em>1 couldn't be identified · limit 10</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="7" data-max="10"><span class="cl-n">Tracking cookies</span><b>−0</b><em>name tags were set · limit 10</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="2" data-max="5"><span class="cl-n">Careless cookies</span><b>−0</b><em>sent without protection · limit 5</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="3" data-max="9"><span class="cl-n">Sensitive requests</span><b>−0</b><em>asked for your location · limit 9</em><span class="cl-bar"><i></i></span></li>
+            <li data-v="0" data-max="15"><span class="cl-n">Unencrypted connections</span><b>−0</b><em>none · limit 15</em><span class="cl-bar"><i></i></span></li>
           </ul>
         </div>
         <p class="footnote">No single problem can sink the whole score, because each line has a limit. Trackers you've blocked cost nothing: they never reached the company.</p>
       </section>
 
       <!-- ================= PROMISE ================= -->
-      <section class="sec promise">
-        <p class="promise-line"><span>No tracking.</span> <span>No ads.</span> <span>No account.</span> <span class="accent">Nothing leaves your computer.</span></p>
-        <dl class="promise-notes">
-          <div><dt>What's inside your cookies</dt><dd>never read</dd></div>
-          <div><dt>Your browsing</dt><dd>never sent anywhere</dd></div>
-          <div><dt>Access to websites</dt><dd>only if you allow it</dd></div>
-          <div><dt>Private windows</dt><dd>off unless you turn it on</dd></div>
-          <div><dt>History it keeps</dt><dd>30 days, you choose</dd></div>
-          <div><dt>This website</dt><dd>no cookies, no trackers</dd></div>
-        </dl>
+      <section class="promise" aria-label="Our promise">
+        <p class="pm-statement">Private by design. <em>Nothing leaves your computer.</em></p>
+        <ul class="pm-grid">
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">What's inside your cookies</span><b>Never read</b></li>
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">Your browsing</span><b>Never sent anywhere</b></li>
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">Access to websites</span><b>Only if you allow it</b></li>
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">Private windows</span><b>Off unless you turn it on</b></li>
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">History it keeps</span><b>30 days, you choose</b></li>
+          <li><span class="pm-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="pm-k">This website</span><b>No cookies, no trackers</b></li>
+        </ul>
       </section>
 
       <!-- ================= INSTALL ================= -->
@@ -283,22 +381,33 @@
       <section class="sec faq" id="faq">
         <header class="sec-head">
           <span class="sec-no">07</span>
-          <h2>Fair questions.</h2>
+          <h2>Fair <em>questions.</em></h2>
+          <p>Ask QuietWeb directly. Tap a question.</p>
         </header>
-        <div class="faq-cols">
-          <details><summary>Does QuietWeb send my browsing anywhere?</summary><p>No. Everything stays on your computer. The only time it goes online is when you choose to update the tracker list, and that download is checked before it's used.</p></details>
-          <details><summary>Why does it ask to access all websites?</summary><p>To spot fingerprinting and explain cookies, it has to look inside the pages you open. That's optional: listing and blocking trackers works without it, and QuietWeb tells you what you'd be missing.</p></details>
-          <details><summary>When it says “blocked”, is it really blocked?</summary><p>Yes. It only says blocked when Chrome confirms the request was stopped by one of QuietWeb's own rules. Anything else is labelled honestly.</p></details>
-          <details><summary>Can it catch every trick?</summary><p>No tool can. Some tracking happens on the companies' own servers, where no browser extension can see. QuietWeb catches the common tricks and tells you what it can't see.</p></details>
-          <details><summary>Will it break websites?</summary><p>Rarely. Things sites need to work, like images, payments and sign-in, are never blocked. If a site misbehaves, one click turns protection off for that site.</p></details>
-          <details><summary>What about private (incognito) windows?</summary><p>QuietWeb stays off there unless you turn it on. If you do, anything it records disappears when you close the window.</p></details>
+        <div class="chat">
+          <div class="chat-win">
+            <div class="chat-top"><span class="chat-av"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" stroke-width="8"/><rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff"/></svg></span><span><b>QuietWeb</b><small>Answers stay on this page</small></span></div>
+            <div class="chat-log" id="chat-log" aria-live="polite" data-lenis-prevent>
+              <div class="msg bot">Hi! I'm QuietWeb. Ask me anything about how I work.</div>
+            </div>
+          </div>
+          <div class="chat-qs" id="chat-qs">
+            <button type="button" data-a="No. Everything stays on your computer. The only time I go online is when you choose to update the tracker list, and that download is checked before it's used.">Does QuietWeb send my browsing anywhere?</button>
+            <button type="button" data-a="To spot fingerprinting and explain cookies, I have to look inside the pages you open. That's optional: listing and blocking trackers works without it, and I tell you what you'd be missing.">Why does it ask to access all websites?</button>
+            <button type="button" data-a="Yes. I only say blocked when Chrome confirms the request was stopped by one of my own rules. Anything else is labelled honestly.">When it says “blocked”, is it really blocked?</button>
+            <button type="button" data-a="No tool can. Some tracking happens on the companies' own servers, where no browser extension can see. I catch the common tricks and tell you what I can't see.">Can it catch every trick?</button>
+            <button type="button" data-a="Rarely. Things sites need to work, like images, payments and sign-in, are never blocked. If a site misbehaves, one click turns protection off for that site.">Will it break websites?</button>
+            <button type="button" data-a="I stay off there unless you turn me on. If you do, anything I record disappears when you close the window.">What about private (incognito) windows?</button>
+          </div>
         </div>
       </section>
 
       <section class="outro">
+        <div class="outro-dome" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="outro-small">Close this tab and the noise starts again.</p>
         <h2 class="outro-big">Make it <em>quiet.</em></h2>
-        <a class="pill big" href="#install">Get QuietWeb</a>
+        <a class="pill big outro-btn" href="#install">Get QuietWeb <span aria-hidden="true">→</span></a>
+        <p class="outro-meta">Free · about 1 MB · Chrome, Edge, Brave</p>
       </section>
     </main>
 
