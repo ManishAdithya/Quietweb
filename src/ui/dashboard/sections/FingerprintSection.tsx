@@ -78,7 +78,7 @@ export default function FingerprintSection() {
               <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: l.color }}>
                 {l.icon} {l.title}
               </div>
-              <div className="mt-2 font-display text-3xl">{n}</div>
+              <div className="mt-2 text-3xl font-semibold tracking-[-.03em] tabular-nums">{n}</div>
               <p className="mt-1 text-xs leading-relaxed text-mist-400">{l.text}</p>
             </div>
           );

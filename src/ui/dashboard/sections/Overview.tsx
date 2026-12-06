@@ -80,7 +80,7 @@ export default function Overview() {
                 <Globe2 className="size-4" /> <span className="truncate">{session.host}</span>
                 {session.scheme === 'http' && <Pill tone="warn">HTTP</Pill>}
               </div>
-              <div className="mt-1 font-display text-3xl" style={{ color: scoreColor(score.score) }}>
+              <div className="mt-1 text-2xl font-semibold tracking-[-.02em]" style={{ color: scoreColor(score.score) }}>
                 {score.exposure ? EXPOSURE_LABEL[score.exposure] : 'Insufficient data'}
               </div>
               <p className="mt-2 max-w-md text-sm text-mist-300">

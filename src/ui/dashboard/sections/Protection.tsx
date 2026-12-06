@@ -42,7 +42,7 @@ export default function Protection() {
               {settings.protection.enabled && !paused ? <ShieldCheck className="size-8" /> : <ShieldOff className="size-8" />}
             </div>
             <div className="flex-1">
-              <div className="font-display text-xl">{!settings.protection.enabled ? 'Protection is off' : paused ? 'Protection paused' : 'Protection is on'}</div>
+              <div className="text-lg font-semibold tracking-[-.01em]">{!settings.protection.enabled ? 'Protection is off' : paused ? 'Protection paused' : 'Protection is on'}</div>
               <p className="text-sm text-mist-400">
                 {paused && settings.pause.globalUntil ? `Resumes automatically at ${new Date(settings.pause.globalUntil).toLocaleTimeString()}.` : 'Blocks requests to known trackers in the categories below, using Chrome’s built-in rule engine.'}
               </p>

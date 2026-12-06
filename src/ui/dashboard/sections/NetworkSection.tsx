@@ -28,13 +28,13 @@ export default function NetworkSection() {
           <p className="text-sm text-mist-400">Click a node to inspect it. Double-click a site to expand its individual hosts.</p>
         ) : sel.node.kind === 'page' ? (
           <div className="space-y-2 text-sm">
-            <div className="font-display text-lg">{session.host}</div>
+            <div className="text-base font-semibold">{session.host}</div>
             <p className="text-mist-400">The page you are visiting. {session.counters.firstParty.toLocaleString()} first-party / same-organisation requests.</p>
           </div>
         ) : (
           <div className="space-y-3">
             <div>
-              <div className="font-display text-lg break-all">{sel.node.label}</div>
+              <div className="text-base font-semibold break-all">{sel.node.label}</div>
               {sel.node.entity && <div className="text-sm text-mist-300">{sel.node.entity}</div>}
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <CategoryBadge category={sel.node.category} />

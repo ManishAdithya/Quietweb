@@ -3,6 +3,7 @@ import { AlertTriangle, Ban, BarChart3, CheckCircle2, ChevronDown, ChevronUp, Co
 import { PLAIN_PURPOSE, companyStatus, plainVerdict, type CompanyStat, type CompanyStatus, type Verdict } from '../../core/plain';
 import { CATEGORY_INFO } from '../../core/categories';
 import { EXPOSURE_LABEL } from '../../core/score';
+import type { SessionSummary } from '../../core/session';
 import { isGloballyPaused } from '../../core/rules';
 import { activeTabId, openDashboard, send, useAppState, useLiveTab } from '../lib/api';
 import { Banner, Button, CategoryBadge, LiveDot, Logo, Pill, ScoreRing, Spinner, Toggle, cx, scoreColor } from '../components/ui';
@@ -105,6 +106,7 @@ export function Popup() {
           globalOn={globalOn}
           busy={busy}
           synthetic={!!summary.synthetic}
+          score={score}
           onProtect={(v) => void toggleSite(v)}
           onGlobal={() => void send({ t: 'updateSettings', patch: { protection: { ...settings.protection, enabled: true } } })}
           onBlock={async (hosts) => {
@@ -149,7 +151,7 @@ export function Popup() {
             <div className="min-w-0 flex-1">
               {score?.status === 'ok' && score.exposure ? (
                 <>
-                  <div className="font-display text-lg" style={{ color: scoreColor(score.score) }}>
+                  <div className="text-base font-semibold" style={{ color: scoreColor(score.score) }}>
                     {EXPOSURE_LABEL[score.exposure]}
                   </div>
                   <ul className="mt-1.5 space-y-1">
@@ -226,7 +228,7 @@ function MiniStat({ icon, label, value, tone }: { icon: React.ReactNode; label: 
         {icon}
         {label}
       </div>
-      <div className="mt-0.5 font-display text-lg tabular-nums" style={tone ? { color: tone } : undefined}>
+      <div className="mt-0.5 text-lg font-semibold tracking-[-.02em] tabular-nums" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -262,6 +264,28 @@ const GROUPS: { status: CompanyStatus; title: string; icon: React.ReactNode; col
   { status: 'helper', title: 'Allowed: helpers the site needs', icon: <CheckCircle2 className="size-4" />, color: '#94a3b8' },
 ];
 
+/** The page's privacy score as one small ring and a few plain words. */
+function PlainScore({ score }: { score: SessionSummary['score'] | undefined }) {
+  const exposure = score?.status === 'ok' ? score.exposure : undefined;
+  const ok = score && exposure ? score : null;
+  return (
+    <div className="mt-3 flex items-center gap-3 rounded-xl bg-black/25 px-3 py-2.5" data-testid="plain-score">
+      <ScoreRing score={ok ? ok.score : null} size={52} stroke={5} label="" />
+      <div className="min-w-0">
+        <div className="text-sm font-medium">
+          Privacy score
+          {ok && exposure && (
+            <span className="ml-1.5 font-semibold" style={{ color: scoreColor(ok.score) }}>
+              {EXPOSURE_LABEL[exposure]}
+            </span>
+          )}
+        </div>
+        <div className="text-xs text-mist-400">{ok ? 'Out of 100. Higher means this page can learn less about you.' : 'Still measuring this page…'}</div>
+      </div>
+    </div>
+  );
+}
+
 /** The default popup: one sentence, one switch, and who the page talked to in everyday words. */
 function SimpleView(p: {
   host: string;
@@ -270,6 +294,7 @@ function SimpleView(p: {
   globalOn: boolean;
   busy: boolean;
   synthetic: boolean;
+  score: SessionSummary['score'] | undefined;
   onProtect: (on: boolean) => void;
   onGlobal: () => void;
   onBlock: (hosts: string[]) => Promise<void>;
@@ -286,13 +311,14 @@ function SimpleView(p: {
         <div className="flex items-start gap-3">
           <span style={{ color: tone.color }}>{tone.icon}</span>
           <div className="min-w-0">
-            <div className="font-display text-[26px] leading-[1.05] tracking-[-.01em]" style={{ color: tone.color }}>
+            <div className="text-[19px] font-semibold leading-tight tracking-[-.015em]" style={{ color: tone.color }}>
               {v.title}
             </div>
             <p className="mt-1 text-sm leading-snug text-mist-100">{v.body}</p>
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-black/25 px-3 py-2.5">
+        <PlainScore score={p.score} />
+        <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-black/25 px-3 py-2.5">
           <div className="min-w-0">
             <div className="text-sm font-medium">Protect me on this site</div>
             <div className="truncate text-xs text-mist-400" title={p.host}>

@@ -172,10 +172,10 @@ export function ScoreRing({ score, size = 132, stroke = 10, label }: { score: nu
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display tabular-nums leading-none" style={{ fontSize: size * 0.3, color: score === null ? '#9b978f' : undefined }}>
+        <span className="font-semibold tabular-nums leading-none tracking-[-.04em]" style={{ fontSize: size * 0.3, color: score === null ? '#9b978f' : undefined }}>
           {score === null ? '—' : shown}
         </span>
-        <span className="mt-1 text-[10px] uppercase tracking-[0.18em] text-mist-400">{label ?? 'score'}</span>
+        {label !== '' && <span className="mt-1 text-[10px] uppercase tracking-[0.18em] text-mist-400">{label ?? 'score'}</span>}
       </div>
     </div>
   );
@@ -188,7 +188,7 @@ export function Stat({ label, value, hint, tone, icon }: { label: string; value:
         {icon}
         {label}
       </div>
-      <div className="mt-1.5 font-display text-[34px] leading-none tabular-nums" style={tone ? { color: tone } : undefined}>
+      <div className="mt-1.5 text-[30px] font-semibold leading-none tracking-[-.03em] tabular-nums" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -236,7 +236,7 @@ export function EmptyState({ icon, title, children, action }: { icon?: ReactNode
   return (
     <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
       {icon && <div className="mb-3 rounded-2xl bg-white/5 p-3 text-cyan-300">{icon}</div>}
-      <h4 className="font-display text-base">{title}</h4>
+      <h4 className="text-sm font-semibold">{title}</h4>
       {children && <div className="mt-1.5 max-w-md text-sm text-mist-400">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -307,7 +307,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onMouseDown={onClose} role="presentation">
       <div role="dialog" aria-modal aria-label={title} className="glass w-full max-w-lg animate-fade-in rounded-2xl bg-ink-850 p-5" onMouseDown={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-display text-lg">{title}</h3>
+          <h3 className="text-base font-semibold tracking-[-.01em]">{title}</h3>
           <button onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-mist-400 hover:bg-white/5 hover:text-mist-100">
             <X className="size-4" />
           </button>

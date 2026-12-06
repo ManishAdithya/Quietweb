@@ -165,7 +165,7 @@ export default function Compare() {
               {metas.map((m) => (
                 <li key={m.id} className={cx('flex items-center gap-3 rounded-xl px-2.5 py-2 hover:bg-white/[0.03]', picked.includes(m.id) && 'bg-cyan-400/5')}>
                   <input type="checkbox" className="accent-cyan-400" checked={picked.includes(m.id)} onChange={() => toggle(m.id)} aria-label={`Compare ${m.label}`} />
-                  <span className="font-display w-9 text-right text-lg tabular-nums" style={{ color: scoreColor(m.score) }}>
+                  <span className="w-9 text-right text-lg font-semibold tabular-nums" style={{ color: scoreColor(m.score) }}>
                     {m.score ?? '—'}
                   </span>
                   <div className="min-w-0 flex-1">

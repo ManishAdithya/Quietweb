@@ -140,7 +140,9 @@ test('popup simple view explains the page in plain words', async ({ context, ext
   await expect(popup.locator('body')).toContainText('Who this page talked to', { timeout: 10_000 });
   await expect(popup.locator('body')).toContainText('Stopped by QuietWeb');
   await expect(popup.locator('body')).toContainText('Wanted to follow you around the web to show you ads.');
+  await expect(popup.getByTestId('plain-score')).toContainText('Privacy score');
   if (process.env.SHOT) await popup.screenshot({ path: process.env.SHOT, fullPage: true });
   await popup.getByRole('button', { name: 'Show details' }).click();
   await expect(popup.locator('body')).toContainText('Back to simple view');
+  if (process.env.SHOT) await popup.screenshot({ path: process.env.SHOT.replace(/\.png$/, '-details.png'), fullPage: true });
 });
