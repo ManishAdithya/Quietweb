@@ -49,7 +49,7 @@ function trackerSample(): Plugin {
 export default defineConfig({
   root: import.meta.dirname,
   base: './',
-  publicDir: false,
+  publicDir: resolve(import.meta.dirname, 'public'),
   plugins: [trackerSample()],
   build: {
     outDir: resolve(import.meta.dirname, '../dist-site'),
