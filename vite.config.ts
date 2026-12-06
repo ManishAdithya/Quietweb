@@ -17,6 +17,8 @@ export default defineConfig({
     target: 'chrome121',
     modulePreload: { polyfill: false },
     chunkSizeWarningLimit: 1500,
+    // never inline fonts as data: URLs; the extension CSP only allows font-src 'self'
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
     rollupOptions: {
       input: {
         popup: resolve(ui, 'popup.html'),
