@@ -18,9 +18,13 @@ npm run check        # typecheck + lint + unit + build
 | `cookies-report.test.ts` | Tracking cookie names, tracker-domain cookies, values never copied, partitioning, removal warnings, summary, HTML report escaping + CSP, no values/store ids, demo protected vs unprotected |
 | `messages-storage.test.ts` | Content/command/port schema validation, settings recovery, IndexedDB sessions (corrupted record dropped), snapshots, tracker stats merge, retention |
 | `dataset.test.ts` | Compiler output, invalid domains skipped, email lists excluded, DNR rule shape, same-org exclusions, minimum-size safeguard |
-| `e2e/extension.spec.ts` | Real Chromium + extension + lab: synthetic trackers blocked while CDN/payment load, fingerprinting detected, site pause/resume, malformed command rejected, dashboard/popup render without errors |
+| `e2e/extension.spec.ts` | Real Chromium + extension + lab: synthetic trackers blocked while CDN/payment load, fingerprinting detected, site pause/resume, malformed command rejected, dashboard/popup render without errors, popup simple view explains the page in plain words |
 
-**E2E prerequisites:** `npx playwright install chromium`. Branded Google Chrome no longer accepts `--load-extension`, so Playwright's Chromium is required. Set `HEADED=1` to watch.
+**E2E browsers** (`tests/e2e/launch.ts`, always a throwaway profile):
+
+- **Windows with Google Chrome installed (default there):** the tests drive your installed Chrome. Branded Chrome ignores `--load-extension`, so the extension is loaded through the DevTools protocol (`Extensions.loadUnpacked`, enabled by `--enable-unsafe-extension-debugging`). Some Windows builds refuse to start Playwright's unsigned Chromium at all ("side-by-side configuration is incorrect"), which is why Chrome is preferred.
+- **Elsewhere:** Playwright's Chromium (`npx playwright install chromium`) with `--load-extension`.
+- Override with `QW_E2E_BROWSER=chrome|chromium`, or point at a Chrome binary with `QW_CHROME_PATH`. Set `HEADED=1` to watch, and `SHOT=path.png` to save a screenshot of the popup test.
 
 ## Manual verification checklist
 

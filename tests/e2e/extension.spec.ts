@@ -1,29 +1,23 @@
-import { test as base, expect, chromium, type BrowserContext, type Page } from '@playwright/test';
+import { test as base, expect, type BrowserContext, type Page } from '@playwright/test';
 import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
+import { launchWithExtension, type Launched } from './launch';
 
 const EXT = resolve(import.meta.dirname, '../../dist-e2e');
 const LAB = 'http://news.localhost:7300';
 
-type Fixtures = { context: BrowserContext; extensionId: string; ext: Page };
+type Fixtures = { launched: Launched; context: BrowserContext; extensionId: string; ext: Page };
 
 const test = base.extend<Fixtures>({
   // eslint-disable-next-line no-empty-pattern
-  context: async ({}, use) => {
+  launched: async ({}, use) => {
     if (!existsSync(resolve(EXT, 'manifest.json'))) throw new Error('Run `npm run build:e2e` first.');
-    const context = await chromium.launchPersistentContext('', {
-      channel: 'chromium',
-      headless: !process.env.HEADED,
-      args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
-    });
-    await use(context);
-    await context.close();
+    const l = await launchWithExtension(EXT, !process.env.HEADED);
+    await use(l);
+    await l.close();
   },
-  extensionId: async ({ context }, use) => {
-    let [sw] = context.serviceWorkers();
-    if (!sw) sw = await context.waitForEvent('serviceworker');
-    await use(new URL(sw.url()).host);
-  },
+  context: async ({ launched }, use) => use(launched.context),
+  extensionId: async ({ launched }, use) => use(launched.extensionId),
   ext: async ({ context, extensionId }, use) => {
     const page = await context.newPage();
     await page.goto(`chrome-extension://${extensionId}/dashboard.html#/overview`);
