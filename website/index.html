@@ -212,21 +212,71 @@
 
       <!-- ================= INSTALL ================= -->
       <section class="sec install" id="install">
-        <header class="sec-head">
-          <span class="sec-no">06</span>
-          <h2>Install it in <em>a minute.</em></h2>
-          <p>QuietWeb isn't in the Chrome Web Store yet, so you add it to Chrome by hand. Download, unzip, and point Chrome at the folder.</p>
-        </header>
-        <div class="dl">
-          <a class="pill big" id="download" href="/quietweb.zip" download>Download QuietWeb <span class="dl-meta">zip · 1.1 MB</span></a>
-          <span class="dl-note">Works in Chrome, Edge, Brave and other Chromium browsers (Chrome 121 or newer).</span>
+        <div class="inst">
+          <div class="inst-head">
+            <span class="sec-no">06</span>
+            <h2>Install it in <em>a minute.</em></h2>
+            <p>QuietWeb isn't in the Chrome Web Store yet, so you add it to Chrome yourself. Three steps, and the preview window acts each one out.</p>
+          </div>
+
+          <a class="dl-card" id="download" href="/quietweb.zip" download>
+            <span class="dl-ic" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 2v4h4v4h-4v4h4v4h-4v4h4v4h-4" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="14" y="30" width="10" height="9" rx="2" fill="currentColor"/></svg></span>
+            <span class="dl-txt"><b>Download QuietWeb</b><small>quietweb.zip · 1.1 MB · free</small></span>
+            <span class="dl-go" aria-hidden="true">↓</span>
+          </a>
+          <p class="dl-note">Works in Chrome, Edge, Brave and other Chromium browsers (Chrome 121 or newer).</p>
+
+          <ol class="isteps" id="isteps">
+            <li class="istep" data-step="1">
+              <button type="button" class="istep-btn" aria-expanded="true"><span class="n">01</span><span class="t">Unzip it</span><span class="bar"><i></i></span></button>
+              <div class="istep-body"><p>Right-click <b>quietweb.zip</b> and choose <b>Extract All</b>. On a Mac, just double-click it. You get a folder called <b>quietweb</b>. Keep it somewhere safe, because Chrome loads QuietWeb from it.</p></div>
+            </li>
+            <li class="istep" data-step="2">
+              <button type="button" class="istep-btn" aria-expanded="false"><span class="n">02</span><span class="t">Open Chrome's extensions page</span><span class="bar"><i></i></span></button>
+              <div class="istep-body"><p>Paste this into the address bar, then switch on <b>Developer mode</b> in the top-right corner.</p>
+                <button type="button" class="copy" id="copy-url"><code>chrome://extensions</code><span>Copy</span></button></div>
+            </li>
+            <li class="istep" data-step="3">
+              <button type="button" class="istep-btn" aria-expanded="false"><span class="n">03</span><span class="t">Load the folder</span><span class="bar"><i></i></span></button>
+              <div class="istep-body"><p>Click <b>Load unpacked</b> and choose the <b>quietweb</b> folder. Then pin QuietWeb from the puzzle-piece menu so it's always in view.</p></div>
+            </li>
+          </ol>
+
+          <figure class="stage" id="stage" data-step="1" aria-label="Animated preview of the install steps">
+            <div class="win">
+              <div class="win-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <div class="omni"><span id="omni">Downloads</span><span class="caret"></span></div>
+                <div class="tb"><span class="tb-qw"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" stroke-width="8"/><rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff"/></svg></span><span class="tb-puz"><svg viewBox="0 0 24 24"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z" fill="currentColor"/></svg></span></div>
+              </div>
+              <div class="win-body">
+                <!-- scene 1: downloads -->
+                <div class="scene sc-files">
+                  <p class="sc-title">Downloads</p>
+                  <div class="file zip"><span class="f-ic">ZIP</span><span>quietweb.zip</span></div>
+                  <div class="ctx"><span>Open</span><span class="hl">Extract All…</span><span>Delete</span></div>
+                  <div class="file folder"><span class="f-ic"></span><span>quietweb</span></div>
+                  <ul class="fan"><li>manifest.json</li><li>background.js</li><li>popup.html</li><li>icons/</li></ul>
+                </div>
+                <!-- scene 2 + 3: extensions page -->
+                <div class="scene sc-ext">
+                  <div class="ext-head"><span class="ext-title">Extensions</span><span class="dev">Developer mode <span class="tg"><i></i></span></span></div>
+                  <div class="ext-actions"><span class="act load">Load unpacked</span><span class="act">Pack extension</span><span class="act">Update</span></div>
+                  <div class="ext-grid">
+                    <div class="card-x qw"><span class="cx-ic"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" stroke-width="8"/><rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff"/></svg></span><b>QuietWeb</b><span class="cx-d">See and block trackers</span><span class="tg on"><i></i></span></div>
+                    <div class="card-x ghost"></div>
+                    <div class="card-x ghost"></div>
+                  </div>
+                  <div class="picker"><b>Select folder</b><span class="pk-row">📁 quietweb</span><span class="pk-btn">Select</span></div>
+                  <div class="toast">QuietWeb is ready</div>
+                </div>
+                <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <figcaption><span id="stage-cap">Step 1 of 3 · Unzip it</span><button type="button" class="stage-play" id="stage-play">Pause</button></figcaption>
+          </figure>
         </div>
-        <ol class="steps">
-          <li><span class="st-n">1</span><div><h3>Unzip it</h3><p>Right-click <b>quietweb.zip</b> and choose <b>Extract All</b> (on a Mac, just double-click it). You'll get a folder called <b>quietweb</b>. Keep it somewhere it won't be deleted, as Chrome loads QuietWeb from there.</p></div></li>
-          <li><span class="st-n">2</span><div><h3>Open extensions</h3><code>chrome://extensions</code><p>Paste this into the address bar, then switch on <b>Developer mode</b> in the top-right corner.</p></div></li>
-          <li><span class="st-n">3</span><div><h3>Load the folder</h3><p>Click <b>Load unpacked</b> and choose the <b>quietweb</b> folder. Pin QuietWeb from the puzzle-piece menu so it's always in view.</p></div></li>
-        </ol>
-        <p class="footnote">Chrome may remind you that a “developer mode” extension is turned on. That's normal for anything not installed from the Web Store. Prefer to build it yourself? <code class="inline">npm install &amp;&amp; npm run build</code>, then load the <b>dist</b> folder.</p>
+        <p class="footnote">Chrome may remind you that a “developer mode” extension is turned on. That's normal for anything not installed from the Web Store. Prefer to build it yourself? Run <code class="inline">npm install &amp;&amp; npm run build</code>, then load the <b>dist</b> folder.</p>
       </section>
 
       <!-- ================= FAQ ================= -->

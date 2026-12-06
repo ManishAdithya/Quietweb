@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import sample from 'virtual:tracker-sample';
+import { initInstall } from './install';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -107,12 +108,14 @@ $$('[data-count]').forEach((n) => {
 
 // ---------------- section heads: line wipe ----------------
 if (!reduced) {
-  $$('.sec-head h2, .outro-big, .promise-notes, .card, .steps, .faq-cols, .terms').forEach((h) =>
+  $$('.sec-head h2, .inst-head h2, .outro-big, .promise-notes, .card, .faq-cols, .terms').forEach((h) =>
     gsap.from(h, { clipPath: 'inset(0 0 100% 0)', y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }),
   );
   $$('.sec-head p, .footnote').forEach((p) => gsap.from(p, { opacity: 0, y: 14, duration: 0.8, scrollTrigger: { trigger: p, start: 'top 90%', once: true } }));
   gsap.from('.index li', { opacity: 0, x: -30, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'opacity,transform', scrollTrigger: { trigger: '.index', start: 'top 80%', once: true } });
 }
+
+initInstall(reduced);
 
 // ---------------- anatomy ----------------
 type Kind = 't' | 'e' | 'u' | 'f';
