@@ -102,7 +102,7 @@ export default function Trackers() {
                         {blocked && <Pill tone="danger">blocked by you</Pill>}
                         {unblocked && <Pill tone="ok">allowed by you</Pill>}
                         {!blocked && (
-                          <button title="Always block this domain" className="rounded p-1 text-mist-400 hover:bg-danger/15 hover:text-[#ff8da1]" onClick={() => void setMode(d.host, 'block')}>
+                          <button title="Always block this domain" className="rounded p-1 text-mist-400 hover:bg-danger/15 hover:text-[#ff8a80]" onClick={() => void setMode(d.host, 'block')}>
                             <Ban className="size-3.5" />
                           </button>
                         )}
@@ -134,9 +134,9 @@ export default function Trackers() {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={freq} layout="vertical" margin={{ left: 10, right: 16 }}>
-                  <XAxis type="number" tick={{ fill: '#8a9bbd', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} />
-                  <YAxis type="category" dataKey="name" width={140} tick={{ fill: '#cdd6e8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip cursor={{ fill: 'rgba(255,255,255,.04)' }} contentStyle={{ background: '#0e1626', border: '1px solid rgba(148,163,184,.2)', borderRadius: 12, fontSize: 12 }} />
+                  <XAxis type="number" tick={{ fill: '#9b978f', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                  <YAxis type="category" dataKey="name" width={140} tick={{ fill: '#d9d6cf', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <Tooltip cursor={{ fill: 'rgba(255,255,255,.04)' }} contentStyle={{ background: '#111111', border: '1px solid rgba(255,255,255,.2)', borderRadius: 12, fontSize: 12 }} />
                   <Bar dataKey="pages" name="Page loads" radius={[0, 6, 6, 0]}>
                     {freq.map((f) => (
                       <Cell key={f.name} fill={CATEGORY_INFO[f.category].color} />

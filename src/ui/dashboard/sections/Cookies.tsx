@@ -69,11 +69,11 @@ export default function Cookies() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
         <Stat label="Total" value={sum.total} />
         <Stat label="First-party" value={sum.firstParty} />
-        <Stat label="Third-party" value={sum.thirdParty} tone={sum.thirdParty ? '#22d3ee' : undefined} hint={COOKIE_ATTRIBUTE_HELP.thirdParty} />
-        <Stat label="Known tracking" value={sum.tracking} tone={sum.tracking ? '#ff4d6d' : undefined} />
+        <Stat label="Third-party" value={sum.thirdParty} tone={sum.thirdParty ? '#4d7cff' : undefined} hint={COOKIE_ATTRIBUTE_HELP.thirdParty} />
+        <Stat label="Known tracking" value={sum.tracking} tone={sum.tracking ? '#ff5a4d' : undefined} />
         <Stat label="Persistent" value={sum.persistent} hint={COOKIE_ATTRIBUTE_HELP.persistent} />
         <Stat label="Session" value={sum.session} hint={COOKIE_ATTRIBUTE_HELP.session} />
-        <Stat label="Partitioned" value={sum.partitioned} tone={sum.partitioned ? '#34d399' : undefined} hint={COOKIE_ATTRIBUTE_HELP.partitioned} />
+        <Stat label="Partitioned" value={sum.partitioned} tone={sum.partitioned ? '#c8f169' : undefined} hint={COOKIE_ATTRIBUTE_HELP.partitioned} />
         <Stat label="> 13 months" value={sum.longLived} hint={COOKIE_ATTRIBUTE_HELP.longLived} />
       </div>
       {cookieErrors.length > 0 && <Banner>Some cookie stores could not be read: {cookieErrors.slice(0, 3).join('; ')}</Banner>}

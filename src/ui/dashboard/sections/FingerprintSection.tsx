@@ -5,10 +5,10 @@ import { Banner, Card, Pill, cx } from '../../components/ui';
 import { useAnalysis } from '../useAnalysis';
 
 const LEVELS = [
-  { id: 'potential', title: '1 · Potentially accessible', icon: <Eye className="size-4" />, text: 'What any website could read from this browser without asking. Not an observation about this site.', color: '#8a9bbd' },
-  { id: 'observed', title: '2 · Observed API access', icon: <ScanSearch className="size-4" />, text: 'Browser APIs this page actually called, as seen by QuietWeb’s instrumentation.', color: '#22d3ee' },
+  { id: 'potential', title: '1 · Potentially accessible', icon: <Eye className="size-4" />, text: 'What any website could read from this browser without asking. Not an observation about this site.', color: '#9b978f' },
+  { id: 'observed', title: '2 · Observed API access', icon: <ScanSearch className="size-4" />, text: 'Browser APIs this page actually called, as seen by QuietWeb’s instrumentation.', color: '#4d7cff' },
   { id: 'pattern', title: '3 · Fingerprinting pattern', icon: <Fingerprint className="size-4" />, text: 'Combinations of calls consistent with fingerprinting. Explained, with confidence levels — never a single call.', color: '#c45cff' },
-  { id: 'confirmed', title: '4 · Known tracking', icon: <ShieldAlert className="size-4" />, text: 'Activity from organisations the tracker dataset lists as fingerprinting providers.', color: '#ff4d6d' },
+  { id: 'confirmed', title: '4 · Known tracking', icon: <ShieldAlert className="size-4" />, text: 'Activity from organisations the tracker dataset lists as fingerprinting providers.', color: '#ff5a4d' },
 ] as const;
 
 /** Values computed live in this extension page to illustrate what pages can read. Never stored or sent. */
@@ -78,7 +78,7 @@ export default function FingerprintSection() {
               <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: l.color }}>
                 {l.icon} {l.title}
               </div>
-              <div className="mt-2 font-display text-3xl font-semibold">{n}</div>
+              <div className="mt-2 font-display text-3xl">{n}</div>
               <p className="mt-1 text-xs leading-relaxed text-mist-400">{l.text}</p>
             </div>
           );
@@ -99,7 +99,7 @@ export default function FingerprintSection() {
                     <span className="font-medium">{s.title}</span>
                     <Pill tone={s.level === 'confirmed' ? 'danger' : s.level === 'pattern' ? 'violet' : 'cyan'}>{s.level}</Pill>
                     <Pill tone={s.confidence === 'high' ? 'danger' : s.confidence === 'medium' ? 'warn' : 'neutral'}>{s.confidence} confidence</Pill>
-                    {s.weight > 0 && <span className="ml-auto font-mono text-xs text-[#ff8da1]">score −{s.weight}</span>}
+                    {s.weight > 0 && <span className="ml-auto font-mono text-xs text-[#ff8a80]">score −{s.weight}</span>}
                   </div>
                   <ul className="mt-2 space-y-1 text-xs leading-relaxed text-mist-300">
                     {s.reasoning.map((r, i) => (

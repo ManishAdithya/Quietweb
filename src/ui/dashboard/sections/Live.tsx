@@ -16,12 +16,12 @@ export default function Live() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
         <Stat label="Total" value={k.total.toLocaleString()} />
         <Stat label="First-party" value={k.firstParty.toLocaleString()} />
-        <Stat label="Third-party" value={k.thirdParty.toLocaleString()} tone="#22d3ee" />
-        <Stat label="Tracker req." value={k.trackerRequests.toLocaleString()} tone={k.trackerRequests ? '#ff4d6d' : undefined} />
-        <Stat label="Blocked" value={k.blocked.toLocaleString()} tone={k.blocked ? '#34d399' : undefined} hint="Confirmed blocked by QuietWeb" />
+        <Stat label="Third-party" value={k.thirdParty.toLocaleString()} tone="#4d7cff" />
+        <Stat label="Tracker req." value={k.trackerRequests.toLocaleString()} tone={k.trackerRequests ? '#ff5a4d' : undefined} />
+        <Stat label="Blocked" value={k.blocked.toLocaleString()} tone={k.blocked ? '#c8f169' : undefined} hint="Confirmed blocked by QuietWeb" />
         <Stat label="Blocked (other)" value={k.blockedOther.toLocaleString()} hint="ERR_BLOCKED_BY_CLIENT without a matching QuietWeb rule — another extension or browser feature" />
         <Stat label="From cache" value={k.cached.toLocaleString()} />
-        <Stat label="Insecure" value={k.insecure.toLocaleString()} tone={k.insecure ? '#ffb020' : undefined} hint="http:// or ws:// requests from an HTTPS page" />
+        <Stat label="Insecure" value={k.insecure.toLocaleString()} tone={k.insecure ? '#f2b544' : undefined} hint="http:// or ws:// requests from an HTTPS page" />
       </div>
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <Card title="Request timeline" subtitle="Searchable, filterable, newest first. Click a row for details.">

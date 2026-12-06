@@ -42,7 +42,7 @@ export default function Protection() {
               {settings.protection.enabled && !paused ? <ShieldCheck className="size-8" /> : <ShieldOff className="size-8" />}
             </div>
             <div className="flex-1">
-              <div className="font-display text-xl font-semibold">{!settings.protection.enabled ? 'Protection is off' : paused ? 'Protection paused' : 'Protection is on'}</div>
+              <div className="font-display text-xl">{!settings.protection.enabled ? 'Protection is off' : paused ? 'Protection paused' : 'Protection is on'}</div>
               <p className="text-sm text-mist-400">
                 {paused && settings.pause.globalUntil ? `Resumes automatically at ${new Date(settings.pause.globalUntil).toLocaleTimeString()}.` : 'Blocks requests to known trackers in the categories below, using Chrome’s built-in rule engine.'}
               </p>
@@ -149,7 +149,7 @@ export default function Protection() {
                 <Pill tone={r.action === 'block' ? 'danger' : 'ok'}>{r.action}</Pill>
                 <span className="min-w-0 flex-1 truncate font-mono">{r.domain}</span>
                 {r.scopeSite && <span className="text-mist-400">on {r.scopeSite}</span>}
-                <button aria-label="Delete rule" className="rounded p-1 text-mist-400 hover:text-[#ff8da1]" onClick={() => void run(() => send({ t: 'removeCustomRule', id: r.id }))}>
+                <button aria-label="Delete rule" className="rounded p-1 text-mist-400 hover:text-[#ff8a80]" onClick={() => void run(() => send({ t: 'removeCustomRule', id: r.id }))}>
                   <Trash2 className="size-3.5" />
                 </button>
               </li>

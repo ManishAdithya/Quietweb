@@ -70,7 +70,7 @@ export function Popup() {
 
   return (
     <div className="relative w-[380px] overflow-hidden bg-ink-950">
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl" />
+      
       <header className="relative flex items-center justify-between px-4 pb-2 pt-3.5">
         <Logo size={26} />
         <div className="flex items-center gap-1">
@@ -149,14 +149,14 @@ export function Popup() {
             <div className="min-w-0 flex-1">
               {score?.status === 'ok' && score.exposure ? (
                 <>
-                  <div className="font-display text-lg font-semibold" style={{ color: scoreColor(score.score) }}>
+                  <div className="font-display text-lg" style={{ color: scoreColor(score.score) }}>
                     {EXPOSURE_LABEL[score.exposure]}
                   </div>
                   <ul className="mt-1.5 space-y-1">
                     {score.deductions.slice(0, 3).map((d) => (
                       <li key={d.factor} className="flex items-center justify-between gap-2 text-xs">
                         <span className="truncate text-mist-300">{d.label}</span>
-                        <span className="font-mono text-[#ff8da1]">−{d.points}</span>
+                        <span className="font-mono text-[#ff8a80]">−{d.points}</span>
                       </li>
                     ))}
                     {!score.deductions.length && <li className="text-xs text-mist-400">No deductions so far.</li>}
@@ -170,7 +170,7 @@ export function Popup() {
           </div>
 
           <div className="grid grid-cols-4 gap-2">
-            <MiniStat icon={<Radar className="size-3.5" />} label="Trackers" value={summary.trackerDomains} tone={summary.trackerDomains ? '#ff4d6d' : undefined} />
+            <MiniStat icon={<Radar className="size-3.5" />} label="Trackers" value={summary.trackerDomains} tone={summary.trackerDomains ? '#ff5a4d' : undefined} />
             <MiniStat icon={<Globe2 className="size-3.5" />} label="3rd-party" value={summary.thirdPartySites} />
             <MiniStat icon={<Cookie className="size-3.5" />} label="Cookies" value={summary.cookies?.total ?? '—'} />
             <MiniStat icon={<Fingerprint className="size-3.5" />} label="FP signals" value={summary.fp?.patterns ?? 0} tone={summary.fp?.patterns ? '#c45cff' : undefined} />
@@ -226,7 +226,7 @@ function MiniStat({ icon, label, value, tone }: { icon: React.ReactNode; label: 
         {icon}
         {label}
       </div>
-      <div className="mt-0.5 font-display text-lg font-semibold tabular-nums" style={tone ? { color: tone } : undefined}>
+      <div className="mt-0.5 font-display text-lg tabular-nums" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -250,15 +250,15 @@ function Footer({ tabId, onSide }: { tabId: number | null; onSide: () => void })
 }
 
 const TONE: Record<Verdict['tone'], { color: string; bg: string; icon: React.ReactNode }> = {
-  good: { color: '#34d399', bg: 'rgba(52,211,153,.10)', icon: <ShieldCheck className="size-9" /> },
-  calm: { color: '#34d399', bg: 'rgba(52,211,153,.10)', icon: <ShieldCheck className="size-9" /> },
-  warn: { color: '#ffb020', bg: 'rgba(255,176,32,.10)', icon: <ShieldAlert className="size-9" /> },
-  bad: { color: '#ff4d6d', bg: 'rgba(255,77,109,.10)', icon: <ShieldOff className="size-9" /> },
+  good: { color: '#c8f169', bg: 'rgba(200,241,105,.08)', icon: <ShieldCheck className="size-9" /> },
+  calm: { color: '#c8f169', bg: 'rgba(200,241,105,.08)', icon: <ShieldCheck className="size-9" /> },
+  warn: { color: '#f2b544', bg: 'rgba(242,181,68,.09)', icon: <ShieldAlert className="size-9" /> },
+  bad: { color: '#ff5a4d', bg: 'rgba(255,90,77,.09)', icon: <ShieldOff className="size-9" /> },
 };
 
 const GROUPS: { status: CompanyStatus; title: string; icon: React.ReactNode; color: string }[] = [
-  { status: 'through', title: 'Can still see you', icon: <AlertTriangle className="size-4" />, color: '#ffb020' },
-  { status: 'stopped', title: 'Stopped by QuietWeb', icon: <Ban className="size-4" />, color: '#34d399' },
+  { status: 'through', title: 'Can still see you', icon: <AlertTriangle className="size-4" />, color: '#f2b544' },
+  { status: 'stopped', title: 'Stopped by QuietWeb', icon: <Ban className="size-4" />, color: '#c8f169' },
   { status: 'helper', title: 'Allowed: helpers the site needs', icon: <CheckCircle2 className="size-4" />, color: '#94a3b8' },
 ];
 
@@ -286,7 +286,7 @@ function SimpleView(p: {
         <div className="flex items-start gap-3">
           <span style={{ color: tone.color }}>{tone.icon}</span>
           <div className="min-w-0">
-            <div className="font-display text-xl font-semibold leading-tight" style={{ color: tone.color }}>
+            <div className="font-display text-[26px] leading-[1.05] tracking-[-.01em]" style={{ color: tone.color }}>
               {v.title}
             </div>
             <p className="mt-1 text-sm leading-snug text-mist-100">{v.body}</p>

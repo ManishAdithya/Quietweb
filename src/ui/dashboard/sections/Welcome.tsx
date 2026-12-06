@@ -12,10 +12,10 @@ export default function Welcome() {
     <div className="mx-auto max-w-4xl space-y-6 py-6">
       <div className="relative overflow-hidden rounded-3xl border border-white/8 bg-ink-900 p-8">
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -top-32 left-1/3 size-96 rounded-full bg-cyan-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 left-1/3 size-96 rounded-full bg-signal/10 blur-3xl" />
         <div className="relative">
           <Logo size={44} />
-          <h2 className="mt-6 font-display text-4xl font-semibold leading-tight">
+          <h2 className="mt-6 font-display text-[clamp(48px,6vw,84px)] leading-[.92] tracking-[-.03em]">
             See what the web <span className="text-gradient">sees</span>.
           </h2>
           <p className="mt-3 max-w-2xl text-mist-300">

@@ -12,15 +12,10 @@ export function Logo({ size = 28, withText = true, className }: { size?: number;
   return (
     <div className={cx('flex items-center gap-2.5', className)}>
       <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-        <rect width="64" height="64" rx="14" fill="#000" stroke="rgb(255 255 255 / .12)" />
         <circle cx="29" cy="29" r="15" fill="none" stroke="#f5f3ee" strokeWidth="8" />
         <rect x="36" y="45" width="22" height="9" rx="2" fill="#4d7cff" />
       </svg>
-      {withText && (
-        <span className="font-display text-[17px] font-semibold tracking-tight">
-          Quiet<span className="text-gradient">Web</span>
-        </span>
-      )}
+      {withText && <span className="text-[17px] font-semibold tracking-[-.01em] text-mist-100">QuietWeb</span>}
     </div>
   );
 }
@@ -31,7 +26,7 @@ export function Card({ children, className, title, action, subtitle }: { childre
       {(title || action) && (
         <header className="mb-3 flex items-start justify-between gap-3">
           <div>
-            {title && <h3 className="font-display text-[15px] font-semibold text-mist-100">{title}</h3>}
+            {title && <h3 className="font-display text-[22px] leading-tight tracking-[-.01em] text-mist-100">{title}</h3>}
             {subtitle && <p className="mt-0.5 text-xs text-mist-400">{subtitle}</p>}
           </div>
           {action}
@@ -45,10 +40,10 @@ export function Card({ children, className, title, action, subtitle }: { childre
 type BtnVariant = 'primary' | 'ghost' | 'subtle' | 'danger';
 export function Button({ variant = 'subtle', size = 'md', loading, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: 'sm' | 'md'; loading?: boolean }) {
   const styles: Record<BtnVariant, string> = {
-    primary: 'bg-gradient-to-r from-cyan-400 to-violet-400 text-ink-950 font-semibold hover:brightness-110 shadow-[0_0_24px_-6px_rgba(34,211,238,.6)]',
+    primary: 'bg-mist-100 text-black font-semibold hover:bg-white',
     ghost: 'text-mist-300 hover:text-mist-100 hover:bg-white/5',
     subtle: 'bg-ink-700/70 text-mist-100 border border-white/8 hover:bg-ink-600',
-    danger: 'bg-danger/15 text-[#ff8da1] border border-danger/30 hover:bg-danger/25',
+    danger: 'bg-danger/15 text-[#ff8a80] border border-danger/30 hover:bg-danger/25',
   };
   return (
     <button
@@ -82,7 +77,7 @@ export function Toggle({ checked, onChange, label, disabled, size = 'md' }: { ch
       className={cx(
         'relative inline-flex shrink-0 items-center rounded-full border transition',
         w,
-        checked ? 'border-cyan-300/40 bg-gradient-to-r from-cyan-500/80 to-violet-500/80' : 'border-white/10 bg-ink-600',
+        checked ? 'border-signal bg-signal' : 'border-white/15 bg-ink-600',
         disabled && 'opacity-50',
       )}
     >
@@ -110,7 +105,7 @@ export function Pill({ children, tone = 'neutral', className, title }: { childre
     neutral: 'bg-white/6 text-mist-300 ring-white/10',
     cyan: 'bg-cyan-400/10 text-cyan-300 ring-cyan-300/20',
     violet: 'bg-violet-400/10 text-violet-300 ring-violet-300/20',
-    danger: 'bg-danger/10 text-[#ff8da1] ring-danger/25',
+    danger: 'bg-danger/10 text-[#ff8a80] ring-danger/25',
     warn: 'bg-warn/10 text-warn ring-warn/25',
     ok: 'bg-ok/10 text-ok ring-ok/25',
   };
@@ -121,10 +116,10 @@ export function Pill({ children, tone = 'neutral', className, title }: { childre
   );
 }
 
-export const EXPOSURE_COLOR: Record<ExposureLevel, string> = { low: '#34d399', moderate: '#22d3ee', elevated: '#ffb020', high: '#ff4d6d' };
+export const EXPOSURE_COLOR: Record<ExposureLevel, string> = { low: '#c8f169', moderate: '#f2b544', elevated: '#ff8a3d', high: '#ff5a4d' };
 
 export function scoreColor(score: number | null): string {
-  if (score === null) return '#64748b';
+  if (score === null) return '#6b6862';
   if (score >= 85) return EXPOSURE_COLOR.low;
   if (score >= 65) return EXPOSURE_COLOR.moderate;
   if (score >= 40) return EXPOSURE_COLOR.elevated;
@@ -159,10 +154,10 @@ export function ScoreRing({ score, size = 132, stroke = 10, label }: { score: nu
         <defs>
           <linearGradient id={`${id}s`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor={color} />
-            <stop offset="1" stopColor={score === null ? color : '#a78bfa'} />
+            <stop offset="1" stopColor={color} />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(148 163 184 / .12)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 255 255 / .12)" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -177,7 +172,7 @@ export function ScoreRing({ score, size = 132, stroke = 10, label }: { score: nu
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display font-semibold tabular-nums leading-none" style={{ fontSize: size * 0.3, color: score === null ? '#8a9bbd' : undefined }}>
+        <span className="font-display tabular-nums leading-none" style={{ fontSize: size * 0.3, color: score === null ? '#9b978f' : undefined }}>
           {score === null ? '—' : shown}
         </span>
         <span className="mt-1 text-[10px] uppercase tracking-[0.18em] text-mist-400">{label ?? 'score'}</span>
@@ -188,12 +183,12 @@ export function ScoreRing({ score, size = 132, stroke = 10, label }: { score: nu
 
 export function Stat({ label, value, hint, tone, icon }: { label: string; value: ReactNode; hint?: string; tone?: string; icon?: ReactNode }) {
   return (
-    <div className="glass rounded-xl px-3 py-2.5" title={hint}>
+    <div className="glass rounded-xl px-3.5 py-3" title={hint}>
       <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-mist-400">
         {icon}
         {label}
       </div>
-      <div className="mt-1 font-display text-xl font-semibold tabular-nums" style={tone ? { color: tone } : undefined}>
+      <div className="mt-1.5 font-display text-[34px] leading-none tabular-nums" style={tone ? { color: tone } : undefined}>
         {value}
       </div>
     </div>
@@ -241,7 +236,7 @@ export function EmptyState({ icon, title, children, action }: { icon?: ReactNode
   return (
     <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
       {icon && <div className="mb-3 rounded-2xl bg-white/5 p-3 text-cyan-300">{icon}</div>}
-      <h4 className="font-display text-base font-semibold">{title}</h4>
+      <h4 className="font-display text-base">{title}</h4>
       {children && <div className="mt-1.5 max-w-md text-sm text-mist-400">{children}</div>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -287,8 +282,8 @@ export function InfoTip({ text }: { text: string }) {
 
 export function Banner({ tone = 'warn', children, icon }: { tone?: 'warn' | 'danger' | 'cyan' | 'violet'; children: ReactNode; icon?: ReactNode }) {
   const tones = {
-    warn: 'border-warn/30 bg-warn/8 text-[#ffd27a]',
-    danger: 'border-danger/30 bg-danger/8 text-[#ffa3b4]',
+    warn: 'border-warn/30 bg-warn/8 text-[#f6cf7c]',
+    danger: 'border-danger/30 bg-danger/8 text-[#ffa39b]',
     cyan: 'border-cyan-400/25 bg-cyan-400/8 text-cyan-200',
     violet: 'border-violet-400/25 bg-violet-400/8 text-violet-200',
   };
@@ -312,7 +307,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onMouseDown={onClose} role="presentation">
       <div role="dialog" aria-modal aria-label={title} className="glass w-full max-w-lg animate-fade-in rounded-2xl bg-ink-850 p-5" onMouseDown={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-display text-lg font-semibold">{title}</h3>
+          <h3 className="font-display text-lg">{title}</h3>
           <button onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-mist-400 hover:bg-white/5 hover:text-mist-100">
             <X className="size-4" />
           </button>

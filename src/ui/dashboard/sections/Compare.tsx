@@ -12,7 +12,7 @@ import { send } from '../../lib/api';
 import { Banner, Button, Card, Meter, Modal, Pill, Select, cx, scoreColor } from '../../components/ui';
 import { useDash } from '../context';
 
-const PALETTE = ['#22d3ee', '#a78bfa', '#ff4d6d', '#ffb020', '#34d399', '#f472b6'];
+const PALETTE = ['#4d7cff', '#c8f169', '#ff5a4d', '#f2b544', '#c8f169', '#f472b6'];
 
 interface Row {
   id: string;
@@ -165,7 +165,7 @@ export default function Compare() {
               {metas.map((m) => (
                 <li key={m.id} className={cx('flex items-center gap-3 rounded-xl px-2.5 py-2 hover:bg-white/[0.03]', picked.includes(m.id) && 'bg-cyan-400/5')}>
                   <input type="checkbox" className="accent-cyan-400" checked={picked.includes(m.id)} onChange={() => toggle(m.id)} aria-label={`Compare ${m.label}`} />
-                  <span className="font-display w-9 text-right text-lg font-semibold tabular-nums" style={{ color: scoreColor(m.score) }}>
+                  <span className="font-display w-9 text-right text-lg tabular-nums" style={{ color: scoreColor(m.score) }}>
                     {m.score ?? '—'}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -181,7 +181,7 @@ export default function Compare() {
                     <Pencil className="size-3.5" />
                   </button>
                   <button
-                    className="rounded p-1 text-mist-400 hover:bg-danger/15 hover:text-[#ff8da1]"
+                    className="rounded p-1 text-mist-400 hover:bg-danger/15 hover:text-[#ff8a80]"
                     title="Delete"
                     onClick={async () => {
                       await send({ t: 'deleteSnapshot', id: m.id });
@@ -210,7 +210,7 @@ export default function Compare() {
           </div>
           {compare && (running || compare.pct === 100) && (
             <div className="mt-3 space-y-1.5">
-              <Meter value={compare.pct} max={100} color="linear-gradient(90deg,#22d3ee,#a78bfa)" />
+              <Meter value={compare.pct} max={100} color="linear-gradient(90deg,#4d7cff,#c8f169)" />
               <div className="text-xs text-mist-400">{compare.phase}</div>
             </div>
           )}
@@ -233,10 +233,10 @@ export default function Compare() {
               <div className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={barData} margin={{ left: -16, right: 8 }}>
-                    <CartesianGrid stroke="rgba(148,163,184,.08)" vertical={false} />
-                    <XAxis dataKey="metric" tick={{ fill: '#cdd6e8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#8a9bbd', fontSize: 10 }} axisLine={false} tickLine={false} />
-                    <Tooltip cursor={{ fill: 'rgba(255,255,255,.04)' }} contentStyle={{ background: '#0e1626', border: '1px solid rgba(148,163,184,.2)', borderRadius: 12, fontSize: 12 }} />
+                    <CartesianGrid stroke="rgba(255,255,255,.08)" vertical={false} />
+                    <XAxis dataKey="metric" tick={{ fill: '#d9d6cf', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: '#9b978f', fontSize: 10 }} axisLine={false} tickLine={false} />
+                    <Tooltip cursor={{ fill: 'rgba(255,255,255,.04)' }} contentStyle={{ background: '#111111', border: '1px solid rgba(255,255,255,.2)', borderRadius: 12, fontSize: 12 }} />
                     <Legend wrapperStyle={{ fontSize: 11 }} />
                     {rows.map((r, i) => (
                       <Bar key={r.id} dataKey={r.label} fill={PALETTE[i % PALETTE.length]} radius={[6, 6, 0, 0]} />
@@ -252,13 +252,13 @@ export default function Compare() {
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <RadarChart data={radarData}>
-                      <PolarGrid stroke="rgba(148,163,184,.15)" />
-                      <PolarAngleAxis dataKey="factor" tick={{ fill: '#cdd6e8', fontSize: 10 }} />
+                      <PolarGrid stroke="rgba(255,255,255,.15)" />
+                      <PolarAngleAxis dataKey="factor" tick={{ fill: '#d9d6cf', fontSize: 10 }} />
                       {rows.map((r, i) => (
                         <Radar key={r.id} name={r.label} dataKey={r.label} stroke={PALETTE[i % PALETTE.length]} fill={PALETTE[i % PALETTE.length]} fillOpacity={0.15} />
                       ))}
                       <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Tooltip contentStyle={{ background: '#0e1626', border: '1px solid rgba(148,163,184,.2)', borderRadius: 12, fontSize: 12 }} />
+                      <Tooltip contentStyle={{ background: '#111111', border: '1px solid rgba(255,255,255,.2)', borderRadius: 12, fontSize: 12 }} />
                     </RadarChart>
                   </ResponsiveContainer>
                 )}

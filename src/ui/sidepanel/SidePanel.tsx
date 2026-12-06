@@ -81,8 +81,8 @@ export function SidePanel() {
                 {[
                   ['Req', session.counters.total, undefined],
                   ['3rd', session.counters.thirdParty, undefined],
-                  ['Trk', trackers.length, trackers.length ? '#ff4d6d' : undefined],
-                  ['Blk', session.counters.blocked, session.counters.blocked ? '#34d399' : undefined],
+                  ['Trk', trackers.length, trackers.length ? '#ff5a4d' : undefined],
+                  ['Blk', session.counters.blocked, session.counters.blocked ? '#c8f169' : undefined],
                 ].map(([l, v, c]) => (
                   <div key={l as string} className="rounded-lg bg-white/[0.04] py-1">
                     <div className="font-mono text-sm font-semibold tabular-nums" style={{ color: c as string | undefined }}>

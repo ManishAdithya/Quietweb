@@ -42,7 +42,7 @@ export default function Reports() {
         <Card title="Report preview" subtitle={`${source?.kind === 'snapshot' ? 'Saved analysis' : source?.kind === 'demo' ? 'Demo data' : 'Live tab'} · ${report.website.host}`}>
           <div className="grid gap-4 md:grid-cols-[auto_1fr]">
             <div className="text-center">
-              <div className="font-display text-6xl font-semibold" style={{ color: scoreColor(report.score.score) }}>
+              <div className="font-display text-6xl" style={{ color: scoreColor(report.score.score) }}>
                 {report.score.score ?? '—'}
               </div>
               <div className="text-xs text-mist-400">/ 100</div>
@@ -59,7 +59,7 @@ export default function Reports() {
                 ] as const
               ).map(([k, v]) => (
                 <div key={k} className="rounded-xl border border-white/6 bg-white/[0.02] px-3 py-2">
-                  <div className="font-display text-lg font-semibold">{v}</div>
+                  <div className="font-display text-lg">{v}</div>
                   <div className="text-[11px] text-mist-400">{k}</div>
                 </div>
               ))}

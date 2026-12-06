@@ -7,12 +7,12 @@ import { clock } from '../lib/format';
 import { CategoryBadge, cx, SearchInput, Select } from './ui';
 
 const STATE_META: Record<RequestState, { label: string; color: string; icon: React.ReactNode; title: string }> = {
-  pending: { label: 'pending', color: '#8a9bbd', icon: <Clock className="size-3" />, title: 'No completion observed (still loading, or the page navigated away).' },
-  ok: { label: 'loaded', color: '#34d399', icon: <CircleCheck className="size-3" />, title: 'Completed.' },
-  error: { label: 'failed', color: '#ffb020', icon: <CircleAlert className="size-3" />, title: 'Network error.' },
-  blocked: { label: 'blocked', color: '#ff4d6d', icon: <Ban className="size-3" />, title: 'Confirmed blocked: the browser reported ERR_BLOCKED_BY_CLIENT and a QuietWeb rule matches.' },
+  pending: { label: 'pending', color: '#9b978f', icon: <Clock className="size-3" />, title: 'No completion observed (still loading, or the page navigated away).' },
+  ok: { label: 'loaded', color: '#c8f169', icon: <CircleCheck className="size-3" />, title: 'Completed.' },
+  error: { label: 'failed', color: '#f2b544', icon: <CircleAlert className="size-3" />, title: 'Network error.' },
+  blocked: { label: 'blocked', color: '#ff5a4d', icon: <Ban className="size-3" />, title: 'Confirmed blocked: the browser reported ERR_BLOCKED_BY_CLIENT and a QuietWeb rule matches.' },
   blocked_other: { label: 'blocked*', color: '#f472b6', icon: <Ban className="size-3" />, title: 'Blocked by the browser or another extension (no QuietWeb rule matches).' },
-  redirected: { label: 'redirect', color: '#a78bfa', icon: <ArrowRightLeft className="size-3" />, title: 'Redirected to another URL.' },
+  redirected: { label: 'redirect', color: '#c8f169', icon: <ArrowRightLeft className="size-3" />, title: 'Redirected to another URL.' },
 };
 
 type Party = 'all' | 'third' | 'first' | 'trackers';

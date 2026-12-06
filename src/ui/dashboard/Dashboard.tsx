@@ -223,7 +223,7 @@ export function Dashboard() {
                   aria-current={section === n.id ? 'page' : undefined}
                   className={cx(
                     'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition',
-                    section === n.id ? 'bg-gradient-to-r from-cyan-400/15 to-violet-400/5 text-mist-100 shadow-[inset_2px_0_0_#22d3ee]' : 'text-mist-300 hover:bg-white/[0.04] hover:text-mist-100',
+                    section === n.id ? 'bg-white/[.06] text-mist-100 shadow-[inset_2px_0_0_#c8f169]' : 'text-mist-300 hover:bg-white/[0.04] hover:text-mist-100',
                   )}
                 >
                   <span className={section === n.id ? 'text-cyan-300' : 'text-mist-400'}>{n.icon}</span>
@@ -253,7 +253,7 @@ export function Dashboard() {
                 </option>
               ))}
             </select>
-            <h1 className="hidden font-display text-lg font-semibold md:block">{section === 'welcome' ? 'Welcome' : (item?.label ?? 'Overview')}</h1>
+            <h1 className="hidden font-display text-[30px] leading-none tracking-[-.02em] md:block">{section === 'welcome' ? 'Welcome' : (item?.label ?? 'Overview')}</h1>
             <div className="ml-auto flex items-center gap-3">
               {source?.kind === 'tab' && (
                 <span className="hidden items-center gap-1.5 text-xs text-mist-400 sm:flex">
@@ -305,7 +305,7 @@ export function Dashboard() {
             role="status"
             className={cx(
               'fixed bottom-5 right-5 z-[120] animate-slide-in rounded-xl border px-4 py-2.5 text-sm shadow-2xl',
-              toastMsg.tone === 'ok' ? 'border-ok/30 bg-ink-800 text-ok' : 'border-danger/30 bg-ink-800 text-[#ff8da1]',
+              toastMsg.tone === 'ok' ? 'border-ok/30 bg-ink-800 text-ok' : 'border-danger/30 bg-ink-800 text-[#ff8a80]',
             )}
           >
             {toastMsg.msg}

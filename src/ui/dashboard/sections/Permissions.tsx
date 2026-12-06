@@ -68,7 +68,7 @@ export default function Permissions() {
                 <dt className="text-mist-400">Observed API calls</dt>
                 <dd className={calls ? 'text-warn' : ''}>{c.apis.length === 0 ? 'Not instrumented' : calls ? `${calls}×` : 'None'}</dd>
                 <dt className="text-mist-400">Confirmed device use</dt>
-                <dd className={usage ? 'text-[#ff8da1]' : ''}>{c.usage ? (usage ?? 'None observed') : 'Not observable'}</dd>
+                <dd className={usage ? 'text-[#ff8a80]' : ''}>{c.usage ? (usage ?? 'None observed') : 'Not observable'}</dd>
               </dl>
             </div>
           );

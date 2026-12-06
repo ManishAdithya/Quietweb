@@ -80,7 +80,7 @@ export default function Overview() {
                 <Globe2 className="size-4" /> <span className="truncate">{session.host}</span>
                 {session.scheme === 'http' && <Pill tone="warn">HTTP</Pill>}
               </div>
-              <div className="mt-1 font-display text-3xl font-semibold" style={{ color: scoreColor(score.score) }}>
+              <div className="mt-1 font-display text-3xl" style={{ color: scoreColor(score.score) }}>
                 {score.exposure ? EXPOSURE_LABEL[score.exposure] : 'Insufficient data'}
               </div>
               <p className="mt-2 max-w-md text-sm text-mist-300">
@@ -121,13 +121,13 @@ export default function Overview() {
                     <span className="flex items-center gap-1.5">
                       {d.label} <InfoTip text={FACTORS[d.factor].rule} />
                     </span>
-                    <span className="font-mono text-[#ff8da1]" title={`${d.points} of at most ${d.max} points taken off for this`}>
+                    <span className="font-mono text-[#ff8a80]" title={`${d.points} of at most ${d.max} points taken off for this`}>
                       −{d.points}
                       <span className="text-mist-400"> (max {d.max})</span>
                     </span>
                   </div>
                   <div className="mt-1">
-                    <Meter value={d.points} max={d.max} color="linear-gradient(90deg,#ff4d6d,#ffb020)" />
+                    <Meter value={d.points} max={d.max} color="linear-gradient(90deg,#ff5a4d,#f2b544)" />
                   </div>
                   <ul className="mt-1.5 space-y-0.5 text-xs text-mist-400">
                     {d.reasons.slice(0, 4).map((r, i) => (
@@ -147,8 +147,8 @@ export default function Overview() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <Stat label="Requests" value={session.counters.total.toLocaleString()} icon={<Globe2 className="size-3" />} />
         <Stat label="Third-party sites" value={thirdSites} hint="Distinct registrable domains other than the page's (same-organisation domains excluded)" />
-        <Stat label="Known trackers" value={trackers.length} tone={trackers.length ? '#ff4d6d' : undefined} icon={<Radar className="size-3" />} hint={`${orgs.size} organisations`} />
-        <Stat label="Blocked" value={session.counters.blocked} tone={session.counters.blocked ? '#34d399' : undefined} hint="Confirmed: ERR_BLOCKED_BY_CLIENT and a matching QuietWeb rule" />
+        <Stat label="Known trackers" value={trackers.length} tone={trackers.length ? '#ff5a4d' : undefined} icon={<Radar className="size-3" />} hint={`${orgs.size} organisations`} />
+        <Stat label="Blocked" value={session.counters.blocked} tone={session.counters.blocked ? '#c8f169' : undefined} hint="Confirmed: ERR_BLOCKED_BY_CLIENT and a matching QuietWeb rule" />
         <Stat label="Cookies" value={session.cookies?.total ?? '—'} icon={<Cookie className="size-3" />} hint={session.cookies ? `${session.cookies.tracking} known tracking` : 'Not analysed yet'} />
         <Stat label="FP patterns" value={fp.patternsCount} tone={fp.patternsCount ? '#c45cff' : undefined} icon={<Fingerprint className="size-3" />} hint={`${fp.observedApis.length} fingerprinting-relevant APIs observed`} />
       </div>
@@ -161,9 +161,9 @@ export default function Overview() {
                 <AreaChart data={timeline} margin={{ left: -18, right: 6, top: 6 }}>
                   <defs>
                     {[
-                      ['g1', '#e8edf7'],
-                      ['g2', '#22d3ee'],
-                      ['g3', '#ff4d6d'],
+                      ['g1', '#f5f3ee'],
+                      ['g2', '#4d7cff'],
+                      ['g3', '#ff5a4d'],
                     ].map(([id, c]) => (
                       <linearGradient key={id} id={id} x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0" stopColor={c} stopOpacity={0.45} />
@@ -171,12 +171,12 @@ export default function Overview() {
                       </linearGradient>
                     ))}
                   </defs>
-                  <XAxis dataKey="t" tick={{ fill: '#8a9bbd', fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={24} />
-                  <YAxis tick={{ fill: '#8a9bbd', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} />
-                  <Tooltip contentStyle={{ background: '#0e1626', border: '1px solid rgba(148,163,184,.2)', borderRadius: 12, fontSize: 12 }} />
-                  <Area type="monotone" dataKey="first" name="First-party" stackId="1" stroke="#cdd6e8" fill="url(#g1)" strokeWidth={1.5} />
-                  <Area type="monotone" dataKey="third" name="Third-party" stackId="1" stroke="#22d3ee" fill="url(#g2)" strokeWidth={1.5} />
-                  <Area type="monotone" dataKey="trackers" name="Known trackers" stackId="1" stroke="#ff4d6d" fill="url(#g3)" strokeWidth={1.5} />
+                  <XAxis dataKey="t" tick={{ fill: '#9b978f', fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={24} />
+                  <YAxis tick={{ fill: '#9b978f', fontSize: 10 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                  <Tooltip contentStyle={{ background: '#111111', border: '1px solid rgba(255,255,255,.2)', borderRadius: 12, fontSize: 12 }} />
+                  <Area type="monotone" dataKey="first" name="First-party" stackId="1" stroke="#d9d6cf" fill="url(#g1)" strokeWidth={1.5} />
+                  <Area type="monotone" dataKey="third" name="Third-party" stackId="1" stroke="#4d7cff" fill="url(#g2)" strokeWidth={1.5} />
+                  <Area type="monotone" dataKey="trackers" name="Known trackers" stackId="1" stroke="#ff5a4d" fill="url(#g3)" strokeWidth={1.5} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -195,7 +195,7 @@ export default function Overview() {
                         <Cell key={d.key} fill={d.color} />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ background: '#0e1626', border: '1px solid rgba(148,163,184,.2)', borderRadius: 12, fontSize: 12 }} itemStyle={{ color: '#e8edf7' }} />
+                    <Tooltip contentStyle={{ background: '#111111', border: '1px solid rgba(255,255,255,.2)', borderRadius: 12, fontSize: 12 }} itemStyle={{ color: '#f5f3ee' }} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>

@@ -151,7 +151,7 @@ export function NetworkGraph({ session, height = 560, compact = false, onSelect 
       const tg = l.target as GNode;
       if (s.x === undefined || tg.x === undefined) continue;
       const active = !focus || s.id === focus || tg.id === focus;
-      const color = l.blocked ? '#ff4d6d' : l.kind === 'initiator' ? '#a78bfa' : CATEGORY_INFO[tg.category].color;
+      const color = l.blocked ? '#ff5a4d' : l.kind === 'initiator' ? '#c8f169' : CATEGORY_INFO[tg.category].color;
       ctx.globalAlpha = active ? (l.kind === 'initiator' ? 0.75 : 0.42) : 0.06;
       ctx.strokeStyle = color;
       ctx.lineWidth = Math.min(4, 0.6 + Math.log2(1 + l.weight) * 0.45) / Math.sqrt(t.k);
@@ -172,35 +172,35 @@ export function NetworkGraph({ session, height = 560, compact = false, onSelect 
     for (const n of nodesRef.current) {
       if (n.x === undefined || n.y === undefined) continue;
       const active = !focus || n.id === focus || neighbours.has(n.id);
-      const color = n.kind === 'page' ? '#e8edf7' : CATEGORY_INFO[n.category].color;
+      const color = n.kind === 'page' ? '#f5f3ee' : CATEGORY_INFO[n.category].color;
       ctx.globalAlpha = active ? 1 : 0.15;
       if (n.tracker || n.kind === 'page') {
-        ctx.shadowColor = n.kind === 'page' ? '#22d3ee' : color;
+        ctx.shadowColor = n.kind === 'page' ? '#4d7cff' : color;
         ctx.shadowBlur = n.kind === 'page' ? 24 : 12;
       }
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = n.kind === 'page' ? '#0b1222' : `${color}2a`;
+      ctx.fillStyle = n.kind === 'page' ? '#0b0b0b' : `${color}2a`;
       ctx.fill();
       ctx.shadowBlur = 0;
       ctx.lineWidth = (n.id === sel ? 3 : 1.6) / Math.sqrt(t.k);
-      ctx.strokeStyle = n.kind === 'page' ? '#67e8f9' : color;
+      ctx.strokeStyle = n.kind === 'page' ? '#9db6ff' : color;
       ctx.stroke();
       if (n.kind === 'page') {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r * 0.42, 0, Math.PI * 2);
-        ctx.fillStyle = '#67e8f9';
+        ctx.fillStyle = '#9db6ff';
         ctx.fill();
       } else if (n.blocked > 0) {
         ctx.beginPath();
         ctx.arc(n.x + n.r * 0.72, n.y - n.r * 0.72, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = n.blocked >= n.requests ? '#ff4d6d' : '#ffb020';
+        ctx.fillStyle = n.blocked >= n.requests ? '#ff5a4d' : '#f2b544';
         ctx.fill();
       }
       const showLabel = n.kind === 'page' || n.id === focus || neighbours.has(n.id) || (t.k > 1.25 && n.kind !== 'host') || t.k > 2 || (n.tracker && n.r > 12 && !compact);
       if (showLabel) {
         ctx.font = `${n.kind === 'page' ? 600 : 500} ${Math.max(9, 11 / Math.sqrt(t.k))}px Inter Variable, system-ui`;
-        ctx.fillStyle = '#cdd6e8';
+        ctx.fillStyle = '#d9d6cf';
         ctx.textAlign = 'center';
         ctx.fillText(n.kind === 'page' ? n.label : n.label, n.x, n.y + n.r + 12 / Math.sqrt(t.k));
       }
@@ -414,7 +414,7 @@ export function NetworkGraph({ session, height = 560, compact = false, onSelect 
           <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap gap-3 rounded-lg bg-ink-900/80 px-3 py-1.5 text-[11px] text-mist-400">
             <span>— request</span>
             <span className="text-violet-300">┄ observed initiator chain</span>
-            <span className="text-[#ff8da1]">╌ blocked</span>
+            <span className="text-[#ff8a80]">╌ blocked</span>
             <span>scroll to zoom · drag to pan · double-click to expand</span>
           </div>
         )}

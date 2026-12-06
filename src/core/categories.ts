@@ -12,7 +12,7 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
   advertising: {
     label: 'Advertising',
     short: 'Ads',
-    color: '#ff4d6d',
+    color: '#ff5a4d',
     tracker: true,
     description:
       'Ad networks and exchanges. They commonly build interest profiles across sites to target and measure ads.',
@@ -20,7 +20,7 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
   analytics: {
     label: 'Analytics',
     short: 'Analytics',
-    color: '#ffb020',
+    color: '#f2b544',
     tracker: true,
     description:
       'Measurement and behaviour analytics. Often used for site improvement, but third-party analytics can link your visits across sites.',
@@ -28,7 +28,7 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
   social: {
     label: 'Social media',
     short: 'Social',
-    color: '#4d8dff',
+    color: '#4d7cff',
     tracker: true,
     description:
       'Social network widgets, pixels and share buttons. They can tell the network which pages you visit, even if you never click them.',
@@ -51,28 +51,28 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
   cdn: {
     label: 'Content delivery',
     short: 'CDN',
-    color: '#22d3ee',
+    color: '#7cc7d6',
     tracker: false,
     description: 'Content delivery networks serving scripts, fonts, images and styles. Normal infrastructure, not penalised.',
   },
   payment: {
     label: 'Payments',
     short: 'Payments',
-    color: '#34d399',
+    color: '#c8f169',
     tracker: false,
     description: 'Payment processors. Usually required for checkout; not penalised for being third-party.',
   },
   auth: {
     label: 'Authentication',
     short: 'Auth',
-    color: '#a3e635',
+    color: '#9fd356',
     tracker: false,
     description: 'Sign-in and identity providers. Needed for login flows; not penalised for being third-party.',
   },
   api: {
     label: 'External APIs',
     short: 'API',
-    color: '#94a3b8',
+    color: '#b9b6ae',
     tracker: false,
     description: 'Functional third-party APIs such as maps, search, captchas, consent tools or error reporting.',
   },
@@ -87,14 +87,14 @@ export const CATEGORY_INFO: Record<Category, CategoryInfo> = {
   first_party: {
     label: 'First party',
     short: '1st party',
-    color: '#e2e8f0',
+    color: '#f5f3ee',
     tracker: false,
     description: 'Requests to the website you are visiting (same registrable domain).',
   },
   unknown: {
     label: 'Unclassified',
     short: 'Unknown',
-    color: '#64748b',
+    color: '#6b6862',
     tracker: false,
     description:
       'Third-party services not found in the bundled datasets. Unknown does not mean harmful — there is simply no classification evidence.',
